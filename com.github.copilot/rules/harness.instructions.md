@@ -15,9 +15,11 @@ Why: a rule in a wider place than it needs costs context on every task. A rule i
 
 ## Where a duplicated rule stays
 
+Each rule lives in one file. Another file that needs the rule refers to that file as a whole. Agents often copy, summarize, or cite single rules of the other file, by text or by ID. Remove such a copy and keep the reference.
+
 When the same rule appears in an instruction file and in a skill, keep it in the instruction. By default, remove it from the skill.
 
-Why: an instruction applies by default through `applyTo`, while a skill applies only when someone invokes it.
+Why: a copied or cited rule drifts from its source. A reader who follows a link to one rule skips the rest of that file. An instruction applies by default through `applyTo`, while a skill applies only when someone invokes it.
 
 ## Phrasing of requirements
 
