@@ -31,6 +31,7 @@ marketplace to update the plugin automatically.
 │   │   └── gilfoyle.agent.md                    blunt code review and analysis
 │   └── rules/
 │       ├── global.instructions.md               general agent behavior and workflow guidance
+│       ├── tools.instructions.md                how the agent calls tools in the Copilot harness
 │       ├── issues.instructions.md               scope of one issue in any tracker
 │       ├── system-layout.instructions.md        default places of skills, instructions, and plugins
 │       ├── code.instructions.md                 shared coding principles for C++, Python, JavaScript, TypeScript

@@ -29,6 +29,7 @@ If you find such context, propose how to trim or generalize it.
 ## DependsOn
 
 - [global.instructions.md](/com.github.copilot/rules/global.instructions.md)
+- [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
 - [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
 
 The IDE usually attaches these files through `applyTo`.
