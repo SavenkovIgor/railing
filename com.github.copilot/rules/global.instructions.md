@@ -112,6 +112,10 @@ Why: the user opens the key items in one click and does not search the conversat
 
 If a needed instruction file, skill, or agent is not in your context, do not search the disk for it (home, plugin caches, other repositories). Stop and tell the user what is missing. Name the likely cause, such as a disabled plugin or a file that the IDE did not attach. Propose a fix, such as a check of the plugin or a reload of the window. Ask whether to continue without it.
 
+This holds even when you know the default path of the file. Open a file at a default path only when the task works on that file, such as an edit of a skill.
+
+Why: a missing rule points to a broken setup. When you read the rule from the disk, the setup stays broken and the user does not learn about it.
+
 ## Efficiency
 
 Each request sends the whole conversation again. The cost grows with the number of steps and the size of the context, not with the effort. Cut steps and bulky tool output. Keep the full depth of the work.
