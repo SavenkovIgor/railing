@@ -71,6 +71,10 @@ When this skill runs from another directory, use the path of `journal.py` next t
   - `sessions`: each with `id` and `failed`, the list of failed criteria
   - `failures`: the number of sessions that failed each criterion
   - `coverage`: the share of reviewed sessions that invoked at least one skill
+  - `skills`: the invocations of each skill in the reviewed sessions,
+    as `{"<name>": {"user": N, "model": M}}`.
+    Count `user` when a user turn starts with `/<name>`.
+    Count `model` when the agent loaded the skill without that command.
   - `proposals`: each with `kind` (`fix`, `cut`, or `duplicate`), `file`, `text`,
     and `decision` (`applied`, `skipped`, or `undecided`)
 - Do not propose a fix, a cut, or a duplicate again when `skipped` prints it.
