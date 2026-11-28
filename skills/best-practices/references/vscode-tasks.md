@@ -155,8 +155,8 @@ Solution: Choose per task:
 - Different command: a base `command` and an override in `windows`, `linux`, or `osx`
 - Different shell setup for a whole platform: a platform block at the top level
 
-Prefer `type: "process"` with `args` when no shell feature (pipe, `&&`, glob) is needed;
-there is no shell to differ and no quoting to get wrong.
+Prefer `type: "process"` with `args` when the task needs no shell feature (pipe, `&&`,
+glob). Then no shell differs between platforms, and no quoting can go wrong.
 Reasoning: Platform properties override task and global ones for that platform only.
 
 ## Rule 13: Write paths from the workspace root with `${/}`
@@ -166,16 +166,16 @@ Solution: Start every path with `${workspaceFolder}`, separate with `${/}`
 (shorthand for `${pathSeparator}`). Use `${workspaceFolder}`, not the deprecated
 `${workspaceRoot}`.
 Example: `"${workspaceFolder}${/}scripts${/}build.sh"`
-Avoid: Using `${/}` where the shell on Windows is bash. It expands to `\`, which bash
-reads as an escape; use `/` there.
+Avoid: `${/}` where the shell on Windows is bash. It expands to `\`, which bash
+reads as an escape. Use `/` there.
 
 ## Rule 14: Use platform variables only in platform blocks
 
 Problem: `${env:USERPROFILE}` on Linux and `${env:HOME}` on Windows resolve to nothing.
 Solution: In a cross-platform file, put variables that exist on one OS only inside that
 OS block.
-Reasoning: `options.env` values are visible to the started process only; they are not
-substituted into `command` or `args`. Read an existing variable with `${env:NAME}`.
+Reasoning: Only the started process sees `options.env` values. VS Code does not
+substitute them into `command` or `args`. Read an existing variable with `${env:NAME}`.
 
 ## Rule 15: Fix the shell per platform in the file
 
@@ -185,8 +185,8 @@ Solution: Set `options.shell` in `tasks.json` (top level, overridden in platform
 blocks), not in user settings or `terminal.integrated.automationProfile.*`.
 Pick one shell per platform and use it in every task.
 Reasoning: The file carries its own contract and works without per-user setup.
-Avoid: `bash` as the Windows shell unless the repo documents Git Bash as a prerequisite;
-plain `bash` on Windows can resolve to WSL. A task also runs in a non-login,
+Avoid: `bash` as the Windows shell unless the repository documents Git Bash as a
+prerequisite. Plain `bash` on Windows can resolve to WSL. A task also runs in a non-login,
 non-interactive shell, so it must not rely on `.bashrc` or `nvm` setup.
 Example:
 
@@ -206,13 +206,13 @@ Example:
 Problem: Long command lines, pipes, and conditionals in JSON are untestable and hard to
 escape.
 Solution: A task runs one existing script or tool with arguments. Logic lives in
-scripts the repo already has and that run outside VS Code too.
+scripts the repository already has and that run outside VS Code too.
 Reasoning: `tasks.json` is a launcher, not a build system.
 
 ## Rule 17: Depend on the repository only
 
-Problem: A task that calls a script outside the repo, or a tool that is not documented,
-works on one machine.
+Problem: A task that calls a script outside the repository, or a tool that is not
+documented, works on one machine only.
 Solution: Reference only files under `${workspaceFolder}` and tools that the README lists
 as prerequisites. Use `${userHome}` or absolute paths only for locations
 that exist on every machine.
@@ -220,8 +220,8 @@ Reasoning: Everyone who opens the file must be able to run the task.
 
 ## Rule 18: Give problem-producing tasks a working problem matcher
 
-Problem: Build and lint output without a matcher gives no Problems panel entries; a wrong
-pattern gives false ones.
+Problem: Build and lint output without a matcher gives no entries in the Problems panel.
+A wrong pattern gives false entries.
 Solution: Use a built-in matcher (`$gcc`, `$tsc`, `$eslint-stylish`) or a custom `pattern`
 that is tested against real output. Set `fileLocation` so paths resolve against
 `${workspaceFolder}`. A background task needs a `background` block with
@@ -251,6 +251,6 @@ Solution: Make configure and build two independent tasks without `dependsOn` bet
 them. The contributor runs configure for initialization: the first run, a preset
 switch, a changed cache variable or toolchain, or a clean tree. Every other run
 is the build task alone. A single shell line that joins both commands is the same
-mistake; so is a single `cmake --workflow` task outside CI.
+mistake. A single `cmake --workflow` task outside CI is the same mistake too.
 Reasoning: Configure is an initialization step, not part of every build.
 Avoid: Hiding the configure task. The contributor runs it directly.
