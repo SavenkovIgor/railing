@@ -49,9 +49,8 @@ Rules for links:
 - A skill links once to every instruction file and skill it depends on. The links go in a `## DependsOn` section directly after the goal paragraph. A skill applies each linked file as a whole.
 - In a routing table, a skill picks one target by the input. A link in such a table is not a dependency and stays where it is.
 - Files must not form circular links. If A links to B, B must not link back to A, directly or through a chain of other files.
-- A file never copies, summarizes, or cites single rules of another file, by text or by ID. It also never links to that file later in the document.
 
-Why: a copied or cited rule drifts from its source. A reader who follows a link to one rule skips the rest of that file. An instruction attaches by `applyTo` on its own, while a skill runs only when someone invokes it. So an instruction that depends on a skill depends on something that is not always loaded. A skill can run before the file it works on is in the context, and then `applyTo` has not attached anything yet. There, a link costs less than a missing rule.
+Why: an instruction attaches by `applyTo` on its own, while a skill runs only when someone invokes it. So an instruction that depends on a skill depends on something that is not always loaded. A skill can run before the file it works on is in the context, and then `applyTo` has not attached anything yet. There, a link costs less than a missing rule.
 
 ## Link paths
 
