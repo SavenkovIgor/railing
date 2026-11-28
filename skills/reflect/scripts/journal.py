@@ -10,6 +10,7 @@ JOURNAL_FILE = Path.home() / ".local" / "state" / "railing" / "reflect" / "journ
 MAX_AGE = timedelta(weeks=4)
 ENTRY_FIELDS = {"date", "sessions", "failures", "coverage", "proposals"}
 DECISIONS = {"applied", "skipped", "undecided"}
+KINDS = {"fix", "cut", "duplicate"}
 
 
 class EntryError(ValueError):
@@ -37,6 +38,7 @@ def validate_session(session: object) -> None:
 
 def validate_proposal(proposal: object) -> None:
     require(isinstance(proposal, dict), "each proposal must be a JSON object")
+    require(proposal.get("kind") in KINDS, f"each proposal needs a `kind` from {sorted(KINDS)}")
     require(isinstance(proposal.get("file"), str), "each proposal needs a string `file`")
     require(isinstance(proposal.get("text"), str), "each proposal needs a string `text`")
     require(proposal.get("decision") in DECISIONS, f"each proposal needs a `decision` from {sorted(DECISIONS)}")
