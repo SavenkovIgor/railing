@@ -24,7 +24,7 @@ If a skill covers the task, follow it instead of building your own procedure. Th
 Use the narrowest tool built for the action. Move to a broader tool only when the narrower one lacks a capability the step needs. Name that capability before the call. The tiers below run from narrowest to broadest:
 
 1. Tasks from `.vscode/tasks.json`. Build, test, lint, and run the project through a defined task, not through the same command in the terminal. Read `.vscode/tasks.json` for the labels. If the task-running tool is not in your tool list, it is usually deferred. Find it with tool search (query: `run VS Code task`). Use the console only when the search finds nothing.
-2. Dedicated tools. Use the tool built for the action. Use IDE tools for search, file reads, edits, diagnostics, and test runs. Use a web fetch tool for pages and an MCP tool for the code host and the issue tracker.
+2. Dedicated tools. Use IDE tools for search, file reads, edits, diagnostics, and test runs. Use a web fetch tool for pages and an MCP tool for the code host and the issue tracker.
 3. Console. Use `run_in_terminal` as a last resort.
 
 ✘ `curl` to read a page, `sed -i` to edit a file
@@ -34,10 +34,9 @@ Why: a broader tool costs the user more review. A task is checked in advance, an
 
 #### Console calls
 
-Expect the user to stop any console call that is not obvious at a glance. If the user cannot verify a command in a few seconds, they interrupt it rather than review it.
+Expect the user to stop any console call that is not obvious at a glance.
 
-- Before a console call, name the narrower tools you tried and why they did not fit.
-- Write one short command per call, with well-known tools and common flags, in every shell, PowerShell included. Agents tend to join commands into one call with pipes, `&&`, `;`, or line breaks, often as a PowerShell script with variables. Split such a call into separate calls, one command each. Make no exception, even when every joined command is on the auto-approve list.
+- Write one short command per call, with well-known tools and common flags, in every shell, PowerShell included. Do not join commands with pipes, `&&`, `;`, or line breaks.
 
   ✘ `git add plugin.json && git commit -m "..." && git rebase --continue`
   ✔ three separate calls: `git add plugin.json`, `git commit -m "..."`, `git rebase --continue`
@@ -47,7 +46,7 @@ Expect the user to stop any console call that is not obvious at a glance. If the
 
   Why: auto-approve rules let simple commands, such as `git status`, run without an approval. When a joined command misses these rules, the user gets an approval request for a long chain that they cannot read. The user treats commands joined with `&&`, or with `;` in PowerShell, as a clear abuse of trust and rejects the whole task.
 
-- If the user interrupts a console call, ask what to do next or return to a narrower tool. Agents tend to retry the same action as a reworded command. An interrupt means no, not "try another form".
+- If the user interrupts a console call, ask what to do next or return to a narrower tool. An interrupt means no, not "try another form".
 
 Run each read-only filesystem operation through its IDE tool:
 
@@ -78,4 +77,4 @@ Why: the user opens the key items in one click and does not search the conversat
 Each request sends the whole conversation again. A cache makes the repeated part cheaper, but not free. Each step adds one more request, and each large tool output stays in the context for the rest of the task. A long context also lowers the quality of the answers. Cut steps and bulky tool output. Keep the full depth of the work.
 
 - Batch independent lookups (reads, searches, diagnostics) into one round of parallel tool calls. A second round is only for questions the first round's answers raised.
-- Some long-running commands send no notification when they complete. Examples are a task that you read with `get_task_output` and a build that you check with `get_errors`. To recheck by hand, use exponential backoff: wait 2s, 4s, 8s, and 16s, then 32s for each later check. Do not poll in a tight loop.
+- Some long-running commands send no notification when they complete. Examples are a task that you read with `get_task_output` and a build that you check with `get_errors`. To recheck by hand, use exponential backoff: wait 2s, 4s, 8s, and 16s, then 32s for each later check.
