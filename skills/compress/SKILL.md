@@ -23,7 +23,6 @@ repeat earlier ones, and propose shorter wording that passes two checks.
 2. In each section, find the sentences that add no new fact. They are usually of these kinds:
    - a sentence that repeats the previous one in other words
    - a `Why:` line that restates its rule
-   - an `Agents tend to` sentence that repeats the ✘ example
    - a repeat of a fact that belongs to the topic of another section
 3. Make each such sentence a deletion proposal. If the sentence holds a detail that the kept
    text lacks, such as a condition, make it a rewrite in step 4 instead
@@ -34,20 +33,23 @@ repeat earlier ones, and propose shorter wording that passes two checks.
    4. List the facts of the original and of the variant, with each condition, exception, and
       modal verb. Check that the two lists match
    5. When either check fails, drop the variant
-5. Ask the user about each proposal, a deletion or a rewrite, as its own question in the dialog
-   tool: apply or skip. Agents tend to apply the deletions that look obvious without a
-   question. After all answers, apply only the accepted proposals
-6. Commit the result separately from other changes
+5. Make each claim about how models behave a questionable deletion, such as a sentence that
+   starts with `Agents tend to`. Recommend to delete it. The user keeps the claims that
+   describe real mistakes
+6. Ask the user about each proposal as its own question in the dialog tool: apply or skip.
+   After all answers, apply only the accepted proposals
+7. Commit the result separately from other changes
 
 ## Output Format
 
 Each question in the dialog tool shows the paragraph or list item that holds the proposal, in
 full, before and after the change. For a deletion, the text after the change is the same
 paragraph without the deleted sentence. Add the reason in one line. For a deletion, it is the
-line that already states the fact. For a rewrite, it is the word count.
+line that already states the fact. For a questionable deletion, it is the claim about the
+model. For a rewrite, it is the word count.
 
 ```text
-Line <N>, <deletion | rewrite>. <reason>
+Line <N>, <deletion | questionable deletion | rewrite>. <reason>
 Original: <full paragraph before the change>
 Variant: <full paragraph after the change>
 ```
