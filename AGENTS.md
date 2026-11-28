@@ -14,7 +14,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
     - [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) - checks (`MD*`) on the form of any markdown file
     - [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md) - how the text reads
     - `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
-      - [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md) - where a rule of an AI context file lives
+      - [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md) - where a rule of an AI context file lives and how it is phrased
     - `notes/**/*.md`
       - [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md) - path, task ID, and language of any note in `notes/`
       - `notes/**/*.overview.md`
@@ -84,17 +84,6 @@ Why: a link check is a quick look, not a project. A script grows a list of excep
 This rule covers every `SKILL.md`, every markdown file inside a skill directory, and this `AGENTS.md`. After you edit such a file, check it against [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) and [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md), each as a whole. Do this before the commit, and fix every failure in the same pull request.
 
 Why: the editor attaches these files by `applyTo`. An agent that edits through a shell or a sub-agent can lack them in its context. A failure found in review costs a round trip.
-
-## Phrasing of requirements
-
-State each requirement positively: say what to do. Add a prohibition ("not here, not there") only when LLMs make that mistake in practice. Name the mistake.
-
-When an edit replaces one option with another, write only the new option. Agents tend to keep the old option as a contrast. The reader of the new text never saw the old option. An old version of the text does not show a mistake in practice.
-
-✘ `Find longer lines with the IDE text search tool, not with awk in the console`
-✔ `Find longer lines with the IDE text search tool`
-
-Why: a prohibition for an error that never happens costs tokens and clutters the context of both the model and the human reader. Break the rule when a mistake is costly and likely enough to justify the extra line.
 
 ## Naming platforms
 
