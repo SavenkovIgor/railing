@@ -111,7 +111,7 @@ In every pull request to this repository, the first commit contains only the ver
 
 Why: the bump then does not depend on the rest of the change, and a reviewer sees the new version at once.
 
-After you fix an issue, push the branch and open its pull request without asking the user.
+When the session fixes one issue, push the branch and open its pull request without asking the user. When it fixes more than one, ask the user before you open a pull request.
 
 Why: an issue in this repository is small enough for one pull request, so opening it is not a separate decision. The user reviews the change in the pull request.
 
