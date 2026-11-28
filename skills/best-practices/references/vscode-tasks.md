@@ -1,11 +1,11 @@
 # VS Code tasks.json best practices
 
 Target outcomes: discoverability, portability, maintainability.
-Discoverability achieved with icons, details, default groups, and hidden helper tasks.
-Portability achieved with platform blocks, path variables, and repository-only dependencies.
-Maintainability achieved with thin tasks, shared defaults, and a fixed key order.
+Icons, details, default groups, and hidden helper tasks give discoverability.
+Platform blocks, path variables, and repository-only dependencies give portability.
+Thin tasks, shared defaults, and a fixed key order give maintainability.
 
-Sources, read them before validating:
+Read these sources before you validate a file:
 
 - [Tasks guide](https://code.visualstudio.com/docs/debugtest/tasks)
 - [Tasks appendix](https://code.visualstudio.com/docs/reference/tasks-appendix)
@@ -13,9 +13,9 @@ Sources, read them before validating:
 
 ## Rule 1: Give every task an icon that matches its purpose
 
-Problem: Tasks without icons are hard to tell apart in the Run Task list and the terminal tabs.
+Problem: Without icons, tasks look alike in the Run Task list and the terminal tabs.
 Solution: Set `icon.id` to a codicon that names the action, not the tool.
-Reasoning: The icon is the fastest visual cue; a mismatched one misleads.
+Reasoning: The icon is the fastest visual cue. A mismatched icon misleads.
 Example:
 
 | Purpose        | `icon.id`        |
@@ -45,7 +45,7 @@ setup `terminal.ansiMagenta`. A compound task takes the color of its main kind.
 Problem: Without a default, `Run Build Task` and `Run Test Task` show a picker every time.
 Solution: If the file has build tasks, exactly one has `group.isDefault: true` with
 `kind: "build"`. If it has test tasks, exactly one has `kind: "test"` with `isDefault: true`.
-Reasoning: Default tasks bind to the hotkeys; several defaults bring the picker back.
+Reasoning: Default tasks bind to the hotkeys. With several defaults, the picker returns.
 Avoid: A default task with `inputs`. It runs often, so a prompt on each run is friction.
 Example:
 
@@ -55,13 +55,13 @@ Example:
 
 ## Rule 4: Use `label` and `detail` consistently
 
-Problem: Labels mix `Build App`, `build-app`, and `buildApp`; some tasks have a `detail`
+Problem: Labels mix `Build App`, `build-app`, and `buildApp`. Some tasks have a `detail`,
 and some do not. The Run Task list looks random.
 Solution:
 
 - `label`: pick one naming style (CamelCase, kebab-case, Title Case) and use it in every
   label
-- `detail`: either every task has one or none does; the text is free plain text
+- `detail`: either every task has one or none does. The text is free plain text
 
 Reasoning: Uniform names are predictable to type in the picker and to reference from
 `dependsOn` and `preLaunchTask`.
@@ -77,7 +77,7 @@ Avoid: Inputs in tasks that Rule 3 makes default, and in tasks that other tasks 
 ## Rule 6: Describe `pickString` options with label and value
 
 Problem: Raw option strings show cryptic values in the dropdown.
-Solution: An option is a string or an object with `label` and `value`; the dropdown
+Solution: An option is a string or an object with `label` and `value`. The dropdown
 shows `label: value`. Every input has `description`. Set `default` and make it one of
 the option `value` entries, not a label.
 Reasoning: A default keeps the common case to one keypress.
@@ -126,10 +126,10 @@ Avoid: Hiding a default task.
 
 Problem: A task that does "build, then test" in one shell line duplicates both tasks.
 Solution: Keep build and test as separate hidden tasks. Add a compound task with
-`dependsOn` listing both. Set `dependsOrder: "sequence"` when order matters;
-the default is parallel, and the order is not recursive.
+`dependsOn` that lists both. Set `dependsOrder: "sequence"` when order matters.
+The default is parallel, and the order is not recursive.
 Reasoning: Each step stays reusable and keeps its own problem matcher.
-Avoid: `dependsOn` from a build task to a configure task; see Rule 21.
+Avoid: `dependsOn` from a build task to a configure task. Rule 21 gives the reason.
 
 ## Rule 11: Set `presentation` on purpose
 
@@ -144,7 +144,7 @@ Solution: Choose the properties by task kind:
 | short helper       | `reveal: "never"`, `close: true`                          |
 
 Reasoning: `silent` keeps the terminal hidden unless the task exits nonzero or a matcher
-reports an error; `revealProblems` opens the Problems panel when a problem is found.
+reports an error. `revealProblems` opens the Problems panel when a matcher finds a problem.
 
 ## Rule 12: Make cross-platform tasks work on every platform
 
