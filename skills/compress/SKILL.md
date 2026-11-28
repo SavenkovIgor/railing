@@ -9,8 +9,9 @@ argument-hint: "One markdown file"
 
 # Compress
 
-Make one markdown file shorter with the same meaning. Delete the sentences that repeat earlier
-ones, and propose shorter wording that passes two checks.
+Make one markdown file shorter with the same meaning. Propose to delete the sentences that
+repeat earlier ones, and propose shorter wording that passes two checks. The user decides on
+each proposal.
 
 ## DependsOn
 
@@ -25,8 +26,8 @@ ones, and propose shorter wording that passes two checks.
    - a `Why:` line that restates its rule
    - an `Agents tend to` sentence that repeats the ✘ example
    - a repeat of a fact that belongs to the topic of another section
-3. Delete each such sentence and keep the rest of the text as it is. If the sentence holds a
-   detail that the kept text lacks, such as a condition, rewrite it in step 4
+3. Make each such sentence a deletion proposal. If the sentence holds a detail that the kept
+   text lacks, such as a condition, make it a rewrite in step 4 instead
 4. Rewrite a sentence, or two adjacent sentences, that use more words than their fact needs:
    1. Write three different rewrites. Keep them out of the answer
    2. Combine the three into one final variant, the shortest that keeps the meaning
@@ -34,16 +35,21 @@ ones, and propose shorter wording that passes two checks.
    4. List the facts of the original and of the variant, with each condition, exception, and
       modal verb. Check that the two lists match
    5. When either check fails, drop the variant
-5. Ask the user about each variant through the dialog tool: apply or skip. Apply only the
-   accepted variants
-6. Commit the result separately from other changes
+5. Ask the user about each proposal, a deletion or a rewrite, as its own question in the dialog
+   tool: apply or skip. Agents tend to apply the deletions that look obvious without a
+   question. Ask about every proposal, and edit the file only after the answers
+6. Apply only the accepted proposals
+7. Commit the result separately from other changes
 
 ## Output Format
 
-| Deleted | Already stated in |
-|---|---|
-| `<sentence>` | line `<N>`: `<sentence>` |
+Each question in the dialog tool shows the paragraph or list item that holds the proposal, in
+full, before and after the change. For a deletion, the text after the change is the same
+paragraph without the deleted sentence. Add the reason in one line. For a deletion, it is the
+line that already states the fact. For a rewrite, it is the word count.
 
-| Original | Variant | Words |
-|---|---|---|
-| `<sentence>` | `<variant>` | `<before> → <after>` |
+```text
+Line <N>, <deletion | rewrite>. <reason>
+Original: <full paragraph before the change>
+Variant: <full paragraph after the change>
+```
