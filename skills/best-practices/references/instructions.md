@@ -28,3 +28,12 @@ Checks for `*.instructions.md` files. Every check is pass/fail; cite findings by
 
   ✘ `Name functions well`
   ✔ `Name a function after its result: ✘ doWork(), ✔ parseHeader()`
+
+- CT03 A rule does not repeat or contradict a rule of another instruction file whose `applyTo`
+  scope overlaps the scope of this file. A partial overlap of the scopes alone passes: `src/**`
+  and `**/*.test.ts` describe different axes, so both files attach to one test file by design.
+  Why: the editor attaches both files to each path in the overlap. Two copies of a rule diverge
+  after the next edit. Of two contradicting rules, the agent cannot tell which one applies.
+
+  ✘ `src/**` says `Limit a line to 120 characters`, and `**/*.py` says `Limit a line to 100 characters`
+  ✔ `**/*` says `Limit a line to 120 characters`, and `**/*.py` holds only Python rules
