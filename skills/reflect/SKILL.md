@@ -6,8 +6,9 @@ description: >-
   A session is long when its context was compacted or the agent made dozens of tool calls.
   A session is also long when the agent repeated earlier steps
   or a visible token counter shows that more than half of the context window is used.
-  The skill proposes the 4 most important improvements to AI context files
-  and records the run in a journal of reviewed sessions and decisions.
+  The skill proposes up to 4 fixes to AI context files, 2 rules to cut,
+  and 1 duplicate or contradiction.
+  It records the run in a journal of reviewed sessions and decisions.
 ---
 
 # Reflect
@@ -22,9 +23,8 @@ Improve only AI context files and guidance quality.
 If only one specific case needs the missing information,
 do not add it to shared context files.
 
-Also check whether the sessions included redundant context that did not help,
-or context that is too narrow for reusable project-level guidance.
-If you find such context, propose how to trim or generalize it.
+A rule stays in the context of every task, even when it no longer helps.
+So a run also proposes to delete, shorten, or merge rules.
 
 ## DependsOn
 
@@ -43,7 +43,7 @@ Open a link only when its file is missing from the context.
 4. Look for problems in the failed sessions only: [Cases to look for](#cases-to-look-for),
    [Possible points to focus](#possible-points-to-focus), and
    [Context management](#context-management).
-5. Propose fixes as [Proposals](#proposals) describes.
+5. Propose fixes and cuts as [Proposals](#proposals) describes.
 6. Append the entry of this run as [Journal](#journal) describes.
 
 ## Journal
@@ -71,8 +71,9 @@ When this skill runs from another directory, use the path of `journal.py` next t
   - `sessions`: each with `id` and `failed`, the list of failed criteria
   - `failures`: the number of sessions that failed each criterion
   - `coverage`: the share of reviewed sessions that invoked at least one skill
-  - `proposals`: each with `file`, `text`, and `decision` (`applied`, `skipped`, or `undecided`)
-- Do not propose a fix again when `skipped` prints it.
+  - `proposals`: each with `kind` (`fix`, `cut`, or `duplicate`), `file`, `text`,
+    and `decision` (`applied`, `skipped`, or `undecided`)
+- Do not propose a fix, a cut, or a duplicate again when `skipped` prints it.
   If a new session gives new evidence, propose it and cite that session.
 
 ## Scope of the review
@@ -185,6 +186,14 @@ Notes for the proposals:
   another file or delete it.
 - If no installed skill covers a task that failed sessions repeat,
   a proposal can create a new skill. Give its `name` and `description`.
+- On top of the fixes, propose 2 cuts and 1 duplicate, so a run has up to 7 proposals:
+  - A cut deletes or shortens a rule that did not change what the agent did,
+    or that uses more words than its fact needs.
+  - A duplicate finds two rules that repeat or contradict each other
+    and keeps one version. Name both rules.
+- Look for cuts and duplicates in any reviewed session, failed or not,
+  but only in the rule files that the session had in its context.
+- When no candidate is found, propose fewer and say which kind had none.
 - Before the proposals, print one summary line: the number of reviewed sessions,
   the number of failed sessions with the count per criterion, and the skill coverage.
 - Show the proposals in the chat.
