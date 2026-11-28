@@ -8,7 +8,7 @@ description: >-
 
 # Report review
 
-Clean up a report in `notes/` and check its claims against the code.
+Fix the form of a report in `notes/` and check its claims against the code.
 
 ## DependsOn
 
@@ -24,7 +24,7 @@ core requirements and say so.
 
 ## Procedure
 
-### 1. Clean up: edit in place
+### 1. Fix the form: edit in place
 
 - Fix every formatting, language, and filler violation of the core requirements
   directly in the file
@@ -52,7 +52,7 @@ Run the profile's checks. Also check the content rules of the core requirements.
 ## Output Format
 
 ```text
-Cleanup: <N> edits (<rule IDs>)
+Form fixes: <N> edits (<rule IDs>)
 
 Findings:
 1. [wrong | missing | unverifiable | <rule ID>] <section> - <problem>
