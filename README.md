@@ -38,6 +38,7 @@ marketplace to update the plugin automatically.
 │       ├── code-python.instructions.md          Python coding style
 │       ├── markdown.instructions.md             formatting checks for all *.md files
 │       ├── prose.instructions.md                how developer-facing prose reads, in all *.md files
+│       ├── context-files.instructions.md        where a rule of an AI context file lives
 │       ├── notes.instructions.md                path, task ID, and language of agent-written notes in notes/
 │       ├── plans.instructions.md                how a plan in notes/ changes: in place, with no history
 │       ├── reports.instructions.md              content requirements for reports about existing code in notes/
@@ -70,6 +71,7 @@ flowchart TD
         BP["skill: best-practices"]
         RR["skill: report-review"]
         RW["skill: report-write"]
+        RF["skill: reflect"]
         RV["skill: review"]
         TR["skill: tour"]
     end
@@ -78,6 +80,7 @@ flowchart TD
         NT["instruction: notes"]
         REP["instruction: reports"]
         RO["instruction: reports-overview"]
+        CF["instruction: context-files"]
         PR["instruction: prose"]
         MD["instruction: markdown"]
     end
@@ -94,4 +97,7 @@ flowchart TD
     REP -.-> NT
     NT -.-> PR
     NT -.-> MD
+    RF --> CF
+    CF -.-> PR
+    CF -.-> MD
 ```
