@@ -30,7 +30,7 @@ the next batch.
 ## Source priority
 
 1. Issue tracker: issue titles, descriptions, and comments, pull request descriptions, and
-   review comments. Here the team writes to each other, so these are the words people use
+   review comments. Here the team writes to each other, so these are the words the team uses
 2. Docs: README, `docs/`, wiki, architecture decision records (ADRs), onboarding notes
 3. Code: names of modules, types, functions, enum values, config keys, and API routes. Code
    shows what exists. Its names can be older than a rename and can contain implementation words
@@ -54,9 +54,9 @@ identifier under `_Code_` when it differs from the term.
 5. Drop general programming terms such as timeout, retry, or DTO. Drop words seen only once in
    all sources
 6. Group the words into concepts and pick each canonical term by the source priority
-7. Collect the open cases: a tie between words, one word for two concepts, or a meaning in docs
-   or code that contradicts the tracker. Ask the user about all of them in one batch. Put the
-   recommended option first
+7. Collect the open cases. An open case is a tie between words, one word for two concepts, or a
+   meaning in docs or code that contradicts the tracker. Ask the user about all of them in one
+   batch. Put the recommended option first
 8. Write the file from [GLOSSARY.md.template](assets/GLOSSARY.md.template). For an area with
    its own words, write `GLOSSARY.md` inside the area and list it in a root `GLOSSARY-MAP.md`
 9. Update the tracker comment with the range of items read so far
