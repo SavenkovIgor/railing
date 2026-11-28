@@ -75,7 +75,7 @@ Why: the user opens the key items in one click and does not search the conversat
 
 ## Efficiency
 
-Each request sends the whole conversation again. The cost grows with the number of steps and the size of the context, not with the effort. Cut steps and bulky tool output. Keep the full depth of the work.
+Each request sends the whole conversation again. A cache makes the repeated part cheaper, but not free. Each step adds one more request, and each large tool output stays in the context for the rest of the task. A long context also lowers the quality of the answers. Cut steps and bulky tool output. Keep the full depth of the work.
 
 - Batch independent lookups (reads, searches, diagnostics) into one round of parallel tool calls. A second round is only for questions the first round's answers raised.
 - Some long-running commands send no notification when they complete. Examples are a task that you read with `get_task_output` and a build that you check with `get_errors`. To recheck by hand, use exponential backoff: wait 2s, 4s, 8s, and 16s, then 32s for each later check. Do not poll in a tight loop.
