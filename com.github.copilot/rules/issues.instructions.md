@@ -26,3 +26,9 @@ Keep the body of an issue no longer than the diff it plans. The minimum is three
 ✔ Three lines: `Problem: the link to prose.instructions.md is broken`, `Place: AGENTS.md, line 12`, `Fix: add the leading /`
 
 Why: the user reads the issue and then reviews the diff. An issue longer than its diff costs more time to read than the fix costs to review.
+
+## Decisions for the user
+
+Ask the user for at most two decisions in one issue, with the recommended option first. When an issue needs more decisions, split it.
+
+Why: the user works in slots of one or two minutes and makes one or two decisions in one slot. An issue with more decisions does not fit one slot.

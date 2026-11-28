@@ -104,9 +104,7 @@ Keep the body of an issue within 50 lines. Plan each commit to change at most 50
 
 A commit or a pull request that only moves or deletes text can go over its limit. If you split a move, the rule stays in two places, or in none, between the two merges.
 
-Ask the user for at most two decisions in one issue, with the recommended option first. When an issue needs more decisions, split it.
-
-Why: the user works in slots of one or two minutes. In one slot, the user makes one or two decisions and reviews one commit. A change in this repository edits rules in prose, not logic, and a reviewer reads each changed line as a rule. A commit of one topic fits one slot. A pull request of up to four such commits stays reviewable commit by commit.
+Why: the user works in slots of one or two minutes. In one slot, the user reviews one commit. A change in this repository edits rules in prose, not logic, and a reviewer reads each changed line as a rule. A commit of one topic fits one slot. A pull request of up to four such commits stays reviewable commit by commit.
 
 ## Closing issues from a pull request
 
