@@ -111,6 +111,10 @@ In every pull request to this repository, the first commit contains only the ver
 
 Why: the bump then does not depend on the rest of the change, and a reviewer sees the new version at once.
 
+When the session fixes one issue, push the branch and open its pull request without asking the user. When it fixes more than one, ask the user before you open a pull request.
+
+Why: an issue in this repository is small enough for one pull request, so opening it is not a separate decision. The user reviews the change in the pull request.
+
 ## Size of an issue, a commit, and a pull request
 
 Keep the body of an issue within 50 lines. Plan each commit to change at most 50 lines and each pull request at most 200 lines. Count added plus removed lines in the diff, without the version bump. When a draft issue, a planned pull request, or a pull request in progress goes over a limit, suggest a split to the user. Each part of a split pull request becomes its own issue with its own pull request.
@@ -123,7 +127,7 @@ Why: the user works in slots of one or two minutes. In one slot, the user makes 
 
 ## Closing issues from a pull request
 
-Add a closing line to the pull request description only for a GitHub issue that the user gives in the conversation. Put the line on its own, outside any list or quote:
+Add a closing line to the pull request description only for a GitHub issue that the user gives in the conversation. An issue that you pick from the tracker at the user's request counts as given. Put the line on its own, outside any list or quote:
 
 ```text
 Closes #123

@@ -84,15 +84,18 @@ Expect the user to stop any console call that is not obvious at a glance. If the
 
 - If the user interrupts a console call, ask what to do next or return to a narrower tool. Agents tend to retry the same action as a reworded command. An interrupt means no, not "try another form".
 
-**`run_in_terminal` for read-only filesystem operations is FORBIDDEN.** Use the substitution table below instead:
+Run each read-only filesystem operation through its IDE tool:
 
 | Instead of | Use |
 |---|---|
-| `ls`, `find` | `Explore` subagent or `read_file` on the directory |
-| `grep`, `rg` | `Explore` subagent with a targeted query |
+| `ls` | `list_dir` |
+| `find` | `file_search` with a glob |
+| `grep`, `rg` | `grep_search` |
 | `cat`, `head`, `tail` | `read_file` |
-| `wc`, `stat` | `Explore` subagent |
-| `Test-Path`, `Get-ChildItem`, `Get-Command` (is a tool or file present?) | `glob` over the known install or output folder |
+| `wc` | `read_file`, which reports the total line count |
+| `Test-Path`, `Get-ChildItem`, `Get-Command` (is a tool or file present?) | `file_search` with a glob over the known install or output folder |
+
+Use the `Explore` subagent only for a broad search across many files, when one direct call cannot answer the question.
 
 ## Artifacts and references
 
