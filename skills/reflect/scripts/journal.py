@@ -8,7 +8,8 @@ from pathlib import Path
 
 JOURNAL_FILE = Path.home() / ".local" / "state" / "railing" / "reflect" / "journal.jsonl"
 MAX_AGE = timedelta(weeks=4)
-ENTRY_FIELDS = {"date", "sessions", "failures", "coverage", "proposals"}
+ENTRY_FIELDS = {"date", "sessions", "failures", "coverage", "skills", "proposals"}
+STARTERS = {"user", "model"}
 DECISIONS = {"applied", "skipped", "undecided"}
 KINDS = {"fix", "cut", "duplicate"}
 
@@ -44,6 +45,14 @@ def validate_proposal(proposal: object) -> None:
     require(proposal.get("decision") in DECISIONS, f"each proposal needs a `decision` from {sorted(DECISIONS)}")
 
 
+def validate_skills(skills: object) -> None:
+    require(isinstance(skills, dict), "`skills` must map each skill name to its invocations")
+    for counts in skills.values():
+        require(isinstance(counts, dict) and counts.keys() == STARTERS
+                and all(type(count) is int and count >= 0 for count in counts.values()),
+                f"each skill in `skills` needs exactly the counts {sorted(STARTERS)} as non-negative integers")
+
+
 def validate_entry(entry: object) -> None:
     require(isinstance(entry, dict), "the entry must be a JSON object")
     require(entry.keys() == ENTRY_FIELDS, f"the entry must have exactly the fields {sorted(ENTRY_FIELDS)}")
@@ -56,6 +65,7 @@ def validate_entry(entry: object) -> None:
     require(all(type(count) is int for count in failures.values()), "each count in `failures` must be an integer")
     coverage = entry["coverage"]
     require(type(coverage) in (int, float) and 0 <= coverage <= 1, "`coverage` must be a share from 0 to 1")
+    validate_skills(entry["skills"])
     require(isinstance(entry["proposals"], list), "`proposals` must be a list")
     for proposal in entry["proposals"]:
         validate_proposal(proposal)
