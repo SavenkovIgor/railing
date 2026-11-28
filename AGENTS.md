@@ -13,6 +13,8 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
   - `**/*.md`
     - [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) - checks (`MD*`) on the form of any markdown file
     - [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md) - how the text reads
+    - `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
+      - [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md) - where a rule of an AI context file lives
     - `notes/**/*.md`
       - [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md) - path, task ID, and language of any note in `notes/`
       - `notes/**/*.overview.md`
@@ -50,12 +52,6 @@ Rules for links:
 - A file never copies, summarizes, or cites single rules of another file, by text or by ID. It also never links to that file later in the document.
 
 Why: a copied or cited rule drifts from its source. A reader who follows a link to one rule skips the rest of that file. An instruction attaches by `applyTo` on its own, while a skill runs only when someone invokes it. So an instruction that depends on a skill depends on something that is not always loaded. A skill can run before the file it works on is in the context, and then `applyTo` has not attached anything yet. There, a link costs less than a missing rule.
-
-## Where a duplicated rule stays
-
-When the same rule appears in an instruction file and in a skill, keep it in the instruction. By default, remove it from the skill.
-
-Why: an instruction applies by default through `applyTo`, while a skill applies only when someone invokes it.
 
 ## Where a new rule lives
 
