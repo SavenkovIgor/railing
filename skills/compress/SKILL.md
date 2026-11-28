@@ -10,8 +10,7 @@ argument-hint: "One markdown file"
 # Compress
 
 Make one markdown file shorter with the same meaning. Propose to delete the sentences that
-repeat earlier ones, and propose shorter wording that passes two checks. The user decides on
-each proposal.
+repeat earlier ones, and propose shorter wording that passes two checks.
 
 ## DependsOn
 
@@ -37,9 +36,8 @@ each proposal.
    5. When either check fails, drop the variant
 5. Ask the user about each proposal, a deletion or a rewrite, as its own question in the dialog
    tool: apply or skip. Agents tend to apply the deletions that look obvious without a
-   question. Ask about every proposal, and edit the file only after the answers
-6. Apply only the accepted proposals
-7. Commit the result separately from other changes
+   question. After all answers, apply only the accepted proposals
+6. Commit the result separately from other changes
 
 ## Output Format
 
