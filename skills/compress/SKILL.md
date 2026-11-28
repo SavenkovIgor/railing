@@ -44,12 +44,15 @@ Make one markdown file shorter with the same meaning.
 
 ## Output Format
 
-Each question shows the full paragraph that holds the proposal, before and after the change.
-The reason is the line that already states the fact, the claim about the model, or the word
-count.
+The user decides from the question alone, without the file. Each question shows the full
+paragraph or list item that holds the proposal, before and after the change. Do not shorten
+either text, and do not refer to a line number. The reason quotes the sentence that already
+states the fact, or names the claim about the model or the word count.
+
+Why: a line number or a fragment sends the user to the file to check the change.
 
 ```text
-Line <N>, <deletion | questionable deletion | rewrite>. <reason>
+<deletion | questionable deletion | rewrite>. <reason>
 Original: <full paragraph before the change>
 Variant: <full paragraph after the change>
 ```
