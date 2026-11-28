@@ -7,6 +7,12 @@ applyTo: '**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}'
 
 Rules for the harness, the AI context files: `AGENTS.md`, skills, instruction files, and agents.
 
+## Where a new rule lives
+
+Put a rule in the narrowest place that always loads it. A rule that applies to files by glob goes in an instruction file. A procedure that runs on demand goes in a skill. A rule that needs its own context or tool limits goes in an agent. When a program can check the rule, write the check (a task, a linter, a hook) instead of prose.
+
+Why: a rule in a wider place than it needs costs context on every task. A rule in a skill loads only when someone invokes it.
+
 ## Where a duplicated rule stays
 
 When the same rule appears in an instruction file and in a skill, keep it in the instruction. By default, remove it from the skill.
