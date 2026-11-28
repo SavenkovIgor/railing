@@ -112,7 +112,7 @@ Why: the user opens the key items in one click and does not search the conversat
 
 If a needed instruction file, skill, or agent is not in your context, do not search the disk for it (home, plugin caches, other repositories). A read of the file at its default path from the system layout is not a search. If that read finds the file, apply it and tell the user that it was missing from the context. Otherwise, stop and tell the user what is missing. Name the likely cause, such as a disabled plugin or a file that the IDE did not attach. Propose a fix, such as a check of the plugin or a reload of the window. Ask whether to continue without it.
 
-Why: the user auto-approves reads at the default paths. Each call of a search outside the workspace waits for a manual approval.
+Why: each search call outside the workspace waits for a manual approval. A read at a default path is one call that the user checks at a glance or auto-approves.
 
 ## Efficiency
 
