@@ -62,6 +62,9 @@ These principles inform the writing. They do not require the result to be
 - Cut filler, bureaucratic phrasing, and redundancy. Keep articles and
   conjunctions: write `Run the task and check the output`, not
   `Run task, check output`.
+- Give each sentence a fact that no earlier sentence of the section states.
+  Agents tend to repeat the previous sentence in other words. Add a `Why:`
+  line only for a reason that the rule does not contain.
 - Do not open with an intro that restates the title or close with a summary
   that repeats the sections.
 - Remove excessive claims, hedges, unexplained jargon, idioms, and
@@ -120,6 +123,13 @@ These principles inform the writing. They do not require the result to be
 10. Prefer present tense for clarity
     ✘ "The system was designed to support multiple platforms."
     ✔ "The system supports multiple platforms."
+
+11. Give each sentence a new fact
+    ✘ "Prefer a path from the repository root. You can use a `..` path. This
+        is a preference, not a hard rule."
+    ✔ "Prefer a path from the repository root."
+    ✘ "Every link works. Why: a broken link sends the reader nowhere."
+    ✔ "Every link works."
 ```
 
 ## Format technical content
