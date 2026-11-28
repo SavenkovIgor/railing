@@ -23,7 +23,7 @@ Why: a copied or cited rule drifts from its source. A reader who follows a link 
 
 ## Phrasing of requirements
 
-State each requirement positively: say what to do. Add a prohibition ("not here, not there") only for a mistake that the user reported or that you saw in the session. Name that mistake. A guess about how models behave is not a mistake in practice.
+State each requirement positively: say what to do. Add a prohibition ("not here, not there") only for a mistake seen in practice.
 
 When an edit replaces one option with another, write only the new option. Agents tend to keep the old option as a contrast. The reader of the new text never saw the old option. An old version of the text does not show a mistake in practice.
 
