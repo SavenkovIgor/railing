@@ -46,6 +46,7 @@ marketplace to update the plugin automatically.
 │       └── reports-overview.instructions.md     structure and checks for *.overview.md reports
 └── skills/
     ├── best-practices/                          validate files against best-practice references
+    ├── compress/                                delete repeats and propose shorter wording in one markdown file
     ├── debug-context/                           inspect the initial AI context state
     ├── decision-flow/                           walk through open decisions in short rounds of questions
     ├── design-system/                           create or audit design systems
@@ -70,6 +71,7 @@ The diagram shows which rule and skill files depend on which. A solid arrow mean
 flowchart TD
     subgraph SK["Skills"]
         BP["skill: best-practices"]
+        CP["skill: compress"]
         RR["skill: report-review"]
         RW["skill: report-write"]
         RF["skill: reflect"]
@@ -90,6 +92,7 @@ flowchart TD
     RV --> BP
     BP --> PR
     BP --> MD
+    CP --> PR
     RR --> NT
     RR --> REP
     RW --> RO
