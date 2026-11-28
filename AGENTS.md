@@ -14,7 +14,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
     - [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) - checks (`MD*`) on the form of any markdown file
     - [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md) - how the text reads
     - `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
-      - [context-files.instructions.md](/com.github.copilot/rules/context-files.instructions.md) - where a rule of an AI context file lives
+      - [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md) - where a rule of an AI context file lives
     - `notes/**/*.md`
       - [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md) - path, task ID, and language of any note in `notes/`
       - `notes/**/*.overview.md`

@@ -1,11 +1,11 @@
 ---
-name: Context File Requirements
+name: Harness Requirements
 applyTo: '**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}'
 ---
 
-# Context file requirements
+# Harness requirements
 
-Rules for AI context files: `AGENTS.md`, skills, instruction files, and agents.
+Rules for the harness, the AI context files: `AGENTS.md`, skills, instruction files, and agents.
 
 ## Where a duplicated rule stays
 
