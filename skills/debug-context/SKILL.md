@@ -105,46 +105,44 @@ Columns:
 - Type - `memory-index`, `memory-file`, `conversation-cache`, `settings`, or `other`.
 - Content in Context? - `full`, `reference`, or `not loaded`.
 
-### IDE & Workspace Context (if applicable)
+### IDE and Workspace Context (if applicable)
 
-Open files, active editor selection, terminal output, problems panel,
-git state, environment metadata, etc.
-*Skip this table entirely if your environment is not an IDE.*
+List the IDE context: open files, the editor selection, terminal output, the problems panel, the git state, and environment metadata.
+*If your environment is not an IDE, skip this table.*
 
 | # | Context Item | Value / Path | Injected As |
 |---|--------------|--------------|-------------|
 
 Columns:
 
-- Injected As - `full-content` · `path-reference` · `metadata`
+- Injected As - `full-content`, `path-reference`, or `metadata`.
 
 ### Workspace Task Definitions (if applicable)
 
-Tasks, run configurations, or build targets injected from workspace config
-(e.g. `tasks.json`, `launch.json`, `Makefile`).
-*Skip this table entirely if no task definitions are detected.*
+List the tasks, run configurations, and build targets from workspace configuration files, such as `tasks.json`, `launch.json`, or `Makefile`.
+*If you find no task definitions, skip this table.*
 
 | # | Task Name | Source File | Type / Group | Content in Context? |
 |---|-----------|-------------|--------------|---------------------|
 
 Columns:
 
-- Source File - config file path
-- Type / Group - `build` · `test` · `run` · `lint` · `deploy` · `other`
-- Content in Context? - `full` · `reference`
+- Source File - the path of the configuration file.
+- Type / Group - `build`, `test`, `run`, `lint`, `deploy`, or `other`.
+- Content in Context? - `full` or `reference`.
 
-### Environment & Isolation
+### Environment and Isolation
 
-Runtime environment details: platform, shell, working directory,
-isolation model (worktrees, sandboxes, containers), permission mode.
+List the runtime environment: the platform, the shell, the working directory, the isolation model, and the permission mode.
+An isolation model is a worktree, a sandbox, or a container.
 
 | # | Property          | Value                                                 |
 |---|-------------------|-------------------------------------------------------|
 | 1 | Platform          | ...                                                   |
 | 2 | Shell             | ...                                                   |
 | 3 | Working Directory | ...                                                   |
-| 4 | Isolation Model   | ... (e.g. `git worktree`, `container`, `none`)        |
-| 5 | Permission Mode   | ... (e.g. `auto-allow`, `prompt-per-tool`, `unknown`) |
+| 4 | Isolation Model   | ..., such as `git worktree`, `container`, or `none`   |
+| 5 | Permission Mode   | ..., such as `auto-allow` or `prompt-per-tool`        |
 | 6 | Git Branch        | ...                                                   |
 | 7 | Git Status        | ...                                                   |
 
