@@ -148,27 +148,25 @@ An isolation model is a worktree, a sandbox, or a container.
 
 ## Notes
 
-- If you cannot determine a field with certainty, write `unknown` - do not guess.
-- If a file path was mentioned anywhere in your context (system prompt, prior message,
-  tool result), include it. If you know only the name but not the path, write `path unknown`.
-- "Content in Context?" answers whether the **text body** of the artifact is in your
-  context window right now, versus only its name or path being referenced.
-- `IDE & Workspace Context` and `Workspace Task Definitions` are IDE-specific -
-  omit them cleanly if not applicable,
-  do not force-fill with unrelated data.
-- For `Tools & Capabilities`, if there are more than ~30 tools, group MCP tools
-  by server and list counts instead of individual rows.
+- If you are not sure of a field, write `unknown`.
+- If your context gives the path of a file anywhere, include the path. A system prompt, a prior message, and a tool result all count.
+  If you know only the name, write `path unknown`.
+- "Content in Context?" tells whether the **text body** of the artifact is in your context window now, or only its name or path.
+- `IDE and Workspace Context` and `Workspace Task Definitions` apply only to an IDE.
+  If they do not apply, omit them. Do not fill them with unrelated data.
+- If `Tools and Capabilities` has more than about 30 tools, group the MCP tools by server.
+  Give one row with the count per server instead of one row per tool.
 
 ### Path Location Taxonomy
 
-Used in the Location column of any table with a file path. Pick the *most specific* matching value:
+Write one of these values in the Location column of each table with a file path. Pick the *most specific* value that matches.
 
-| Value        | Meaning                                                   | Typical paths                                          |
-|--------------|-----------------------------------------------------------|--------------------------------------------------------|
-| `repo`       | Inside the current git workspace / project                | `./`, relative paths inside workspace                  |
-| `user`       | User home dir - personal config & dotfiles                | `~`, `%USERPROFILE%`, `AppData/Roaming` (user-level)   |
-| `ide-ext`    | IDE extension installation directory                      | VS Code `extensions/`, Cursor extensions               |
-| `ide-config` | IDE user-level config / settings (non-extension)          | `Code/User/`, `.cursor/`, `.vscode/` outside repo      |
-| `agent`      | AI framework's own runtime storage                        | `/memories/`, session cache, Copilot workspace storage |
-| `system`     | System-wide / global install paths                        | `/usr/`, `/etc/`, `Program Files/`                     |
-| `injected`   | No real file - content embedded directly in system prompt | n/a                                                    |
+| Value        | Meaning                                               | Typical paths                                               |
+|--------------|-------------------------------------------------------|-------------------------------------------------------------|
+| `repo`       | Inside the current git workspace or project           | `./`, relative paths inside the workspace                   |
+| `user`       | The user home directory: personal config and dotfiles | `~`, `%USERPROFILE%`, `AppData/Roaming` (user-level)        |
+| `ide-ext`    | IDE extension installation directory                  | VS Code `extensions/`, Cursor extensions                    |
+| `ide-config` | IDE user-level config or settings, not an extension   | `Code/User/`, `.cursor/`, `.vscode/` outside the repository |
+| `agent`      | AI framework's own runtime storage                    | `/memories/`, session cache, Copilot workspace storage      |
+| `system`     | System-wide or global install paths                   | `/usr/`, `/etc/`, `Program Files/`                          |
+| `injected`   | No real file: the system prompt holds the content     | n/a                                                         |
