@@ -98,6 +98,10 @@ When the session fixes one issue, push the branch and open its pull request with
 
 Why: an issue in this repository is small enough for one pull request, so opening it is not a separate decision. The user reviews the change in the pull request.
 
+If the harness can subscribe to the activity of a pull request, subscribe right after you open one. Do not ask the user first.
+
+Why: the user leaves review comments in the pull request. The subscription brings each comment into the session, so the user does not need to tell the agent about it.
+
 ## Size of an issue, a commit, and a pull request
 
 Keep the body of an issue within 50 lines. Plan each commit to change at most 50 lines and each pull request at most 200 lines. Count added plus removed lines in the diff, without the version bump. When a draft issue, a planned pull request, or a pull request in progress goes over a limit, suggest a split to the user. Each part of a split pull request becomes its own issue with its own pull request.
