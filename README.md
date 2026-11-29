@@ -15,7 +15,7 @@ To install the railing plugin in VS Code, open this URL:
 
 The URL installs the plugin and a marketplace that lists only this plugin.
 
-VS Code shows no update button for this plugin. To update it, run this command in a Copilot chat:
+To update the plugin, run this command in a Copilot chat:
 
 ```text
 /plugin update railing@railing
