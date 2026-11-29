@@ -11,10 +11,19 @@ the only directory VS Code reads them from, so the plugin is VS Code first. Skil
 
 To install the railing plugin in VS Code, open this URL:
 
-`vscode://chat-plugin/install?source=SavenkovIgor/railing&plugin=railing`
+`vscode://chat-plugin/install?source=SavenkovIgor/railing&plugin=railing&harness=copilot`
 
-The URL installs the plugin and a marketplace that lists only this plugin. VS Code uses the
-marketplace to update the plugin automatically.
+The URL installs the plugin and a marketplace that lists only this plugin. The `harness=copilot`
+parameter makes the Copilot harness the owner of the plugin, so VS Code does not ask where to
+install it.
+
+VS Code shows no update button for a plugin that the Copilot harness owns. To update the plugin,
+run these commands in a Copilot chat:
+
+```text
+/plugin marketplace update railing
+/plugin update railing
+```
 
 ## Contents
 
