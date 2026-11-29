@@ -1,9 +1,9 @@
 ---
 name: design-system
 description: >-
-  You should use this skill when: designing or auditing a design system;
-  extracting design tokens from code; validating design tokens and UI consistency;
-  reviewing implementation against spec; ensuring design best practices.
+  You should use this skill when: designing or auditing a design system,
+  extracting design tokens from code, validating design tokens and UI consistency,
+  reviewing an implementation against the spec, applying design best practices.
 ---
 
 # Design System Skill
@@ -27,39 +27,39 @@ Create, audit, or update a project's `DESIGN.md` and keep the UI code consistent
    - All states: default, hover, active, disabled, loading, error
    - Variants keyed by semantic role, not appearance
 4. Document interactions - transitions, animation durations, zoom/scale behavior
-5. Write `DESIGN.md` using the [template](assets/DESIGN.md.template) at project root or `docs/`.
-6. Define design tokens - create a token file (`tokens.css`, Tailwind, or JS) replacing all raw values with names.
-7. Validate the draft - trace every value in `DESIGN.md` to code or design decision. Flag assumptions.
+5. Write `DESIGN.md` from the [template](assets/DESIGN.md.template). Put it at the project root or in `docs/`.
+6. Define design tokens - create a token file (`tokens.css`, Tailwind, or JS) that gives a name to each raw value.
+7. Validate the draft - trace every value in `DESIGN.md` to the code or to a design decision. Flag each value without a source as an assumption.
 
 ### Mode: Audit Project
 
-1. Read `DESIGN.md` - load the current design spec.
+1. Read the current `DESIGN.md`.
 2. Scan UI source files for:
-   - Hex/rgba color literals outside token file
-   - Pixel sizes not in spacing scale
-   - Font sizes/weights not in typography scale
-   - Border-radius/shadow values not in shape scale
+   - Hex/rgba color literals outside the token file
+   - Pixel sizes not in the spacing scale
+   - Font sizes/weights not in the typography scale
+   - Border-radius/shadow values not in the shape scale
 3. Classify findings:
-   - 🔴 Critical - contradicts DESIGN.md (wrong color or spacing)
-   - 🟡 Token opportunity - matches DESIGN.md but is raw literal
-   - 🔵 Undocumented - consistent but not in DESIGN.md
-4. Report findings prioritized by severity.
-5. Fix - replace raw literals with tokens after user confirms.
+   - 🔴 Critical - contradicts `DESIGN.md` (wrong color or spacing)
+   - 🟡 Token opportunity - matches `DESIGN.md` but is a raw literal
+   - 🔵 Undocumented - consistent, but missing from `DESIGN.md`
+4. Report the findings in order of severity.
+5. Fix - after the user confirms, replace the raw literals with tokens.
 
 ### Mode: Update `DESIGN.md`
 
-1. Identify changes: new component, added color, interaction pattern.
-2. Edit only affected sections; don't restructure.
-3. Additive changes are always safe.
-4. Mark breaking changes with `> ⚠️ Breaking:` and migration path.
+1. Find the changes, such as a new component, a new color, or a new interaction pattern.
+2. Edit only the affected sections. Keep the structure of the file.
+3. An additive change needs no migration path.
+4. Mark each breaking change with `> ⚠️ Breaking:` and add its migration path.
 
 ## Best Practices Reference
 
-See [Design System Best Practices](references/best-practices.md) for foundational principles to apply when creating or reviewing any design system.
+Apply the [Design System Best Practices](references/best-practices.md) when you create or review a design system.
 
 ## Output Format
 
-- [ ] `DESIGN.md` placed at project root or `docs/`
+- [ ] `DESIGN.md` placed at the project root or in `docs/`
 - [ ] All foundations documented: spacing, color roles, typography, radius, shadows
 - [ ] Every semantic color has a name (not just a hex value)
 - [ ] All reusable components documented with all interactive states
