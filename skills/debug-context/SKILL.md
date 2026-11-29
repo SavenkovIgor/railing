@@ -51,61 +51,59 @@ Columns:
 
 ### Skills
 
-Conditionally activated knowledge bundles - domain-specific behaviors
-that can trigger automatically (by file type, import, keyword, context)
-or be invoked explicitly. Distinguished from Commands by having
-activation logic and/or persistent behavioral modifications.
+List the knowledge bundles that activate on a condition.
+A skill activates on a file type, an import, a keyword, or the context, or the user invokes it.
+A skill differs from a command: it has activation logic, a lasting effect on behavior, or both.
 
 | # | Skill Name | Path | Location | Activation Trigger | Active Now? | Content in Context? |
 |---|------------|------|----------|--------------------|-------------|---------------------|
 
 Columns:
 
-- Location - see *Path Location Taxonomy* in Notes
+- Location - a value from *Path Location Taxonomy* in Notes.
+- Activation Trigger - `keyword`, `model-detected relevance`, `file-pattern`, `manual-only`, or `always-on`.
+- Active Now? - `yes` if the content is loaded and affects behavior, `no` if the skill is available but inactive.
+  Write `n/a` if the environment has no passive activation, and `unknown` if you cannot tell.
+- Content in Context? - `full`, `reference`, or `not loaded`.
 
-Activation Trigger - keyword / model-detected relevance/ file-pattern / manual-only / always-on
-Active Now? - yes (content loaded and influencing behavior) / no (available but dormant) / n/a (environment has no concept of passive activation) / unknown
-Content in Context? - full / reference / not loaded
+### MCP Servers and Extensions
 
-### MCP Servers & Extensions
-
-External tool integrations - MCP servers, IDE extensions exposing tools, etc.
+List the external tool integrations, such as MCP servers and IDE extensions that expose tools.
 
 | # | Server / Extension Name | Config Path | Location | Tools Exposed | Status |
 |---|-------------------------|-------------|----------|---------------|--------|
 
 Columns:
 
-- Location - see *Path Location Taxonomy* in Notes
-- Tools Exposed - list of tool names visible to you right now (truncate to first 5 + count if many)
-- Status - `connected` · `listed-only` · `unknown`
+- Location - a value from *Path Location Taxonomy* in Notes.
+- Tools Exposed - the names of the tools that you see now. If there are more than 5, list the first 5 and the count of the rest.
+- Status - `connected`, `listed-only`, or `unknown`.
 
-### Tools & Capabilities
+### Tools and Capabilities
 
-All tools available in this session - native, deferred, and MCP-provided.
+List all tools of the session: built-in, deferred, and MCP tools.
 
 | # | Tool Name | Source | Category | Availability |
 |---|-----------|--------|----------|--------------|
 
 Columns:
 
-- Source - `built-in` · `deferred` · `mcp:<server-name>` · `extension:<name>`
-- Category - `file` · `terminal` · `search` · `web` · `browser` · `planning` · `memory` · `scheduling` · `ide` · `other`
-- Availability - `immediate` (callable right now) · `deferred` (requires fetch/activation first) · `unknown`
+- Source - `built-in`, `deferred`, `mcp:<server-name>`, or `extension:<name>`.
+- Category - `file`, `terminal`, `search`, `web`, `browser`, `planning`, `memory`, `scheduling`, `ide`, or `other`.
+- Availability - `immediate` if you can call the tool now, `deferred` if you must fetch or activate it first, or `unknown`.
 
-### Persistent State & Memory
+### Persistent State and Memory
 
-File-based memory, conversation history, cached context, or any persistent
-state loaded into this session automatically.
+List the persistent state that the session loaded on its own: file-based memory, conversation history, and cached context.
 
 | # | Item | Path / Location | Location | Type | Content in Context? |
 |---|------|-----------------|----------|------|---------------------|
 
 Columns:
 
-- Location - see *Path Location Taxonomy* in Notes
-- Type - `memory-index` · `memory-file` · `conversation-cache` · `settings` · `other`
-- Content in Context? - `full` · `reference` · `not loaded`
+- Location - a value from *Path Location Taxonomy* in Notes.
+- Type - `memory-index`, `memory-file`, `conversation-cache`, `settings`, or `other`.
+- Content in Context? - `full`, `reference`, or `not loaded`.
 
 ### IDE & Workspace Context (if applicable)
 
