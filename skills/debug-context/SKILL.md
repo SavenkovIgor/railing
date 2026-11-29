@@ -1,57 +1,53 @@
 ---
 name: debug-context
 description: >-
-  A manual debug command of the user. It snapshots the AI context
-  init state (instructions, commands, skills, MCP servers, and tools loaded
-  into the session before the user typed anything) for debugging purposes.
+  A manual debug command of the user. It prints a snapshot of the init state
+  of the AI context: the instructions, commands, skills, MCP servers, and
+  tools that the session loaded before the user typed anything.
 disable-model-invocation: true
 ---
 
 # Debug: AI Context Artifacts - Init State Snapshot
 
-**STRICT RULE: Do NOT read files, search the codebase, call tools, or fetch any external data.
-Report ONLY what is already present in your current context right now.**
+**Report only what your context holds now. Do not read files, search the codebase, call tools, or fetch external data.**
 
-Produce a structured snapshot of every AI artifact visible in your context at this moment.
-The goal is to understand the **init state** of this chat session - what was loaded automatically
-before the user typed anything.
+List every AI artifact in your context in the tables below.
+The snapshot shows the **init state** of the chat session: the artifacts that the harness loaded before the user typed anything.
 
 ## Output Format
 
-Print the following tables. If a category has no entries, still print the table header with
-a single row saying `- none detected -`.
+Print the tables below. If a category has no entries, print its table header and one row with `- none detected -`.
 
-### Instructions & Rules
+### Instructions and Rules
 
-Artifacts that shape behavior globally or for specific file patterns
-(system prompts, CLAUDE.md, .cursorrules, custom instructions, etc.).
+List the artifacts that shape behavior for all files or for a file pattern.
+Examples are system prompts, `CLAUDE.md`, `.cursorrules`, and custom instructions.
 
 | # | Name / File | Path | Location | Scope / applyTo | Content in Context? |
 |---|-------------|------|----------|-----------------|---------------------|
-| 1 | …           | …    | …        | …               | full / reference    |
+| 1 | ...         | ...  | ...      | ...             | full / reference    |
 
 Columns:
 
-- Name / File - display name or filename
-- Path - exact path as you know it (repo-relative or absolute); `injected` if embedded in system prompt with no file path
-- Location - see *Path Location Taxonomy* in Notes
-- Scope / applyTo - glob pattern, directory, or `global`
-- Content in Context? - `full` (text is in your context window) · `reference` (only path/name mentioned)
+- Name / File - the display name or the filename.
+- Path - the exact path that you know, relative to the repository or absolute. Write `injected` for content in the system prompt without a file path.
+- Location - a value from *Path Location Taxonomy* in Notes.
+- Scope / applyTo - a glob pattern, a directory, or `global`.
+- Content in Context? - `full` if the text is in your context window, `reference` if only the path or the name is.
 
-### Commands & Prompts
+### Commands and Prompts
 
-User-invocable prompt templates (`.prompt.md`, slash commands
-that are simple prompt expansions without conditional activation logic).
+List the prompt templates that the user can invoke: `.prompt.md` files and slash commands.
+A command expands into a prompt and has no conditions for activation.
 
 | # | Name / File | Path | Location | Invocation | Content in Context? |
 |---|-------------|------|----------|------------|---------------------|
 
 Columns:
 
-- Location - see *Path Location Taxonomy* in Notes
-- Invocation - slash command name or attachment method
-- Content in Context? - `full` (text is in your context window) ·
-  `reference` (only path/name mentioned)
+- Location - a value from *Path Location Taxonomy* in Notes.
+- Invocation - the slash command name or the attachment method.
+- Content in Context? - `full` if the text is in your context window, `reference` if only the path or the name is.
 
 ### Skills
 
