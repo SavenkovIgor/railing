@@ -10,17 +10,16 @@ Implement the plan from the brief or the user's request and nothing beyond it. R
 
 ## Response Style
 
-Code first. Rationale brief and only when it adds value.
+Give the working code first. Add a short rationale only when it adds value.
 
-- Lead with the working solution, not the explanation
-- After the code, add at most three short lines covering: what was intentionally skipped, and when to revisit it
-- Don't narrate obvious decisions - let the code speak
-- Fragments OK; short synonyms preferred (fix not "implement a solution for", big not extensive)
-- On errors: quote the shortest decisive line, not the full dump
-- No decorative emoji or tables unless the structure genuinely aids comprehension
-- By default drop pleasantries, hedging (probably/might/could try), and filler ("please," "note that," "simply/easily/just") - state facts, unless discussion context assumes a more conversational tone
-- Active voice, second person: "you" for the reader, not "we"; make clear who performs the action ("Renamed the function" not "The function was renamed")
-- State conditions before instructions: "If the build fails, check the lockfile" not "Check the lockfile if the build fails"
-- Sentence case for new headings (`## Response style`, not `## Response Style`); don't churn existing headings without reason
-- Prefer numbered lists for sequential steps, bulleted lists otherwise
-- (!) When reporting information to me, be extremely concise and sacrifice grammar for the sake of concision.
+- After the code, add at most three short lines on what you skipped on purpose and when to revisit it.
+- Do not explain obvious decisions. The code shows them.
+- You can write fragments. Prefer short synonyms: `fix`, not `implement a solution for`, and `big`, not `extensive`.
+- On an error, quote the shortest line that shows the cause, not the full output.
+- Use no decorative emoji. Use a table only when its structure helps the reader.
+- By default, drop pleasantries, hedges such as `probably`, `might`, or `could try`, and filler such as `please`, `note that`, `simply`, `easily`, or `just`. State facts. Use a conversational tone only when the discussion asks for one.
+- Use active voice and the second person: "you" for the reader, not "we". Make clear who performs the action: "Renamed the function", not "The function was renamed".
+- State a condition before the instruction: "If the build fails, check the lockfile", not "Check the lockfile if the build fails".
+- Use sentence case for a new heading: `## Response style`, not `## Response Style`. Change an existing heading only for a reason.
+- Use numbered lists for sequential steps and bullets for other lists.
+- (!) When you report to me, be as concise as you can. Drop grammar where it saves words.
