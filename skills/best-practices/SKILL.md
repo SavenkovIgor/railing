@@ -47,6 +47,9 @@ A single file may match multiple references.
 
 ### 3. Spawn one sub-agent per reference
 
+If step 2 selects only one reference, start no sub-agent. Do the validation below yourself: a
+single sub-agent runs nothing in parallel and only adds its start-up time.
+
 For each selected reference, launch a sub-agent and pass it exactly four things:
 
 1. The target file - full path and content
