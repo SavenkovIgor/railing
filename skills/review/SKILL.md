@@ -10,8 +10,8 @@ argument-hint: "File path, uncommitted, or branch"
 
 # Review
 
-Review a file or a change against its intent. Then run the local review skills of the user and
-the project on the same target. Report the findings and leave every file unchanged.
+Review a file or a change against its intent, together with the local review skills of the user
+and the project. Report the findings and leave every file unchanged.
 
 ## DependsOn
 
@@ -28,22 +28,26 @@ the project on the same target. Report the findings and leave every file unchang
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
-3. Read the changed code with its surroundings: callers, tests, and types it touches
-4. Check the change against the [Criteria](#criteria)
-5. Run the local review skills after your own pass, so one report covers general and
-   project-specific rules
-   - Find them in the skills list of the current context and in the skill directories of the
-     project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their `~/`
-     counterparts
-   - Take a skill when its name or description says it reviews code or changes and its scope
-     covers the target
-   - Skip `review` itself, and skip any skill that invokes `review`: it would loop
-   - Invoke each one with the same target and intent, and tell it to report only
-   - Merge its findings into yours: drop a duplicate and keep the higher severity. Prefix each
-     finding from a local skill with its name
-   - If a skill fails or cannot be loaded, list it under `Not checked`. Do not retry it
-6. Run `best-practices` on the changed files only when the user asks for a standards check, and append its
-   report as a separate section
+3. Start all checks in one round of parallel calls. Give each sub-agent the target, the
+   intent, the [Findings](#findings) rules, and the [Output Format](#output-format), and tell it
+   to report only
+   - Own pass: one sub-agent reads the changed code with its callers, tests, and types, and
+     checks it against the [Criteria](#criteria)
+   - Local review skills: one sub-agent per skill
+     - Find them in the skills list of the current context and in the skill directories of the
+       project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
+       `~/` counterparts
+     - Take a skill when its name or description says it reviews code or changes and its scope
+       covers the target
+     - Skip `review` itself, and skip any skill that invokes `review`: it would loop
+   - `best-practices`, only when the user asks for a standards check: run it on the changed files
+     yourself, not in a sub-agent. It starts its own sub-agents, and a sub-agent cannot start one
+   - If you cannot start sub-agents, run the same checks one by one yourself
+4. Merge the results into one report
+   - Drop a duplicate and keep the higher severity
+   - Prefix each finding from a local skill with its name
+   - If a check fails or returns no response, list it under `Not checked`. Do not retry it
+   - Append the `best-practices` report as a separate section
 
 ## Criteria
 
