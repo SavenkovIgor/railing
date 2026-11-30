@@ -28,11 +28,12 @@ and the project. Report the findings and leave every file unchanged.
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
-3. Start all checks in one round of parallel calls. Give each sub-agent the target, the
-   intent, the [Findings](#findings) rules, and the [Output Format](#output-format), and tell it
-   to report only
-   - Own pass: one sub-agent reads the changed code with its callers, tests, and types, and
-     checks it against the [Criteria](#criteria)
+3. Start the sub-agents in one round of parallel calls: two for your own pass and one per local
+   review skill. Give each sub-agent the target, the intent, the [Findings](#findings) rules,
+   and the [Output Format](#output-format), and tell it to report only
+   - Own pass: one sub-agent for [Correctness and tests](#correctness-and-tests) and one for
+     [Security and safety](#security-and-safety). Each reads the changed code with its callers,
+     tests, and types
    - Local review skills: one sub-agent per skill
      - Find them in the skills list of the current context and in the skill directories of the
        project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
@@ -42,6 +43,7 @@ and the project. Report the findings and leave every file unchanged.
      - Skip `review` itself, and skip any skill that invokes `review`: it would loop
    - `best-practices`, only when the user asks for a standards check: run it on the changed files
      yourself, not in a sub-agent. It starts its own sub-agents, and a sub-agent cannot start one
+   - Check [Scope](#scope) yourself: it needs only the diff and the intent
    - If you cannot start sub-agents, run the same checks one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
@@ -51,10 +53,18 @@ and the project. Report the findings and leave every file unchanged.
 
 ## Criteria
 
+### Scope
+
+In uncommitted and branch modes, every changed line traces to the intent. Flag unrelated edits,
+unrequested abstractions, and unrequested options.
+
+### Correctness and tests
+
 - Correctness: the change does what the intent says, including empty input, errors, and limits
-- Scope (uncommitted and branch modes): every changed line traces to the intent. Flag unrelated
-  edits, unrequested abstractions, and unrequested options
 - Tests: a behavior change comes with a test that fails before it and passes after it
+
+### Security and safety
+
 - Security, for the code the change touches
   - Untrusted input that reaches a sink without validation or escaping: SQL, shell, file paths,
     templates, format strings, deserialization, outbound URLs
