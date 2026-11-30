@@ -29,26 +29,7 @@ the project on the same target. Report the findings and leave every file unchang
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
 3. Read the changed code with its surroundings: callers, tests, and types it touches
-4. Check the change against these criteria
-   - Correctness: the change does what the intent says, including empty input, errors, and limits
-   - Scope (uncommitted and branch modes): every changed line traces to the intent. Flag
-     unrelated edits, unrequested abstractions, and unrequested options
-   - Tests: a behavior change comes with a test that fails before it and passes after it
-   - Security, for the code the change touches
-     - Untrusted input that reaches a sink without validation or escaping: SQL, shell, file
-       paths, templates, format strings, deserialization, outbound URLs
-     - A permission check on each new entry point
-     - Secrets in code, configs, and logs
-     - Randomness for tokens and keys from a cryptographic source, and crypto from a standard
-       library
-     - Memory safety in C and C++
-       - An index, a length, or pointer arithmetic outside its buffer
-       - An integer overflow or a signed and unsigned mix in a size
-       - A pointer, a reference, a `string_view`, a `span`, or an iterator that outlives its
-         owner or a change of its container
-       - A read of uninitialized memory
-       - A data race on shared state
-   - Safety: public behavior changes and data loss
+4. Check the change against the [Criteria](#criteria)
 5. Run the local review skills after your own pass, so one report covers general and
    project-specific rules
    - Find them in the skills list of the current context and in the skill directories of the
@@ -63,6 +44,28 @@ the project on the same target. Report the findings and leave every file unchang
    - If a skill fails or cannot be loaded, list it under `Not checked`. Do not retry it
 6. Run `best-practices` on the changed files only when the user asks for a standards check, and append its
    report as a separate section
+
+## Criteria
+
+- Correctness: the change does what the intent says, including empty input, errors, and limits
+- Scope (uncommitted and branch modes): every changed line traces to the intent. Flag unrelated
+  edits, unrequested abstractions, and unrequested options
+- Tests: a behavior change comes with a test that fails before it and passes after it
+- Security, for the code the change touches
+  - Untrusted input that reaches a sink without validation or escaping: SQL, shell, file paths,
+    templates, format strings, deserialization, outbound URLs
+  - A permission check on each new entry point
+  - Secrets in code, configs, and logs
+  - Randomness for tokens and keys from a cryptographic source, and crypto from a standard
+    library
+  - Memory safety in C and C++
+    - An index, a length, or pointer arithmetic outside its buffer
+    - An integer overflow or a signed and unsigned mix in a size
+    - A pointer, a reference, a `string_view`, a `span`, or an iterator that outlives its owner
+      or a change of its container
+    - A read of uninitialized memory
+    - A data race on shared state
+- Safety: public behavior changes and data loss
 
 ## Findings
 
