@@ -86,7 +86,8 @@ When this skill runs from another directory, use the path of `journal.py` next t
   not only the current one.
   Find them with the session history tools, filter by date first,
   and read only the turns that explain a problem.
-- List sessions with `list_sessions` and set `createdAfter` to 48 hours ago.
+- List sessions with `list_sessions`, set `createdAfter` to 48 hours ago,
+  and set `includeArchived: true`. Archived sessions follow the same rules as the others.
   Read each session with `get_session_context` at `detail: summary`.
   Open `digest` with a small `transcriptLimit` only for turns that show a problem.
   Report a session with an empty transcript as unreadable.
