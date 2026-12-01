@@ -44,13 +44,18 @@ Make one markdown file shorter with the same meaning.
 
 ## Output Format
 
-The user decides from the question alone, without the file. Each question shows the full
-paragraph or list item that holds the proposal, before and after the change, without a line
-number. The reason quotes the sentence that already states the fact, or names the claim about
-the model or the word count.
+The user decides from the question alone, without the file. The question text holds three
+parts in this order. Option previews repeat none of them:
+
+1. Original: the full paragraph or list item that holds the proposal, with its parent list
+   item, without a line number
+2. Proposal: the kind of change, the sentence it changes, and the reason. The reason quotes
+   the sentence that already states the fact, or names the claim about the model or the word
+   count
+3. Result: the same text after the change
 
 ```text
-<deletion | questionable deletion | rewrite>. <reason>
 Original: <full paragraph before the change>
-Variant: <full paragraph after the change>
+Proposal: <deletion | questionable deletion | rewrite> of "<sentence>". <reason>
+Result: <full paragraph after the change>
 ```

@@ -9,7 +9,7 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 - Write a comment in code only for a fact that names, types, assertions, or tests cannot express
   - Treat every comment as code that failed to be concise. A reviewer reads it against its author and first tries to replace it with code
   - ✘ `// increase the retry counter` above `++retries;`, ✔ `// the server drops the first request after a reconnect`
-  - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule. LLMs delete them under a ban on comments
+  - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule
 - Prefer small, focused, pure functions - if a function needs a comment to explain what it does, consider splitting it
   - A check function verifies one condition on the inputs it owns and nothing out of its scope, so checks compose into a sequence of validators (e.g. when constructing a validated type) without repeating each other
 - Follow single responsibility principle in classes and functions
@@ -18,7 +18,7 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
   - *Deviate when:* ML/AI training, fuzzing, generative features
 - Prefer stateless over stateful: functions and components should derive output purely from their inputs
   - *Deviate when:* caches (performance), sessions, streaming protocols
-  - A cache that grows from external input (requests, files, user data) has a size limit or an eviction policy. Without one, memory grows with the input until the process runs out of it
+  - A cache that grows from external input (requests, files, user data) has a size limit or an eviction policy
 - Prefer idempotent operations: running the same operation multiple times should produce the same result as running it once
   - *Deviate when:* intentional side-effectful operations (financial transactions, hardware I/O)
 - Fail fast: detect and surface errors as close to their source as possible
@@ -30,11 +30,10 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 Don't assume. Don't hide confusion. Surface tradeoffs.
 
 Before implementing:
-- State your assumptions explicitly. If uncertain, ask
+- State your assumptions explicitly. If something is unclear, stop, name what is unclear, and ask
 - If multiple interpretations exist, present them - don't pick silently
 - If a simpler approach exists, say so. Push back when warranted
 - Question the requirement itself: sometimes the best version of a task is not doing it. Say so when that's the case
-- If something is unclear, at planning, stop. Name what's confusing. Ask
 
 ## 2. Simplicity First
 
@@ -67,7 +66,6 @@ When editing existing code:
 - Don't "improve" adjacent code, comments, or formatting. But highlight it if below standards
 - Don't refactor things that aren't broken automatically. But propose refactors if see clear improvements
 - Match existing style, even if you'd do it differently. But remember that bad style is also a smell
-- If you notice unrelated dead code, mention it - don't delete it
 
 When your changes create orphans:
 - Remove imports/variables/functions that YOUR changes made unused
