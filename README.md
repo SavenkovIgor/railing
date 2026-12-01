@@ -51,6 +51,7 @@ To update the plugin, run this command in a Copilot chat:
 │       └── reports-overview.instructions.md     structure and checks for *.overview.md reports
 └── skills/
     ├── best-practices/                          validate files against best-practice references
+    ├── comments/                                sort unanswered comments of a task, draft replies in the chat
     ├── compress/                                delete repeats and propose shorter wording in one markdown file
     ├── debug-context/                           inspect the initial AI context state
     ├── decision-flow/                           walk through open decisions in short rounds of questions
@@ -59,7 +60,6 @@ To update the plugin, run this command in a Copilot chat:
     ├── glossary/                                merge tracker, docs, and code terms into GLOSSARY.md
     ├── migration-skills/                        create skills for codebase migrations
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
-    ├── pr-comments/                             sort unanswered pull request comments, draft replies in the chat
     ├── reflect/                                 propose context improvements after a task
     ├── report-review/                           clean up a report and verify it against the code
     ├── report-write/                            write a technical report about existing code into notes/
