@@ -22,6 +22,7 @@ Before you edit files or write a long answer, state the planned size in one line
 
 - The user named a size, such as "2-3 files" or "a one-line fix": that is the budget.
 - The user named no size: the budget is the smallest change that solves the stated problem.
+- The task rewrites a text, as an edit, a draft in another file, or a proposal in chat: the budget is the length of the original. Agents tend to make a rewrite longer than its source.
 
 Support code, such as tests and check scripts, should be no longer than the code it checks. When it is more than twice as long, give the reason in the answer. A valid reason is rare, such as a short function with many input cases, like a parser. Agents tend to inflate tests with repeated cases, setup code, and checks of library behavior. These are not valid reasons.
 
