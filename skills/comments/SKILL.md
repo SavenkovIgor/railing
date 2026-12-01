@@ -1,5 +1,5 @@
 ---
-name: pr-comments
+name: comments
 description: >-
     You should use this skill when:
     asked to handle or answer the comments on a pull request,
@@ -8,7 +8,7 @@ description: >-
 argument-hint: "Pull request, issue, or nothing for the current branch"
 ---
 
-# PR comments
+# Comments
 
 Collect the unanswered comments on the pull requests of a task, sort them by kind, and prepare
 an answer or a decision for each one in the chat. The skill publishes nothing: the user posts
