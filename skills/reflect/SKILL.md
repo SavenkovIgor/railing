@@ -112,6 +112,14 @@ Give the reason in 1-3 sentences that name the failed criteria and the step.
 - Result quality: the user accepted the result without asking to redo it.
 - Verbosity: the answers and tool output were no longer than the task needed.
 
+When more than 5 sessions are in scope, split them into groups of at most 5.
+Start one sub-agent per group, all in one round of parallel calls.
+Give each sub-agent its session IDs, this section, and [Cases to look for](#cases-to-look-for).
+Each sub-agent returns, per session, the failed criteria with the reason,
+the evidence for each problem, and the rule files the session had in its context.
+It returns no transcripts. Write the proposals yourself from these results.
+If you cannot start sub-agents, assess the sessions one by one yourself.
+
 ## Cases to look for
 
 Pay most attention to cases where the agent did not do what you expected
