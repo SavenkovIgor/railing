@@ -25,7 +25,7 @@ the replies.
    - If the user names nothing, start from the current branch. Find the pull request of the
      branch and the issue that the code implements, by the branch name, the pull request
      description, and the commit messages. Read the issue
-   - Take all places that the issue links to, such as other issues or an investigation doc
+   - Take all pull requests and documents of this task, such as its investigation doc
 2. Read all comments of each place with the tools of its platform, such as the review threads
    of a pull request. Put the comments of all places into one queue and handle them in turn
    - When no tool can read the comments of a place, name the place to the user and go on
