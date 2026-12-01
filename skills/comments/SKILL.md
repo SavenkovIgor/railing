@@ -27,7 +27,7 @@ the replies.
      description, and the commit messages. Read the issue
    - Take all pull requests and documents of this task, such as its investigation doc
 2. Read all comments of each place with the tools of its platform, such as the review threads
-   of a pull request. Put the comments of all places into one queue and handle them in turn
+   of a pull request. Group the comments by place and handle one place after another
    - When no tool can read the comments of a place, name the place to the user and go on
 3. Keep the unanswered comments
    - A thread that is not resolved and whose last comment is by a reviewer
