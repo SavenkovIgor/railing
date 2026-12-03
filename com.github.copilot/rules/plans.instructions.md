@@ -28,3 +28,13 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
 Why: the reader executes the plan without its history. Two versions of one
 decision force the reader to guess which one is current. The history of
 decisions belongs in git or in an ADR.
+
+## Size
+
+- P4 The plan has at most 120 lines
+- P5 When the plan goes over 120 lines, shorten it before you add to it:
+  delete done steps and resolved problems, delete text that repeats other text,
+  and merge steps that change the same place. Then check P2
+
+Why: a human and an agent each act on the plan in one reading. A long plan
+hides the next step among finished ones.
