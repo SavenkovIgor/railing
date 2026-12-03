@@ -22,7 +22,8 @@ These principles inform the writing. They do not require the result to be
 ## Decide the scope
 
 - Apply the full style guidance to READMEs, API references, runbooks,
-  procedures, release notes, onboarding docs, error messages, and code comments.
+  procedures, release notes, onboarding docs, error messages, code comments,
+  and plans and reports in `notes/`.
 - Apply structural guidance only to ADRs, design docs, RFCs, PR descriptions,
   commit messages, and technical articles. Preserve the argument, trade-offs,
   and appropriate voice these genres need.
