@@ -35,6 +35,8 @@ A wider scope holds the shared base. A file holds only what differs from the fil
 
 Why: `applyTo` already gives the reader of a file every file whose scope contains its own, so the file needs only the difference.
 
+Before you edit a file, read every instruction file whose `applyTo` matches it.
+
 ## How rule files refer to each other
 
 There are three kinds of dependencies. Each has its own place:
