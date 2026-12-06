@@ -16,7 +16,7 @@ one-page map of the whole repository, and a drill into one area of it.
 
 ## DependsOn
 
-- [reports.instructions.md](/com.github.copilot/rules/reports.instructions.md)
+- [reports-overview.instructions.md](/com.github.copilot/rules/reports-overview.instructions.md)
 
 ## Inputs
 
