@@ -50,7 +50,7 @@ hides the next step among finished ones.
 - P7 The plan starts with this line, in the language of the plan:
   `When the check of a step passes, mark the step [x] here. Do not ask the user first.`
 - P8 When the check of a step passes, mark the step `- [x]` at once.
-  Do not ask the user to confirm the mark. If the check fails, leave the box empty
+  Do not ask the user to confirm the mark. If the check fails, leave the step unmarked
 
 Why: the user and the next agent see which steps are done without a report.
 A mark without a check shows only that the agent stopped work on the step.
