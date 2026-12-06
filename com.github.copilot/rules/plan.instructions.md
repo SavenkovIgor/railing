@@ -39,10 +39,9 @@ decisions belongs in git or in an ADR.
 Why: a human and an agent each act on the plan in one reading. A long plan
 hides the next step among finished ones.
 
-## References
+## Commit hashes
 
-- P6 The plan holds no commit hashes. To point at work, use the step number,
-  the branch, the issue or pull request number, or the commit subject.
+- P6 The plan holds no commit hashes.
   Exception: a plan about the git history itself, such as a history rewrite
   or a move of commits to another branch. There, the hashes are input data
 
