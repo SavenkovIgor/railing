@@ -6,8 +6,8 @@ applyTo: 'notes/**/*.overview.md'
 # Overview report profile
 
 Describes how a group of existing classes or modules works, so that a reader
-learns the code before they change it. Describe the code as it is. Do not
-critique the design.
+learns the code before they change it. Describe the code as it is. Prefix an
+obvious design flaw that matters to the reader's change with `Flaw:`.
 
 ## Input
 
