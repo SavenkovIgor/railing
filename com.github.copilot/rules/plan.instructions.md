@@ -38,3 +38,16 @@ decisions belongs in git or in an ADR.
 
 Why: a human and an agent each act on the plan in one reading. A long plan
 hides the next step among finished ones.
+
+## Progress
+
+- P6 Each step of the plan is a checkbox item: `- [ ]`
+- P7 The plan starts with this line, in the language of the plan:
+  `After you finish a step, mark it [x] here. Do not ask the user first.`
+- P8 After you finish a step, mark it `- [x]` in the plan at once.
+  Do not ask the user to confirm the mark
+
+Why: the user and the next agent see which steps are done without a report.
+An agent that executes the plan can lack this file in its context, so the
+line in the plan carries the rule to it. A question before each mark costs
+the user a round trip.
