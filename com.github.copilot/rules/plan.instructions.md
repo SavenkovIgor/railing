@@ -41,13 +41,19 @@ hides the next step among finished ones.
 
 ## Progress
 
-- P6 Each step of the plan is a checkbox item: `- [ ]`
+- P6 Each step of the plan is a checkbox item that ends with its check:
+  a command or an observation that shows the step is done
+
+  ✘ `- [ ] Move the cache to SQLite`
+  ✔ `- [ ] Move the cache to SQLite. Check: the cache tests pass`
+
 - P7 The plan starts with this line, in the language of the plan:
-  `After you finish a step, mark it [x] here. Do not ask the user first.`
-- P8 After you finish a step, mark it `- [x]` in the plan at once.
-  Do not ask the user to confirm the mark
+  `When the check of a step passes, mark the step [x] here. Do not ask the user first.`
+- P8 When the check of a step passes, mark the step `- [x]` at once.
+  Do not ask the user to confirm the mark. If the check fails, leave the box empty
 
 Why: the user and the next agent see which steps are done without a report.
+A mark without a check shows only that the agent stopped work on the step.
 An agent that executes the plan can lack this file in its context, so the
 line in the plan carries the rule to it. A question before each mark costs
 the user a round trip.
