@@ -5,7 +5,7 @@ applyTo: '**/*.md'
 
 # Technical writing
 
-Write and review developer-facing prose in a concise, project-aware way.
+Write and review concise prose for developers.
 Base it on the [Google developer documentation style guide](https://developers.google.com/style)
 and on the writing rules of [ASD Simplified Technical English](https://www.asd-ste100.org/)
 (STE). Use the STE writing rules, not its dictionary of approved words.
@@ -15,15 +15,15 @@ These principles inform the writing. They do not require the result to be
 ## Editorial hierarchy
 
 1. Follow project-specific terminology and conventions.
-2. Use the principles in this file when project guidance is silent.
+2. Use the principles in this file when the project gives no guidance.
 3. Use third-party references only when the first two sources do not answer the
    question.
 
 ## Decide the scope
 
 - Apply the full style guidance to READMEs, API references, runbooks,
-  procedures, release notes, onboarding docs, error messages, code comments,
-  and plans and reports in `notes/`.
+  procedures, and release notes. Apply it also to onboarding docs, error
+  messages, code comments, and plans and reports in `notes/`.
 - Apply structural guidance only to ADRs, design docs, RFCs, PR descriptions,
   commit messages, and technical articles. Preserve the argument, trade-offs,
   and appropriate voice these genres need.
@@ -33,14 +33,14 @@ These principles inform the writing. They do not require the result to be
 
 ## Write for the reader
 
-- Lead with the answer or action the reader needs. Put background after it.
+- Start with the answer or action the reader needs. Put background after it.
 - Put conditions before instructions so readers can skip steps that do not
   apply.
 - Start a warning with the command, then give the reason: `Stop the service
   before you edit the file. A running service overwrites the file.`
 - Use numbered lists for sequences and bullets for unordered items.
 - Keep one main idea per paragraph and at most six sentences.
-- Use headings to organize content and enable scanning. Make each heading
+- Use headings so that the reader can scan the content. Make each heading
   self-contained.
 - Prefer active voice and present tense. Name the actor when it is known.
   Passive voice is fine when the actor is irrelevant or the object matters
@@ -49,8 +49,8 @@ These principles inform the writing. They do not require the result to be
   clear actor. Write `After you install it, the service restarts`, not
   `After installing, the service restarts`.
 - Use real verbs instead of nominalizations.
-- Address the reader directly when the language supports it. Avoid ambiguous
-  uses of "we."
+- Address the reader directly when the language supports it. Do not write
+  "we" when the reader cannot tell who it names.
 - Keep one idea per sentence. Limit a sentence to 20 words in an instruction
   and to 25 words in a description.
 - Use one term per concept and one meaning per word throughout the document.
@@ -91,7 +91,7 @@ These principles inform the writing. They do not require the result to be
    ✘ "Logging is enabled in the configuration file by the installer."
    ✔ "The installer enables logging in the configuration file."
 
-3. Replace noun-based verbs with actual verbs
+3. Replace nominalizations with real verbs
    ✘ "The execution of the installation can be performed by the administrator."
    ✔ "The administrator installs the software."
 
@@ -151,7 +151,7 @@ These principles inform the writing. They do not require the result to be
 
 ## Adapt for Russian
 
-Transfer the structural and clarity principles. Do not mechanically apply
+Apply the principles of structure and clarity. Do not mechanically apply
 English-specific rules such as second-person pronouns, sentence case, serial
 commas, contractions, or American spelling. Prefer a natural imperative or
 impersonal construction, such as `Чтобы удалить документ, нажмите Delete`.
@@ -161,9 +161,9 @@ Replace passive voice and nominalizations when the actor is known:
 
 ## Break the rules deliberately
 
-Depart from a recommendation when the change makes the text clearer for the
-intended audience. Keep the choice consistent throughout the document and related
-documents, and be able to explain why.
+Break a recommendation only for a reason that you know before you write the
+text, such as a clearer text for its readers. Make the same choice throughout
+the document and its related documents.
 
 ## Example
 
