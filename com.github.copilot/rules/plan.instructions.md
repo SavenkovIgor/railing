@@ -54,6 +54,6 @@ hides the next step among finished ones.
 
 Why: the user and the next agent see which steps are done without a report.
 A mark without a check shows only that the agent stopped work on the step.
-An agent that executes the plan can lack this file in its context, so the
-line in the plan carries the rule to it. A question before each mark costs
+The line in the plan carries the rule to an agent that lacks this file in
+its context. A question before each mark costs
 the user a round trip.
