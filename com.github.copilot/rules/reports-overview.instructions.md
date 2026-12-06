@@ -6,13 +6,12 @@ applyTo: 'notes/**/*.overview.md'
 # Overview report profile
 
 Describes how a group of existing classes or modules works, so that a reader
-learns the code before they change it. Describe the code as it is. Do not
-critique the design.
+learns the code before they change it. Do not critique the design.
 
 ## Input
 
 - The classes, files, or modules named in the request
-- Read each of them fully. Do not skim
+- Read each of them fully
 
 ## Structure
 
@@ -41,5 +40,5 @@ Use these `##` sections in this order:
 - O2 Every `Data flow` step names the source, the target, and what is passed
 - O3 Every class in `Roles and goals` has a subsection or paragraph in `Internal mechanisms`
 - O4 Every long-lived object has a creator and an owner in `Lifecycle and ownership`
-- O5 Threads, processes, or IPC are stated explicitly when present
+- O5 The report states threads, processes, or IPC when the code uses them
 - O6 The report is at most 250 lines, excluding code blocks

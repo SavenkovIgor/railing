@@ -23,7 +23,7 @@ Before you edit files or write a long answer, state the planned size in one line
 - The user named a size, such as "2-3 files" or "a one-line fix": that is the budget.
 - The user named no size: the budget is the smallest change that solves the stated problem.
 
-Never make a text longer when you rewrite it. This covers any text except code: a chat answer, an instruction file, a draft in another file, or a proposal in chat. The rewrite keeps the original length or makes the text shorter. The text can grow only in two cases:
+Never make a text longer when you rewrite it. This covers any text except code: a chat answer, an instruction file, a draft in another file, or a proposal in chat. The text can grow only in two cases:
 
 1. The user asks to expand it.
 2. The information does not fit the current length. Ask before you apply the change, and name the planned growth.
@@ -47,4 +47,4 @@ Why: a reviewer checks one topic at a time. A commit that mixes topics cannot be
 
 ## Missing instructions and skills
 
-If a needed instruction file, skill, or agent is not in your context, do not search the disk for it (home, plugin caches, other repositories). Stop and tell the user what is missing. Name the likely cause, such as a disabled plugin or a file that the IDE did not attach. Propose a fix, such as a check of the plugin or a reload of the window. Ask whether to continue without it.
+If a needed instruction file, skill, or agent is not in your context, do not search the disk for it (home, plugin caches, other repositories). Stop and tell the user what is missing. Name the likely cause, such as a disabled plugin or a file that the IDE did not attach. Propose a fix: check the plugin or reload the window. Ask whether to continue without it.

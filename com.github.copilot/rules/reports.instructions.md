@@ -16,7 +16,6 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
 - R2 State only what you read in the code. Prefix anything inferred with `Assumption:`
 - R3 Explain intent, contracts, and non-obvious behavior. Do not retell code line by line
 - R4 A block of source code has at most 15 lines and only the lines the text discusses.
-  For anything longer, link to the code. The limit applies to code only: a diagram,
-  such as Mermaid, is not code and has no line limit
+  For anything longer, link to the code. A diagram, such as Mermaid, has no line limit
 - R5 Define domain terms in the `Terminology` section
 - R6 No recommendations or design critique unless the profile asks for them
