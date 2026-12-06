@@ -41,7 +41,6 @@ Choose only the references that match the file under review:
 | [skill](references/skill.md)                                 | `SKILL.md` files                                                                        |
 | [system-design](references/system-design.md)                 | Design specs and proposals describing a system to be built or changed                   |
 | [vscode-tasks](references/vscode-tasks.md)                   | `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section                   |
-| [report-review](/skills/report-review/SKILL.md)              | Report files matching `notes/**/*.overview.md`                                          |
 
 A single file may match multiple references.
 
