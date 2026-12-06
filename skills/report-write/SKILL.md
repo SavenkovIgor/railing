@@ -27,9 +27,9 @@ If no profile matches the request, stop and ask the user. Do not invent a struct
 3. Find the task ID as the notes requirements say
 4. Create the report in `notes/<task_id>/`, named as the notes requirements say, with the
    profile's sections as headings
-5. Fill each section as the core requirements say: link every statement about
+5. Fill each section as the profile says: link every statement about
    code and mark inferences
-6. Check the formatting rules of the core requirements and fix violations
+6. Check the formatting rules of the profile and fix violations
 7. Reply with the report path and offer `report-review`
 
 Limit your own check of the claims to their links. `report-review` checks the claims in a

@@ -13,20 +13,18 @@ Fix the form of a report in `notes/` and check its claims against the code.
 ## DependsOn
 
 - [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md)
-- [reports.instructions.md](/com.github.copilot/rules/reports.instructions.md)
+- [reports-overview.instructions.md](/com.github.copilot/rules/reports-overview.instructions.md)
 
 ## Inputs
 
-A report path. Take the kind from the `.<kind>.md` suffix and read the
-core requirements and the matching
-`/com.github.copilot/rules/reports-<kind>.instructions.md`. If the kind is unknown, apply only the
-core requirements and say so.
+A report path. If its suffix is not `.overview.md`, apply only the content rules
+of the profile and say so.
 
 ## Procedure
 
 ### 1. Fix the form: edit in place
 
-- Fix every formatting, language, and filler violation of the core requirements
+- Fix every formatting, language, and filler violation of the profile
   directly in the file
 - Do not change facts, link targets, or code. If a fix needs a fact change,
   report it as a finding instead
@@ -47,7 +45,7 @@ Subagent instructions:
 
 ### 3. Profile checks: report only
 
-Run the profile's checks. Also check the content rules of the core requirements.
+Run the profile's checks, the content rules included.
 
 ## Output Format
 

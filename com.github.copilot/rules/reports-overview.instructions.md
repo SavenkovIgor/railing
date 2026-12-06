@@ -6,8 +6,19 @@ applyTo: 'notes/**/*.overview.md'
 # Overview report profile
 
 Describes how a group of existing classes or modules works, so that a reader
-learns the code before they change it. Describe the code as it is. Prefix an
-obvious design flaw that matters to the reader's change with `Flaw:`.
+learns the code before they change it. Every rule is a pass/fail check. Reviews cite rules by ID.
+
+## Content
+
+- R1 Every statement about specific code links to it:
+  `[Symbol](path/from/repo/root#L42)`
+- R2 State only what you read in the code. Prefix anything inferred with `Assumption:`
+- R3 Explain intent, contracts, and non-obvious behavior. Do not retell code line by line
+- R4 A block of source code has at most 15 lines and only the lines the text discusses.
+  For anything longer, link to the code. A diagram, such as Mermaid, has no line limit
+- R5 Define domain terms in the `Terminology` section
+- R6 Describe the code as it is. Prefix an obvious design flaw that matters to the
+  reader's change with `Flaw:`. Give no other critique or recommendations
 
 ## Input
 
