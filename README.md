@@ -46,7 +46,7 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── prose.instructions.md                how developer-facing prose reads, in all *.md files
 │       ├── harness.instructions.md              where a rule of an AI context file lives and how it is phrased
 │       ├── notes.instructions.md                path, task ID, and language of agent-written notes in notes/
-│       ├── plans.instructions.md                how a plan in notes/ changes: in place, with no history
+│       ├── plan.instructions.md                 how a plan in notes/ changes: in place, with no history
 │       └── reports-overview.instructions.md     content, structure, and checks for *.overview.md reports
 └── skills/
     ├── best-practices/                          validate files against best-practice references
