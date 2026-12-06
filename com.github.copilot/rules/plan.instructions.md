@@ -9,17 +9,6 @@ A plan is a working document that the reader executes as written.
 It holds only the current decision for each step.
 Every rule is a pass/fail check. Reviews cite rules by ID.
 
-## Steps
-
-- P7 Each step is a numbered task list item: `- [ ] 1. Text`
-- P8 Tick a step only after you check its result: `- [x] 1. Text`.
-  The edit alone does not make the step done
-
-  ✘ `1. Add the cache. Done`, or a done step with no mark
-  ✔ `- [x] 1. Add the cache`
-
-Why: the first unticked step is the next one, so the reader finds it at a glance.
-
 ## Editing
 
 - P1 To change a decision, rewrite the place in the plan that holds it, and
@@ -50,3 +39,14 @@ decisions belongs in git or in an ADR.
 
 Why: a human and an agent each act on the plan in one reading. A long plan
 hides the next step among finished ones.
+
+## Steps
+
+- P7 Each step is a numbered task list item: `- [ ] 1. Text`
+- P8 Tick a step only after you check its result: `- [x] 1. Text`.
+  The edit alone does not make the step done
+
+  ✘ `1. Add the cache. Done`, or a done step with no mark
+  ✔ `- [x] 1. Add the cache`
+
+Why: the first unticked step is the next one, so the reader finds it at a glance.
