@@ -14,9 +14,8 @@ Rules for all Markdown files. Every rule is a pass/fail check. Reviews cite rule
 ## Links
 
 - MD2 Link text must not duplicate the URL or path.
-  Why: the text in `[...]` gives the reader meaningful context, so it must
-  not be a raw copy of the path in `(...)`. Use a descriptive label or at
-  least the filename.
+  Why: the link text gives the reader context that the path does not.
+  Use a descriptive label or at least the filename.
 
   ✘ `[references/doc-validation.md](references/doc-validation.md)`
   ✔ `[doc-validation.md](references/doc-validation.md)`
@@ -28,21 +27,19 @@ Rules for all Markdown files. Every rule is a pass/fail check. Reviews cite rule
   ✘ `See https://example.com/docs`
   ✔ `See [the docs](https://example.com/docs)`
 
-- MD4 Prefer a link path written from the root of the repository, with a leading `/`, over a path with `..` segments. You can use a `..` path. This is a preference, not a hard rule.
+- MD4 Prefer a link path written from the root of the repository, with a leading `/`, over a path with `..` segments.
   Why: a root-based path survives a file move and needs no level counting.
 
   ✘ `[markdown.instructions.md](../../com.github.copilot/rules/markdown.instructions.md)`
   ✔ `[markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)`
 
 - MD5 Every link works: a path points to an existing file and an anchor points to an existing heading.
-  Why: a broken link sends the reader nowhere.
 
 ## Emphasis
 
 - MD6 At most 3 bold fragments per document, with no exceptions.
-  Why: if everything is bold, nothing stands out, and bold stops guiding
-  attention. Fix a failure by removing bold from all but the fragments the
-  reader must not miss.
+  Why: if everything is bold, nothing stands out. Fix a failure: remove bold
+  from all but the fragments the reader must not miss.
 
 ## Symbols
 
@@ -52,7 +49,7 @@ Rules for all Markdown files. Every rule is a pass/fail check. Reviews cite rule
   Why: emoji are not monospaced and break alignment. Chat responses are not
   documents, so emoji are fine there.
 
-## Horizontal Dividers
+## Horizontal dividers
 
 - MD8 `---` appears on its own line only as the delimiter of YAML frontmatter.
   Why: a divider adds no meaning, and headings already split the document.
