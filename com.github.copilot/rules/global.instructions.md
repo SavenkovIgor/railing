@@ -44,7 +44,3 @@ Why: extra output costs the agent nothing, while the user reviews every line. A 
 Each commit covers one topic, such as one section of one file or one kind of change across files. Before the first edit, plan the commits: name the topic and the rough changed lines of each. Commit each topic when it is done.
 
 Why: a reviewer checks one topic at a time. A commit that mixes topics cannot be reviewed, reverted, or cherry-picked by topic.
-
-## Missing instructions and skills
-
-If a needed instruction file, skill, or agent is not in your context, do not search the disk for it (home, plugin caches, other repositories). Stop and tell the user what is missing. Name the likely cause, such as a disabled plugin or a file that the IDE did not attach. Propose a fix: check the plugin or reload the window. Ask whether to continue without it.
