@@ -161,9 +161,9 @@ Replace passive voice and nominalizations when the actor is known:
 
 ## Break the rules deliberately
 
-Break a recommendation when that makes the text clearer for its readers. Make
-the same choice throughout the document and its related documents. Give the
-reason when a reviewer asks for it.
+Break a recommendation only for a reason that you know before you write the
+text, such as a clearer text for its readers. Make the same choice throughout
+the document and its related documents.
 
 ## Example
 
