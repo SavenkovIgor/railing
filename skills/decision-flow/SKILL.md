@@ -18,6 +18,7 @@ format of the rounds. The decisions themselves come from the conversation.
 1. Read the whole conversation and list the open decisions. An open decision is a question
    without an answer, an option offered but not chosen, or an assumption nobody confirmed
    - Drop a decision the user already made, and a fact you can find with tools yourself
+   - Report an item that needs no change in one line and go on to the next item
 2. When two or more decisions remain, show the decision tree before the first round
    - Use one nested markdown list. A decision is an item, and its options are its child items.
      A decision that only one option opens sits under that option

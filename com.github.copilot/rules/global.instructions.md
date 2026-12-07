@@ -28,7 +28,7 @@ Never make a text longer when you rewrite it. This covers any text except code: 
 1. The user asks to expand it.
 2. The information does not fit the current length. Ask before you apply the change, and name the planned growth.
 
-Support code, such as tests and check scripts, should be no longer than the code it checks. When it is more than twice as long, give the reason in the answer. A valid reason is rare, such as a short function with many input cases, like a parser. Agents tend to inflate tests with repeated cases, setup code, and checks of library behavior. These are not valid reasons.
+Keep support code, such as tests and check scripts, no longer than the code it checks unless many input cases justify its size. Agents tend to inflate tests with repeated cases, setup code, and checks of library behavior. These are not valid reasons.
 
 When the planned size goes over the budget, stop and ask. Offer the minimal option first, then the larger option with its size.
 
