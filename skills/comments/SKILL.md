@@ -10,9 +10,14 @@ argument-hint: "Pull request, issue, or nothing for the current branch"
 
 # Comments
 
-Collect the unanswered comments in all places of a task, sort them by kind, and prepare
-an answer or a decision for each one in the chat. The skill publishes nothing: the user posts
-the replies.
+Collect the unanswered comments in all places of a task, sort them by kind, and route each
+one to exactly one outcome: a step in the plan of the task or a draft reply in the chat. The skill
+publishes nothing: the user posts the replies.
+
+## DependsOn
+
+- [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md)
+- [plan.instructions.md](/com.github.copilot/rules/plan.instructions.md)
 
 ## Procedure
 
@@ -42,5 +47,10 @@ the replies.
    - A comment gives as many decisions as it holds. Put `AI` in front of each decision from
      an AI comment
    - Give the place, the author, and a link to the comment in each decision
-7. Write each draft reply in the chat, with a link to its comment
+7. After the user decides, route each comment to one outcome
+   - Accepted suggestion or code change request: add a step to the plan of the task,
+     `notes/<task_id>/<slug>.plan.md`, with a link to the comment. Create the plan if the task
+     has none
+   - Question, rejected suggestion, or rejected code change request: write a draft reply in the
+     chat, with a link to its comment. A rejection reply gives the reason
    - Write the reply in the language of the comment that it answers
