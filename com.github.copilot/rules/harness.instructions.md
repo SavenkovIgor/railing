@@ -25,6 +25,11 @@ Why: a copied or cited rule drifts from its source. A reader who follows a link 
 
 State each requirement positively: say what to do. Add a prohibition ("not here, not there") only for a mistake seen in practice. A prohibition carries no ✘/✔ example unless the user asks for one.
 
+A rule that states a widely known convention, such as a markdown task list, carries no ✘/✔ example and no `Why:` line.
+
+✘ `Tick a done step: - [x] 1. Text`, then a ✘/✔ pair of ticked steps and a `Why:` line
+✔ `Tick a done step: - [x] 1. Text`
+
 When an edit replaces one option with another, write only the new option. Agents tend to keep the old option as a contrast. The reader of the new text never saw the old option. An old version of the text does not show a mistake in practice.
 
 ✘ `Find longer lines with the IDE text search tool, not with awk in the console`
