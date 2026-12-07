@@ -30,7 +30,7 @@ A rule that states a widely known convention, such as a markdown task list, carr
 ✘ `Tick a done step: - [x] 1. Text`, then a ✘/✔ pair of ticked steps and a `Why:` line
 ✔ `Tick a done step: - [x] 1. Text`
 
-When an edit replaces one option with another, write only the new option. Agents tend to keep the old option as a contrast. The reader of the new text never saw the old option. An old version of the text does not show a mistake in practice.
+When an edit replaces one option with another, write only the new option. Agents tend to keep the old option as a contrast. The old option is not a mistake seen in practice, and the reader of the new text never saw it.
 
 ✘ `Find longer lines with the IDE text search tool, not with awk in the console`
 ✔ `Find longer lines with the IDE text search tool`
