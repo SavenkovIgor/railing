@@ -23,7 +23,7 @@ Why: a copied or cited rule drifts from its source. A reader who follows a link 
 
 ## Phrasing of requirements
 
-State each requirement positively: say what to do. Add a prohibition ("not here, not there") only for a mistake seen in practice. A prohibition carries no ✘/✔ example unless the user asks for one.
+State each requirement positively: say what to do. Add a prohibition only for a mistake seen in practice. A prohibition carries no ✘/✔ example unless the user asks for one.
 
 A rule that states a widely known convention, such as a markdown task list, carries no ✘/✔ example and no `Why:` line.
 
@@ -35,4 +35,4 @@ When an edit replaces one option with another, write only the new option. Agents
 ✘ `Find longer lines with the IDE text search tool, not with awk in the console`
 ✔ `Find longer lines with the IDE text search tool`
 
-Why: a prohibition for an error that never happens costs tokens and clutters the context of both the model and the human reader. Break the rule when a mistake is costly and likely enough to justify the extra line.
+Why: a prohibition for an error that never happens costs tokens and clutters the context of the model and the human reader. Break the rule when a mistake is costly and likely enough to justify the extra line.
