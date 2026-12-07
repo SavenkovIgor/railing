@@ -1,6 +1,6 @@
 ---
 name: Plan Profile
-applyTo: 'notes/**/*.plan.md'
+applyTo: 'notes/**/{plan.md,*.plan.md}'
 ---
 
 # Plan profile
