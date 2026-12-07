@@ -39,3 +39,9 @@ decisions belongs in git or in an ADR.
 
 Why: a human and an agent each act on the plan in one reading. A long plan
 hides the next step among finished ones.
+
+## Steps
+
+- P7 Each step is a numbered task list item: `- [ ] 1. Text`
+- P8 Tick a step only after you check its result: `- [x] 1. Text`.
+  The edit alone does not make the step done
