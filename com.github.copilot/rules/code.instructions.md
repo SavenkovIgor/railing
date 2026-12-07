@@ -144,9 +144,10 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 
 ### Failures
 
-- A function reports each expected failure through only one channel: an exception, `expected`/`optional`, or a result code. It does not also signal the same failure with a flag or a sentinel value
+- Report errors through the channel that the project uses: exceptions, `expected`/`optional`, or result codes
+- A function reports each expected failure through only one channel. It does not also signal the same failure with a flag or a sentinel value
 
-Why: the caller checks one channel, and a failure sent through the other goes unnoticed.
+Why: the error reporting channel is a decision at the project level. A second channel for the same failure causes bugs both in the function and in its callers.
 
 ### Successful path and common tasks
 
