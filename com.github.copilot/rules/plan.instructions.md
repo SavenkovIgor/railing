@@ -45,8 +45,3 @@ hides the next step among finished ones.
 - P7 Each step is a numbered task list item: `- [ ] 1. Text`
 - P8 Tick a step only after you check its result: `- [x] 1. Text`.
   The edit alone does not make the step done
-
-  ✘ `1. Add the cache. Done`, or a done step with no mark
-  ✔ `- [x] 1. Add the cache`
-
-Why: the first unticked step is the next one, so the reader finds it at a glance.
