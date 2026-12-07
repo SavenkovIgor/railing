@@ -47,3 +47,4 @@ the replies.
      an AI comment
    - Give the place, the author, and a link to the comment in each decision
 7. Write each draft reply in the chat, with a link to its comment
+   - Write the reply in the language of the comment that it answers
