@@ -366,7 +366,7 @@ class FileHandler {
 
 ### Error Handling
 
-It is better to avoid exceptions in APIs, especially in C++.
+When the project has not chosen an error reporting channel, avoid exceptions in APIs.
 First because they break the flow of the program and make it harder to reason about.
 Second, because it is too easy to ignore them until it is too late.
 Instead, if possible use `std::expected` or `std::optional` if the
