@@ -10,13 +10,14 @@ argument-hint: "Pull request, issue, or nothing for the current branch"
 
 # Comments
 
-Collect the unanswered comments in all places of a task, sort them by kind, and prepare
-an answer or a decision for each one in the chat. The skill publishes nothing: the user posts
-the replies.
+Collect the unanswered comments in all places of a task, sort them by kind, and route each
+one to exactly one outcome: a step in the plan of the task or a draft reply in the chat. The skill
+publishes nothing: the user posts the replies.
 
 ## DependsOn
 
-- [decision-flow](/skills/decision-flow/SKILL.md)
+- [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md)
+- [plan.instructions.md](/com.github.copilot/rules/plan.instructions.md)
 
 ## Procedure
 
@@ -34,7 +35,7 @@ the replies.
    - A general comment with no later comment by the author of its place
 4. Mark a comment as AI when the name of its author contains `bot` or `ai`, or when the
    context of the project shows that the author is an AI agent
-   - The mark only labels the comment in the decision tree. Handle an AI comment like any other
+   - The mark only labels the comment in the list of decisions. Handle an AI comment like any other
 5. Sort each comment into one kind
    - Question: find the answer in the codebase and draft a reply
    - Suggestion, an optional idea or a ready replacement text: ask the user whether to
@@ -42,9 +43,14 @@ the replies.
    - Code change request, a change that the reviewer requires: ask the user whether and where
      to change the code. Offer options that the codebase supports, such as the places that
      already follow the requested pattern
-6. Run `decision-flow` on the suggestions and the code change requests
+6. List the suggestions and the code change requests in the chat, one decision per item
    - A comment gives as many decisions as it holds. Put `AI` in front of each decision from
      an AI comment
    - Give the place, the author, and a link to the comment in each decision
-7. Write each draft reply in the chat, with a link to its comment
+7. After the user decides, route each comment to one outcome
+   - Accepted suggestion or code change request: add a step to the plan of the task,
+     `notes/<task_id>/<slug>.plan.md`, with a link to the comment. Create the plan if the task
+     has none
+   - Question, rejected suggestion, or rejected code change request: write a draft reply in the
+     chat, with a link to its comment. A rejection reply gives the reason
    - Write the reply in the language of the comment that it answers
