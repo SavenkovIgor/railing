@@ -122,12 +122,11 @@ def get_user(user_id: int) -> User:
         raise UserNotFoundError(user_id)
     return user
 
-# For complex results
+# For complex results: data only, a failure raises an exception
 @dataclass
 class ProcessResult:
-    success: bool
     message: str
-    data: dict | None = None
+    data: dict
 ```
 
 ### Naming Conventions
