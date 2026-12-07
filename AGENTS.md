@@ -21,7 +21,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
       - `notes/**/*.overview.md`
         - [reports-overview.instructions.md](/com.github.copilot/rules/reports-overview.instructions.md) - content and structure of an overview report
       - `notes/**/*.plan.md`
-        - [plans.instructions.md](/com.github.copilot/rules/plans.instructions.md) - how a plan changes
+        - [plan.instructions.md](/com.github.copilot/rules/plan.instructions.md) - how a plan changes
   - `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}`
     - [code.instructions.md](/com.github.copilot/rules/code.instructions.md) - coding principles for any language
     - `**/*.{cpp,hpp,cppm,ipp,h,cc}`
@@ -34,6 +34,8 @@ Nesting is a required property of this tree. A new instruction file joins the sc
 A wider scope holds the shared base. A file holds only what differs from the files whose scope contains its own, or what adds to them. It does not restate their rules. An example in the language of the file can show how a rule of a wider scope looks there.
 
 Why: `applyTo` already gives the reader of a file every file whose scope contains its own, so the file needs only the difference.
+
+Before you edit a file, read every instruction file whose `applyTo` matches it.
 
 ## How rule files refer to each other
 

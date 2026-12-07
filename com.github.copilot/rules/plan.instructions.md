@@ -24,6 +24,7 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
   strikethrough, or changelog section. If the reason against the old option
   still matters for execution, state it as a current constraint:
   `Use SQLite. The CI runners have no Redis`
+- P6 The plan holds no commit hashes, unless its subject is the git history
 
 Why: the reader executes the plan without its history. Two versions of one
 decision force the reader to guess which one is current. The history of
@@ -38,3 +39,9 @@ decisions belongs in git or in an ADR.
 
 Why: a human and an agent each act on the plan in one reading. A long plan
 hides the next step among finished ones.
+
+## Steps
+
+- P7 Each step is a numbered task list item: `- [ ] 1. Text`
+- P8 Tick a step only after you check its result: `- [x] 1. Text`.
+  The edit alone does not make the step done
