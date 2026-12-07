@@ -20,7 +20,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
       - [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md) - path, task ID, and language of any note in `notes/`
       - `notes/**/*.overview.md`
         - [reports-overview.instructions.md](/com.github.copilot/rules/reports-overview.instructions.md) - content and structure of an overview report
-      - `notes/**/*.plan.md`
+      - `notes/**/{plan.md,*.plan.md}`
         - [plan.instructions.md](/com.github.copilot/rules/plan.instructions.md) - how a plan changes
   - `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}`
     - [code.instructions.md](/com.github.copilot/rules/code.instructions.md) - coding principles for any language

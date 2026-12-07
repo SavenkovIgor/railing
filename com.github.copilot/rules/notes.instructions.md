@@ -11,7 +11,7 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
 
 ## File naming
 
-- N1 The path is `notes/<task_id>/<slug>.<kind>.md`
+- N1 The path is `notes/<task_id>/<slug>.<kind>.md`. A plan can also take the path `notes/<task_id>/plan.md`
 - N2 `<task_id>` is the task identifier in the format of the project, such as the
   issue ID as written in the tracker. Take it from the request or the branch
   name. If neither gives one, ask
