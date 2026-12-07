@@ -142,6 +142,12 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - When you add or change an entity, check which CRUD operations (create, read, update, delete) its API has, and propose the missing ones instead of adding them
 - Protect destructive operations or mark them clearly
 
+### Failures
+
+- A function reports each expected failure through only one channel: an exception, `expected`/`optional`, or a result code. It does not also signal the same failure with a flag or a sentinel value
+
+Why: the caller checks one channel, and a failure sent through the other goes unnoticed.
+
 ### Successful path and common tasks
 
 - Check that the successful path is the obvious one
