@@ -212,5 +212,7 @@ Notes for the proposals:
 - Show the proposals in the chat.
 - Then ask the user about each proposal through the dialog tool (`ask_user`)
   with options such as apply, edit, skip, or discuss. Apply only what the user accepts.
+- When a fix targets an installed plugin, give its exact patch in the chat
+  and leave the installed files unchanged.
 - If the dialog tool is unavailable, print the proposals and edit no file except the journal.
   Mark every proposal `undecided`.
