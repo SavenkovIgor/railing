@@ -63,6 +63,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── report-review/                           clean up a report and verify it against the code
     ├── report-write/                            write a technical report about existing code into notes/
     ├── review/                                  review a change against its intent, report only
+    ├── tldr/                                    shorten the last answer or markdown file 3 to 5 times
     ├── to-issues/                               convert plans and discussions into tracker issues
     └── tour/                                    explain a codebase: one-page map, then a drill into one area
 ```
