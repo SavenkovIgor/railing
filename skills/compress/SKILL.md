@@ -18,7 +18,7 @@ Make one markdown file shorter with the same meaning.
 ## Procedure
 
 1. Work on the one file that the user names. Edit the prose of its body: paragraphs, list
-   items, and `Why:` lines
+   items, `Why:` lines, and ✘/✔ examples
 2. Propose to delete each sentence that matches a [removal candidate](#removal-candidates).
    If it holds a detail that the kept text lacks, such as a condition, rewrite it in step 3
 3. Rewrite a sentence, or two adjacent sentences, that use more words than their fact needs:
@@ -37,7 +37,8 @@ Make one markdown file shorter with the same meaning.
 ## Removal candidates
 
 - A sentence that repeats an earlier sentence of the section in other words
-- A `Why:` line that restates its rule
+- A `Why:` line or a ✘/✔ example that a reader infers from its rule alone. Keep both in a
+  rule about code
 - A repeat of a fact that belongs to the topic of another section
 - A claim about how models behave, such as `Agents tend to`. Propose it as a questionable
   deletion, and recommend to delete it
