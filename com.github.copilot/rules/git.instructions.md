@@ -17,7 +17,7 @@ Split the work into commits by these criteria:
 
 - Put a move, a rename, or a mechanical change, such as a replace across files, in its own commit. Make hand edits in other commits.
 - Commit a preparation before the change that needs it.
-- Leave the project consistent after each commit: it builds, its checks pass, and no reference points to a missing target.
+- Leave the project consistent after each commit: it builds and its checks pass.
 - A change that a reviewer judges by other criteria goes in its own commit.
 
 Why: a reviewer reads a pure move at a glance and reads a hand edit line by line. In an inconsistent commit, the reviewer cannot tell a bug from an unfinished step.
