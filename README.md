@@ -36,6 +36,7 @@ To update the plugin, run this command in a Copilot chat:
 │   │   └── gilfoyle.agent.md                    blunt code review and analysis
 │   └── rules/
 │       ├── global.instructions.md               general agent behavior and workflow guidance
+│       ├── git.instructions.md                  how the agent splits work into commits
 │       ├── tools.instructions.md                how the agent calls tools in the Copilot harness
 │       ├── issues.instructions.md               scope of one issue in any tracker
 │       ├── system-layout.instructions.md        default places of skills, instructions, and plugins

@@ -8,6 +8,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
 
 - `**/*`
   - [global.instructions.md](/com.github.copilot/rules/global.instructions.md) - how the agent works and answers on any task
+  - [git.instructions.md](/com.github.copilot/rules/git.instructions.md) - how the agent splits work into commits
   - [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md) - how the agent calls tools in the Copilot harness
   - [issues.instructions.md](/com.github.copilot/rules/issues.instructions.md) - scope of one issue in any tracker
   - [system-layout.instructions.md](/com.github.copilot/rules/system-layout.instructions.md) - default places of skills, instructions, and plugins on the user's system
