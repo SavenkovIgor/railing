@@ -1,9 +1,9 @@
 ---
-name: Plan Profile
+name: Plan Rules
 applyTo: 'notes/**/{plan.md,*.plan.md}'
 ---
 
-# Plan profile
+# Plan rules
 
 A plan is a working document that the reader executes as written.
 It holds only the current decision for each step.
