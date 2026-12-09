@@ -6,7 +6,7 @@ applyTo: 'notes/**/*.md'
 # Notes requirements
 
 Universal rules for agent-written notes in `notes/`: reports, plans, and other working records of a task.
-A kind with a profile adds its own structure in a separate instruction file.
+A kind with a profile adds its own structure in a separate file.
 Every rule is a pass/fail check. Reviews cite rules by ID.
 
 ## File naming
