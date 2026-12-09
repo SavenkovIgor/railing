@@ -27,6 +27,8 @@ Why: a reviewer reads a pure move at a glance and reads a hand edit line by line
 
 Commit a fix from a review with `git commit --fixup=<target>`, where `<target>` is the commit that the fix changes. Fold the fix into its target with `git -c sequence.editor=: rebase -i --autosquash <base>`. The empty editor `:` accepts the rebase todo list, so no editor waits for input.
 
-In the Copilot harness, leave the push of the folded history to the user.
+Why: each commit then stays one topic after the review.
 
-Why: each commit then stays one topic after the review. The fold rewrites published commits, and only a force push publishes them.
+## Push
+
+In the Copilot harness, leave every push to the user, a force push included.
