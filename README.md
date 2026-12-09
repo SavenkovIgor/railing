@@ -61,8 +61,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── migration-skills/                        create skills for codebase migrations
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
     ├── reflect/                                 propose context improvements after a task
-    ├── report-review/                           clean up a report and verify it against the code
-    ├── report-write/                            write a technical report about existing code into notes/
+    ├── report/                                  write a technical report into notes/ or verify one against the code
     ├── review/                                  review a change against its intent, report only
     ├── tldr/                                    shorten the last answer or markdown file 3 to 5 times
     ├── to-issues/                               convert plans and discussions into tracker issues
@@ -78,8 +77,7 @@ flowchart TD
     subgraph SK["Skills"]
         BP["skill: best-practices"]
         CP["skill: compress"]
-        RR["skill: report-review"]
-        RW["skill: report-write"]
+        RR["skill: report"]
         RF["skill: reflect"]
         RV["skill: review"]
         TR["skill: tour"]
@@ -100,7 +98,6 @@ flowchart TD
     CP --> PR
     RR --> NT
     RR --> RO
-    RW --> RO
     TR --> RO
     RO -.-> NT
     NT -.-> PR
