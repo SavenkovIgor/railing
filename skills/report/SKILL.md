@@ -22,23 +22,23 @@ and check its claims against the code.
 
 Given a report path, review it. Otherwise write a new report.
 
-## Pick the profile
+## Pick the kind
 
-| Kind | Request | Profile |
+| Kind | Request | Rules |
 |---|---|---|
-| `overview` | Understand classes, a subsystem, or a flow | [overview](#overview-profile) |
+| `overview` | Understand classes, a subsystem, or a flow | [overview](#overview-rules) |
 
-To write: if no profile matches the request, stop and ask the user.
+To write: if no kind matches the request, stop and ask the user.
 
 To review: if the suffix of the report is not `.overview.md`, apply only the content rules of the
-profile and say so.
+`overview` kind and say so.
 
 ## Write
 
-1. Collect the inputs the profile lists and read them fully
+1. Collect the inputs the rules of the kind list and read them fully
 2. Find the task ID and name the report as the notes requirements say
-3. Create the report in `notes/<task_id>/` with the profile's sections as headings
-4. Fill each section as the profile says
+3. Create the report in `notes/<task_id>/` with the sections of the kind as headings
+4. Fill each section as the rules of the kind say
 5. Fix the form as in review step 1
 6. Reply with the report path and offer a review
 
@@ -48,7 +48,7 @@ Limit your own check of the claims to their links.
 
 ### 1. Fix the form: edit in place
 
-- Fix every formatting, language, and filler violation of the profile directly in the file
+- Fix every formatting, language, and filler violation of the rules of the kind directly in the file
 - Do not change facts, link targets, or code. If a fix needs a fact change, report it as a
   finding instead
 
@@ -66,9 +66,9 @@ Subagent instructions:
 - Return each claim as: report location, claim, verdict (`confirmed`, `wrong`, `unverifiable`),
   evidence link
 
-### 3. Profile checks: report only
+### 3. Kind checks: report only
 
-Run the profile's checks, the content rules included.
+Run the checks of the kind, the content rules included.
 
 ### Output Format
 
@@ -84,7 +84,7 @@ Findings:
 List only `wrong` and `unverifiable` claims. Apply a finding only after the user picks it, for
 example with "fix 1, 3".
 
-## Overview profile
+## Overview rules
 
 An overview report explains how a group of existing classes or modules works to a reader who
 will change them. Every rule is a pass/fail check.
