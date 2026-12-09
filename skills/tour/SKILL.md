@@ -14,10 +14,6 @@ Explain an unfamiliar codebase to an engineer who must soon change or review its
 engineer knows the language and tools but not this project. The skill has two levels: a
 one-page map of the whole repository, and a drill into one area of it.
 
-## DependsOn
-
-- [reports-overview.instructions.md](/com.github.copilot/rules/reports-overview.instructions.md)
-
 ## Inputs
 
 - An optional area from the request: a module, directory, feature, or flow
@@ -74,6 +70,14 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
    threads or processes are involved. Omit the section if none apply
 6. `Tests`: what covers the area and what does not
 7. `Watch out`: as in the map, scoped to the area
+
+## Content
+
+- Link every statement about specific code: `[Symbol](path/from/repo/root#L42)`
+- State only what you read in the code. Prefix an inference with `Assumption:`
+- Explain intent, contracts, and non-obvious behavior. Do not retell code line by line
+- Keep a block of source code to 15 lines at most, with only the lines the text discusses. Link
+  to longer code
 
 ## Diagrams
 
