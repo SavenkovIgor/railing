@@ -47,8 +47,7 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── prose.instructions.md                how developer-facing prose reads, in all *.md files
 │       ├── harness.instructions.md              where a rule of an AI context file lives and how it is phrased
 │       ├── notes.instructions.md                path, task ID, and language of agent-written notes in notes/
-│       ├── plan.instructions.md                 how a plan in notes/ changes: in place, with no history
-│       └── reports-overview.instructions.md     content, structure, and checks for *.overview.md reports
+│       └── plan.instructions.md                 how a plan in notes/ changes: in place, with no history
 └── skills/
     ├── best-practices/                          validate files against best-practice references
     ├── comments/                                sort unanswered comments of a task, draft replies in the chat
@@ -80,12 +79,10 @@ flowchart TD
         RR["skill: report"]
         RF["skill: reflect"]
         RV["skill: review"]
-        TR["skill: tour"]
     end
 
     subgraph IN["Instructions"]
         NT["instruction: notes"]
-        RO["instruction: reports-overview"]
         CF["instruction: harness"]
         PR["instruction: prose"]
         MD["instruction: markdown"]
@@ -97,9 +94,6 @@ flowchart TD
     BP --> MD
     CP --> PR
     RR --> NT
-    RR --> RO
-    TR --> RO
-    RO -.-> NT
     NT -.-> PR
     NT -.-> MD
     RF --> CF
