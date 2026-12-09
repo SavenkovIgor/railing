@@ -28,7 +28,7 @@ Given a report path, review it. Otherwise write a new report.
 |---|---|---|
 | `overview` | Understand classes, a subsystem, or a flow | [overview](#overview-profile) |
 
-To write: if no profile matches the request, stop and ask the user. Do not invent a structure.
+To write: if no profile matches the request, stop and ask the user.
 
 To review: if the suffix of the report is not `.overview.md`, apply only the content rules of the
 profile and say so.
@@ -38,12 +38,11 @@ profile and say so.
 1. Collect the inputs the profile lists and read them fully
 2. Find the task ID and name the report as the notes requirements say
 3. Create the report in `notes/<task_id>/` with the profile's sections as headings
-4. Fill each section as the profile says: link every statement about code and mark inferences
+4. Fill each section as the profile says
 5. Fix the form as in review step 1
 6. Reply with the report path and offer a review
 
-Limit your own check of the claims to their links. The review checks the claims in a clean
-context, free of the assumptions that produced them.
+Limit your own check of the claims to their links.
 
 ## Review
 
@@ -87,9 +86,8 @@ example with "fix 1, 3".
 
 ## Overview profile
 
-An overview report describes how a group of existing classes or modules works, so that a reader
-learns the code before they change it. Every rule is a pass/fail check. The review cites rules by
-ID.
+An overview report explains how a group of existing classes or modules works to a reader who
+will change them. Every rule is a pass/fail check.
 
 ### Content
 
@@ -106,7 +104,6 @@ ID.
 ### Input
 
 - The classes, files, or modules named in the request
-- Read each of them fully
 
 ### Structure
 
