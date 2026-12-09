@@ -6,7 +6,7 @@ applyTo: 'notes/**/*.md'
 # Notes requirements
 
 Universal rules for agent-written notes in `notes/`: reports, plans, and other working records of a task.
-A kind with a profile adds its own structure in a separate file.
+A kind can add its own rules in a separate file.
 Every rule is a pass/fail check. Reviews cite rules by ID.
 
 ## File naming
@@ -17,7 +17,7 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
   issue ID as written in the tracker. Take it from the request or the branch
   name. If neither gives one, ask
 - N3 `<slug>` is lowercase kebab-case, 2-5 words naming the content of the file
-- N4 `<kind>` is `overview` or `plan`. Each kind has its own profile
+- N4 `<kind>` is `overview` or `plan`. Each kind has its own rules
 
 ## Language
 
