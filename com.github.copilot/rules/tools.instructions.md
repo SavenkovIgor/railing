@@ -72,6 +72,19 @@ When a more important item appears, remove the least important registration. Rem
 
 Why: the user opens the key items in one click and does not search the conversation for a link. Three items fit in one glance.
 
+## VS Code editor comments
+
+An editor comment is a thread that VS Code anchors to a range of a file. It is not part of the file text, and it does not live on the code host or in the issue tracker. Handle editor comments with these tools:
+
+- `addComment({ resourceUri, range, text })` adds a comment on a range. Lines and columns count from 1.
+- `replyToComment({ commentId, text })` replies in a thread.
+- `listComments({ includeResolved? })` lists the comments of the session.
+- `resolveComments({ commentIds, resolved? })` resolves threads. `resolved: false` reopens them.
+- `deleteComments({ commentIds })` deletes comments.
+- `viewUnreviewedComments()` lists the unreviewed comments of a pull request or a code review.
+
+No tool edits a comment. To change one, delete it and add a new one.
+
 ## Efficiency
 
 Each request sends the whole conversation again. A cache makes the repeated part cheaper, but not free. Each step adds one more request, and each large tool output stays in the context for the rest of the task. A long context also lowers the quality of the answers. Cut steps and bulky tool output. Keep the full depth of the work.
