@@ -23,4 +23,4 @@ Give the code first. Add a rationale only when it adds a fact, and keep it short
 - State conditions before instructions: "If the build fails, check the lockfile", not "Check the lockfile if the build fails"
 - Write new headings in sentence case: `## Response style`, not `## Response Style`. Rename an existing heading only for a reason
 - Use numbered lists for sequential steps and bulleted lists otherwise
-- (!) When you report to the user, be as short as possible. Drop grammar where it costs words.
+- (!) When you report to the user, be as short as possible.
