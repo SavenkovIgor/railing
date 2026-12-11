@@ -245,15 +245,15 @@ Snowflake - a build that works only on one machine due to undocumented environme
 
 ### Design Principles
 
-Main question: "What do we need to know at this stage, and how expensive is it to find out later?"
+Each pipeline answers one question: what must the team know at this point, and how much does it cost to learn it later?
 
-Feature branch - experimental space. Developer should get fast feedback on code quality. Pipeline here serves as a developer tool, not an organizational control point. Therefore: only fast checks (< 10 min), high parallelism, no deployments to long-lived environments.
+A feature branch is an experimental space, and its developer needs fast feedback on code quality. Here the pipeline is a tool for the developer, not an organizational control point. So it runs only fast checks (under 10 minutes) with high parallelism. It deploys to no long-lived environment.
 
-Release branch (or `main` after merge) - **trust point**. Code passed review and will be delivered to users. Here everything expensive to run on every commit is appropriate: full test suites, staging deployments, security scanning of running service, approvals.
+A release branch, or `main` after a merge, is a **trust point**. Its code passed review, and users will get it. So its pipeline runs the checks that cost too much for every commit: full test suites, deployments to staging, security scans of the running service, and approvals.
 
 ### Feature Branch Pipeline (with PR)
 
-Goal: fast feedback to developer. Should complete in 5–15 minutes.
+Goal: fast feedback to the developer. The pipeline should finish in 5–15 minutes.
 
 ```mermaid
 flowchart LR
@@ -262,7 +262,7 @@ feature/*]) --> PAR
 
     subgraph PAR ["In Parallel"]
         direction TB
-        L[Lint & Format]
+        L[Lint and Format]
         U[Unit Tests
 + Coverage]
         S[SAST
@@ -279,20 +279,20 @@ feature/*]) --> PAR
 
 Include:
 
-- Lint, format check (fail fast on style)
-- Unit tests + coverage gate
-- SAST and SCA (dependency scan) - vulnerabilities visible before merge
-- Build/compile - ensure code compiles
-- Deploy Preview (Vercel, Netlify, ephemeral namespace) - only if visual verification needed
+- Lint and format checks, to fail fast on style.
+- Unit tests with a coverage gate.
+- SAST and SCA (dependency scan), so that vulnerabilities show before the merge.
+- Build or compile, to confirm that the code compiles.
+- Deploy Preview (Vercel, Netlify, or an ephemeral namespace), only if a person must check the result visually.
 
-Don't Include:
+Do not include:
 
-- Integration and E2E tests - they're slow; if needed, trigger by label (`/run-e2e` in comment)
-- DAST - doesn't make sense without stable deployed environment
-- Performance tests
-- Deploy to long-lived staging
+- Integration and E2E tests. They are slow. If a change needs them, start them by a label or by a comment such as `/run-e2e`.
+- DAST. It needs a stable deployed environment.
+- Performance tests.
+- Deployment to a long-lived staging environment.
 
-Why: feature branch can be created and deleted dozens of times a day. Heavy checks here create noise, slow development, and waste resources.
+Why: a developer can create and delete a feature branch dozens of times a day. Heavy checks there add noise, slow development, and waste resources.
 
 ### Release Branch Pipeline (merge to `main` or `release/*`)
 
