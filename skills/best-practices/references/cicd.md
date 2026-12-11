@@ -296,7 +296,7 @@ Why: a developer can create and delete a feature branch dozens of times a day. H
 
 ### Release Branch Pipeline (merge to `main` or `release/*`)
 
-Goal: controlled, verified delivery. Speed is secondary to confidence.
+Goal: controlled, verified delivery. Confidence matters more than speed.
 
 ```mermaid
 flowchart LR
@@ -329,23 +329,23 @@ Publish Artifact]
 
 Include:
 
-- Everything from feature branch pipeline
-- Integration tests (with real dependencies in containers)
-- Artifact publishing to registry (with version from tag/SHA)
-- Deploy to staging
-- E2E tests, DAST, performance tests against deployed staging
-- Release Gate - automatic (quality/security score) or manual
+- Everything from the feature branch pipeline.
+- Integration tests with real dependencies in containers.
+- Publication of the artifact to a registry, with a version from the tag or the commit SHA.
+- Deployment to staging.
+- E2E tests, DAST, and performance tests against the staging deployment.
+- Release Gate: automatic, by a quality or security score, or manual.
 
-Key difference: at this stage a **versioned artifact** is created. This exact artifact is deployed to production - not rebuilt code, but the same binary/image that passed all staging checks.
+Key difference: this pipeline creates a **versioned artifact**. Production gets this exact artifact, the same binary or image that passed all staging checks. Production never gets a rebuild of the code.
 
 ### "Silent CI" Rule
 
-Feature branch pipeline shouldn't make noise in shared channels. Failure notifications - only to PR author. Release branch pipeline - notifies the entire team, because it's a blocker for everyone.
+A feature branch pipeline sends its failure notifications only to the author of the PR, not to shared channels. A release branch pipeline notifies the entire team, because its failure blocks everyone.
 
 ## Resources for Further Learning
 
 - [DORA Metrics](https://dora.dev/) - four key DevOps metrics
 - [SLSA Framework](https://slsa.dev/) - supply chain security levels
-- [OpenSSF Scorecard](https://securityscorecards.dev/) - automatic repository security assessment
-- [Google SRE Book](https://sre.google/sre-book/table-of-contents/) - SLO/SLA/SLI in deployment context
+- [OpenSSF Scorecard](https://securityscorecards.dev/) - automated security assessment of a repository
+- [Google SRE Book](https://sre.google/sre-book/table-of-contents/) - SLOs, SLAs, and SLIs in the context of deployment
 - [Trunk-Based Development](https://trunkbaseddevelopment.com/) - branching strategy for fast CD
