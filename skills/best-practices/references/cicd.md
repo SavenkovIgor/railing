@@ -159,14 +159,14 @@ In `Scheduled / Bot trigger` and `Manual` there can be the most significant devi
 
 ### DORA Metrics
 
-DORA (DevOps Research and Assessment) - four metrics measuring engineering delivery effectiveness. Measured at team/product level, not at individual pipeline level.
+DORA (DevOps Research and Assessment) - four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
 
-- Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`)
-- Lead Time for Changes - time from commit to working code in prod (`merge_timestamp − first_commit_timestamp`)
-- MTTR (Mean Time To Restore) - average recovery time after incident (`sum(restore_time) / incidents`)
-- Change Failure Rate - fraction of deployments leading to incident/rollback (`failures / total_deployments`)
+- Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`).
+- Lead Time for Changes - the time from a commit to working code in prod (`deploy_timestamp - commit_timestamp`).
+- MTTR (Mean Time To Restore) - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
+- Change Failure Rate - the fraction of deployments that cause an incident or a rollback (`failures / total_deployments`).
 
-> How to use: DORA metrics are not competitive comparison - it's diagnostics. Low Deployment Frequency with high Lead Time indicates large change batches → need to break them down. High Change Failure Rate with high frequency → need stricter gate before prod.
+> How to use: DORA metrics diagnose problems. Do not use them to compare teams. A low Deployment Frequency with a long Lead Time for Changes shows that the batches of changes are too large. Split them into smaller batches. A high Change Failure Rate with a high Deployment Frequency shows that the gate before prod is too weak. Make the gate stricter.
 
 ### Versioning Best Practices
 
