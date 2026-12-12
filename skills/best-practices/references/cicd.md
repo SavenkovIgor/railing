@@ -26,7 +26,7 @@ GitHub Actions has no stage keyword, so a stage there is a group of jobs that li
 A pipeline can fail at any stage. Put the fast checks that fail most often at the start of the pipeline.
 
 - Fail Fast - if the dependencies allow it, fast checks run first and slow checks run after them.
-- Parallelism - independent stages with similar run times run in parallel.
+- Parallelism - independent jobs with similar run times run in parallel.
 - Timeouts - each job has a hard timeout, so a hung job cannot block the pipeline for hours.
 
 ### Stability and Reproducibility
