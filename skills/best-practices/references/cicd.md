@@ -151,11 +151,11 @@ In `Scheduled / Bot trigger` and `Manual` there can be the most significant devi
 
 ### Deployment Strategies
 
-- Recreate - stops old version, then starts new. Simple, but causes downtime.
-- Rolling Update - gradually replaces old version instances with new ones (one at a time or in batches). No downtime, native in Kubernetes, but two versions simultaneously in prod - backward compatibility needed.
-- Blue-Green - keeps two identical environments (Blue = current prod, Green = new version), switching via router/LB change. Instant rollback, but double resources and complex DB synchronization.
-- Canary - new version receives small traffic portion (1–10%), portion grows with healthy metrics. Minimal blast radius, but harder to observe - smart metrics needed.
-- Feature Flag - code is deployed, but feature is hidden behind flag, enabled without deployment. Separates deployment and release, but flags accumulate as technical debt.
+- Recreate - stops the old version, then starts the new one. It is simple but causes downtime.
+- Rolling Update - replaces the instances of the old version with new ones gradually, one at a time or in batches. It causes no downtime, and Kubernetes supports it natively. Both versions run in prod at the same time, so the new version must be backward compatible.
+- Blue-Green - keeps two identical environments: Blue runs the current prod version, and Green runs the new version. A change of the router or load balancer switches the traffic. Rollback is instant, but the strategy needs double resources, and the databases of the two environments are hard to keep in sync.
+- Canary - sends a small part of the traffic, 1 to 10%, to the new version. The part grows while the metrics stay healthy. A failure affects few users, but the rollout is harder to observe. It needs metrics that tell a healthy version from a failing one.
+- Feature Flag - the code is deployed, but a flag hides the feature. The team enables the feature without a new deployment. This separates the deployment from the release, but old flags accumulate as technical debt.
 
 ### DORA Metrics
 
