@@ -139,34 +139,34 @@ In `Scheduled / Bot trigger` and `Manual` there can be the most significant devi
 
 ### Types of Testing
 
-- Unit Tests - module tests: isolated logic of a single function/class without external dependencies
-- Integration Tests - tests of interaction between multiple components (DB, queue, external service via container)
-- E2E Tests - end-to-end tests: complete user scenario through real UI or API gateway
-- Smoke Tests - smoke tests: minimal set of checks "service is alive and responding" - quick, no depth
-- Contract Tests - contract tests: API compatibility between producer and consumer (Pact, Spring Contract)
-- Performance / Load Tests - load tests: throughput, latency percentiles, behavior under load
-- Visual Regression Tests - visual regression tests: pixel/DOM diffs of page screenshots between versions
-- SAST (Static Application Security Testing) - vulnerabilities in source code without running it (SQL injection, hardcoded secrets)
-- DAST (Dynamic Application Security Testing) - vulnerabilities in running application via HTTP attacks (OWASP ZAP, Nuclei)
+- Unit Tests - check the logic of one function or class in isolation, without external dependencies.
+- Integration Tests - check how several components work together, such as a database, a queue, or an external service in a container.
+- E2E Tests - end-to-end tests. They run a complete user scenario through the real UI or the API gateway.
+- Smoke Tests - a minimal set of quick checks that the service is alive and responds. They do not test in depth.
+- Contract Tests - check that the API of a producer stays compatible with its consumers, with tools such as Pact or Spring Cloud Contract.
+- Performance / Load Tests - measure throughput, latency percentiles, and behavior under load.
+- Visual Regression Tests - compare screenshots or the DOM of a page between versions.
+- SAST (Static Application Security Testing) - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
+- DAST (Dynamic Application Security Testing) - attacks a running application over HTTP to find vulnerabilities, with tools such as OWASP ZAP or Nuclei.
 
 ### Deployment Strategies
 
-- Recreate - stops old version, then starts new. Simple, but causes downtime.
-- Rolling Update - gradually replaces old version instances with new ones (one at a time or in batches). No downtime, native in Kubernetes, but two versions simultaneously in prod - backward compatibility needed.
-- Blue-Green - keeps two identical environments (Blue = current prod, Green = new version), switching via router/LB change. Instant rollback, but double resources and complex DB synchronization.
-- Canary - new version receives small traffic portion (1–10%), portion grows with healthy metrics. Minimal blast radius, but harder to observe - smart metrics needed.
-- Feature Flag - code is deployed, but feature is hidden behind flag, enabled without deployment. Separates deployment and release, but flags accumulate as technical debt.
+- Recreate - stops the old version, then starts the new one. It is simple but causes downtime.
+- Rolling Update - replaces the instances of the old version with new ones gradually, one at a time or in batches. It causes no downtime, and Kubernetes supports it natively. Both versions run in prod at the same time, so the new version must be backward compatible.
+- Blue-Green - keeps two identical environments: Blue runs the current prod version, and Green runs the new version. A change of the router or load balancer switches the traffic. Rollback is instant, but the strategy needs double resources, and the databases of the two environments are hard to keep in sync.
+- Canary - sends a small part of the traffic, 1 to 10%, to the new version. The part grows while the metrics stay healthy. A failure affects few users, but the rollout is harder to observe. It needs metrics that tell a healthy version from a failing one.
+- Feature Flag - the code is deployed, but a flag hides the feature. The team enables the feature without a new deployment. This separates the deployment from the release, but old flags accumulate as technical debt.
 
 ### DORA Metrics
 
-DORA (DevOps Research and Assessment) - four metrics measuring engineering delivery effectiveness. Measured at team/product level, not at individual pipeline level.
+DORA (DevOps Research and Assessment) - four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
 
-- Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`)
-- Lead Time for Changes - time from commit to working code in prod (`merge_timestamp − first_commit_timestamp`)
-- MTTR (Mean Time To Restore) - average recovery time after incident (`sum(restore_time) / incidents`)
-- Change Failure Rate - fraction of deployments leading to incident/rollback (`failures / total_deployments`)
+- Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`).
+- Lead Time for Changes - the time from a commit to working code in prod (`deploy_timestamp - commit_timestamp`).
+- MTTR (Mean Time To Restore) - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
+- Change Failure Rate - the fraction of deployments that cause an incident or a rollback (`failures / total_deployments`).
 
-> How to use: DORA metrics are not competitive comparison - it's diagnostics. Low Deployment Frequency with high Lead Time indicates large change batches → need to break them down. High Change Failure Rate with high frequency → need stricter gate before prod.
+> How to use: DORA metrics diagnose problems. Do not use them to compare teams. A low Deployment Frequency with a long Lead Time for Changes shows that the batches of changes are too large. Split them into smaller batches. A high Change Failure Rate with a high Deployment Frequency shows that the gate before prod is too weak. Make the gate stricter.
 
 ### Versioning Best Practices
 
