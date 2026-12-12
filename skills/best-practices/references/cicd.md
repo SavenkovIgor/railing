@@ -139,15 +139,15 @@ In `Scheduled / Bot trigger` and `Manual` there can be the most significant devi
 
 ### Types of Testing
 
-- Unit Tests - module tests: isolated logic of a single function/class without external dependencies
-- Integration Tests - tests of interaction between multiple components (DB, queue, external service via container)
-- E2E Tests - end-to-end tests: complete user scenario through real UI or API gateway
-- Smoke Tests - smoke tests: minimal set of checks "service is alive and responding" - quick, no depth
-- Contract Tests - contract tests: API compatibility between producer and consumer (Pact, Spring Contract)
-- Performance / Load Tests - load tests: throughput, latency percentiles, behavior under load
-- Visual Regression Tests - visual regression tests: pixel/DOM diffs of page screenshots between versions
-- SAST (Static Application Security Testing) - vulnerabilities in source code without running it (SQL injection, hardcoded secrets)
-- DAST (Dynamic Application Security Testing) - vulnerabilities in running application via HTTP attacks (OWASP ZAP, Nuclei)
+- Unit Tests - check the logic of one function or class in isolation, without external dependencies.
+- Integration Tests - check how several components work together, such as a database, a queue, or an external service in a container.
+- E2E Tests - end-to-end tests. They run a complete user scenario through the real UI or the API gateway.
+- Smoke Tests - a minimal set of quick checks that the service is alive and responds. They do not test in depth.
+- Contract Tests - check that the API of a producer stays compatible with its consumers, with tools such as Pact or Spring Cloud Contract.
+- Performance / Load Tests - measure throughput, latency percentiles, and behavior under load.
+- Visual Regression Tests - compare screenshots or the DOM of a page between versions.
+- SAST (Static Application Security Testing) - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
+- DAST (Dynamic Application Security Testing) - attacks a running application over HTTP to find vulnerabilities, with tools such as OWASP ZAP or Nuclei.
 
 ### Deployment Strategies
 
