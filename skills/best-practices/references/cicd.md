@@ -113,31 +113,28 @@ flowchart LR
     SCAN --> DELIVER
 ```
 
-There are 2 important groups of reasons that can significantly affect how the pipeline structure changes from the universal default:
+Two factors change the pipeline most: the type of the project and the purpose of the trigger.
 
-Project/artifact type:
+Types of the project:
 
-- Infrastructure / IaC - declarative infrastructure description (Terraform, Docker, Ansible, etc.)
-- Backend - server services and APIs (REST, gRPC, GraphQL, worker processes)
-- Frontend - web applications (React, Angular, etc.)
-- Library / Package / SDK - reusable code published to a package manager (npm, PyPI, Maven Central)
-- App - native application published to app stores (App Store, Google Play, Steam, Microsoft Store)
+- Infrastructure / IaC - a declarative description of the infrastructure, such as Terraform, Docker, or Ansible.
+- Backend - server services and APIs, such as REST, gRPC, GraphQL, or worker processes.
+- Frontend - web applications, such as React or Angular.
+- Library / Package / SDK - reusable code that the pipeline publishes to a package manager, such as npm, PyPI, or Maven Central.
+- App - a native application that the pipeline publishes to an app store, such as the App Store, Google Play, Steam, or Microsoft Store.
 
-Pipeline trigger purpose:
+Purposes of the trigger:
 
-`PR validation` - typically triggered by push to feature branch when PR is open.
-Goal - quick feedback on code quality before merge to dev/main branch
+- `PR validation` - a push to a feature branch with an open PR starts the pipeline.
+  It gives quick feedback on the code before the merge into the `dev` or `main` branch.
+- `Release / Publish` - a merge into a protected branch, such as `release/*`, or a tag push starts the pipeline.
+  It builds a versioned artifact, verifies it in staging, and delivers it to prod, a package manager, or a store.
+- `Scheduled / Bot trigger` - a schedule starts the pipeline, without a git event.
+  It runs regular checks that do not need to run on every commit but protect the quality and security of the project.
+- `Manual` - an operator starts the pipeline on request.
+  It runs emergency operations, such as a hotfix or a rollback, or heavy checks on demand, such as all tests or a deployment of a specific tag.
 
-`Release / Publish` - runs on merge to protected branch (`release/*`) or tag push.
-Goal - create versioned artifact, verify in staging, and deliver to prod/package manager/store
-
-`Scheduled / Bot trigger` - runs on schedule without git event binding.
-Goal - regular checks not needed on every commit, but important for maintaining quality and security
-
-`Manual` - run by operator on explicit request.
-Goal - emergency operations (hotfix, rollback) or heavy checks on demand (tests, deploy specific tag)
-
-In `Scheduled / Bot trigger` and `Manual` there can be the most significant deviations from the default pipeline.
+The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pipeline the most.
 
 ### Types of Testing
 
