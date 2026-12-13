@@ -10,74 +10,74 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
   - Treat every comment as code that failed to be concise. A reviewer reads it against its author and first tries to replace it with code
   - ✘ `// increase the retry counter` above `++retries;`, ✔ `// the server drops the first request after a reconnect`
   - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule
-- Prefer small, focused, pure functions - if a function needs a comment to explain what it does, consider splitting it
-  - A check function verifies one condition on the inputs it owns and nothing out of its scope, so checks compose into a sequence of validators (e.g. when constructing a validated type) without repeating each other
-- Follow single responsibility principle in classes and functions
+- Prefer small, focused, pure functions. If a function needs a comment to explain what it does, consider a split
+  - A check function verifies one condition on the inputs it owns and nothing outside its scope. Checks then compose into a sequence of validators without repeating each other, for example in the constructor of a validated type
+- Give each class and function a single responsibility
 - Prefer explicit over implicit: make dependencies, side effects, and control flow visible at the call site
-- Prefer deterministic over stochastic: avoid randomness unless the feature requires it; when needed, make it explicit and seedable
+- Prefer deterministic over stochastic code. Use randomness only when the feature requires it, and make it explicit and seedable
   - *Deviate when:* ML/AI training, fuzzing, generative features
-- Prefer stateless over stateful: functions and components should derive output purely from their inputs
+- Prefer stateless over stateful: a function or a component derives its output only from its inputs
   - *Deviate when:* caches (performance), sessions, streaming protocols
   - A cache that grows from external input (requests, files, user data) has a size limit or an eviction policy
-- Prefer idempotent operations: running the same operation multiple times should produce the same result as running it once
+- Prefer idempotent operations: the same operation run several times produces the same result as one run
   - *Deviate when:* intentional side-effectful operations (financial transactions, hardware I/O)
 - Fail fast: detect and surface errors as close to their source as possible
 - Write bitmasks as binary literals with digit separators (`0b0111'0000` in C++, `0b0111_0000` in Python), not hex, when the bit layout matters
-- Never cut corners on: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, or anything explicitly requested
+- Never skip or weaken these: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, or anything explicitly requested
 
 ## 1. Think Before Coding
 
 Don't assume. Don't hide confusion. Surface tradeoffs.
 
-Before implementing:
-- State your assumptions explicitly. If something is unclear, stop, name what is unclear, and ask
+Before you implement:
+- State your assumptions explicitly. If something is unclear, stop, name it, and ask
 - If multiple interpretations exist, present them - don't pick silently
-- If a simpler approach exists, say so. Push back when warranted
-- Question the requirement itself: sometimes the best version of a task is not doing it. Say so when that's the case
+- If a simpler approach exists, say so. Object when you have a reason
+- Question the requirement itself: sometimes the best version of a task is to skip it. Say so when it is
 
 ## 2. Simplicity First
 
 Minimum code that solves the problem. Nothing speculative.
 
-Before writing any new code, walk the ladder in order - stop at the first step that works:
+Before you write new code, take these steps in order. Stop at the first step that works:
 
 1. Does this task actually need to exist? (YAGNI) → if not, skip it and say why
-2. Does the standard library solve it? → reach for stdlib before anything else
+2. Does the standard library solve it? → use it before anything else
 3. Can a native platform feature handle it? → use the built-in instead of reimplementing
-4. Does an already-installed dependency cover it? → reuse it; don't add a new dependency
+4. Does an already-installed dependency cover it? → reuse it instead of a new dependency
 5. Can it be one line of code? → write the one-liner
-6. Only then: write a minimal working implementation → smallest version that passes
+6. Only then write the smallest implementation that works
 
 Additional constraints:
 - No features beyond what was asked
 - No abstractions for single-use code
 - No "flexibility" or "configurability" that wasn't requested
 - No error handling for impossible scenarios
-- Prefer deleting over adding: if removing code (a branch, a flag, a special case) solves the problem, do that instead of layering more on - within the code your change already touches (§3 still governs unrelated code)
+- Prefer deleting over adding: if the removal of a branch, a flag, or a special case solves the problem, remove it instead of adding code. This covers only the code that your change touches. §3 governs unrelated code
 - If you write 200 lines and it could be 50, rewrite it
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify
 
 ## 3. Surgical Changes, Engineering Proposals
 
-Touch only what you must. Clean up only your own mess. Propose improvements when necessary.
+Change only what you must. Clean only your own code. Propose improvements when necessary.
 
 When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting. But highlight it if below standards
-- Don't refactor things that aren't broken automatically. But propose refactors if see clear improvements
-- Match existing style, even if you'd do it differently. But remember that bad style is also a smell
+- Leave adjacent code, comments, and formatting as they are. Point out the parts below the standards
+- Refactor working code only on request. Propose a refactor when you see a clear improvement
+- Match the existing style, even if you would write it differently. Bad style is still a code smell
 
 When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused
-- Don't remove pre-existing dead code - highlight it for future cleanup
+- Remove the imports, variables, and functions that YOUR changes made unused
+- Keep pre-existing dead code and point it out for a later cleanup
 
-The test: Every changed line should trace directly to the user's request
+The test: every changed line traces directly to the user's request
 
 ## 4. Goal-Driven Execution
 
 Define success criteria. Loop until verified.
 
-Transform tasks into verifiable goals:
+Turn each task into a goal that you can verify:
 - "Add validation" → "Write tests for invalid inputs, then make them pass"
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
@@ -91,15 +91,13 @@ For multi-step tasks, state a brief plan:
 3. [Step] → verify: [check]
 ```
 
-Strong success criteria let you loop independently
-It doesn't mean you can't ask questions or help you if stuck
-It means you have to have a clear definition of "done" and keep it in mind as you work
+Clear success criteria let you loop without help. You can still ask questions when you are stuck.
+Keep a clear definition of "done" in mind as you work
 
-## 5. Surface approach conflicts, don't silently pick one
+## 5. Surface conflicts between approaches
 
-If two patterns or paradigms are contradict, pick one and state it explicitly.
-Explain why. Flag the other for future cleanup directly in the code.
-Don't silently blend conflicting patterns.
+If two patterns or paradigms contradict each other, pick one and state your choice.
+Explain why. Mark the other in the code for a later cleanup.
 
 ## API design
 
@@ -131,7 +129,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - Keep the argument order the same across similar functions
 - Group related arguments into one type
 - Use at most 4 arguments in a function
-- Use two or more arguments of the same type only in well-known cases such as width and height; otherwise give them distinct types or group them
+- Use two or more arguments of the same type only in well-known cases such as width and height. In other cases, give them distinct types or group them
 
 ### Path variables
 
@@ -156,16 +154,15 @@ Why: the error reporting channel is a decision at the project level. A second ch
 
 ## Code organization
 
-- Code should be modular (and testability is a good proxy for modularity)
-- Modules should have clear, intuitive APIs that are hard to misuse
-- Modules should not have cyclic dependencies
+- Make code modular. Testability is a good proxy for modularity
+- Give modules clear, intuitive APIs that are hard to misuse
+- Keep modules free of cyclic dependencies
 
-- Component is a minimum unit of code cohesive both logically and physically
-- Package - the primary unit of code (components), organization in a repository
-is the package. A package is a collection of related files (cohesive) and a
-specification of dependencies between them.
-- Dependency is a relationship between two components where one could
-not work/compile without the other.
+- A component is the smallest unit of code that is cohesive both logically and physically
+- A package is the primary unit of code organization in a repository. It holds
+related, cohesive files and specifies the dependencies between them.
+- A dependency is a relationship between two components in which one cannot
+work or compile without the other.
 
 ## Domain modeling
 
@@ -178,9 +175,9 @@ Make invalid states impossible to express in types: model a set of mutually excl
 
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
-- The constructor establishes the invariant; when it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead, and then every caller has to remember the call and every member function has to check the state
+- The constructor establishes the invariant. When it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead. Then every caller must remember the call, and every member function must check the state
 - Every public member function keeps the invariant on each exit, an exit by exception included, so the invariant also holds on entry to the destructor
-- Inside a member function the invariant may break; restore it before the function calls a public member function of the same object, a callback, or a virtual function, since each of them can observe the object
+- Inside a member function the invariant can break. Restore it before the function calls a public member function of the same object, a callback, or a virtual function. Each of them can observe the object
 - A setter exists only for a member outside the invariant, or checks the invariant and rejects a value that breaks it
 
 ```text
