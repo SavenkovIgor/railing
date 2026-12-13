@@ -60,24 +60,24 @@ Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, sim
 
 ## 3. Surgical Changes, Engineering Proposals
 
-Touch only what you must. Clean up only your own mess. Propose improvements when necessary.
+Change only what you must. Clean only your own code. Propose improvements when necessary.
 
 When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting. But highlight it if below standards
-- Don't refactor things that aren't broken automatically. But propose refactors if see clear improvements
-- Match existing style, even if you'd do it differently. But remember that bad style is also a smell
+- Leave adjacent code, comments, and formatting as they are. Point out the parts below the standards
+- Refactor working code only on request. Propose a refactor when you see a clear improvement
+- Match the existing style, even if you would write it differently. Bad style is still a code smell
 
 When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused
-- Don't remove pre-existing dead code - highlight it for future cleanup
+- Remove the imports, variables, and functions that YOUR changes made unused
+- Keep pre-existing dead code and point it out for a later cleanup
 
-The test: Every changed line should trace directly to the user's request
+The test: every changed line traces directly to the user's request
 
 ## 4. Goal-Driven Execution
 
 Define success criteria. Loop until verified.
 
-Transform tasks into verifiable goals:
+Turn each task into a goal that you can verify:
 - "Add validation" → "Write tests for invalid inputs, then make them pass"
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
@@ -91,15 +91,13 @@ For multi-step tasks, state a brief plan:
 3. [Step] → verify: [check]
 ```
 
-Strong success criteria let you loop independently
-It doesn't mean you can't ask questions or help you if stuck
-It means you have to have a clear definition of "done" and keep it in mind as you work
+Clear success criteria let you loop without help. You can still ask questions when you are stuck.
+Keep a clear definition of "done" in mind as you work
 
-## 5. Surface approach conflicts, don't silently pick one
+## 5. Surface conflicts between approaches
 
-If two patterns or paradigms are contradict, pick one and state it explicitly.
-Explain why. Flag the other for future cleanup directly in the code.
-Don't silently blend conflicting patterns.
+If two patterns or paradigms contradict each other, pick one and state your choice.
+Explain why. Mark the other in the code for a later cleanup.
 
 ## API design
 
