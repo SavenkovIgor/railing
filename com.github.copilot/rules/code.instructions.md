@@ -129,7 +129,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - Keep the argument order the same across similar functions
 - Group related arguments into one type
 - Use at most 4 arguments in a function
-- Use two or more arguments of the same type only in well-known cases such as width and height; otherwise give them distinct types or group them
+- Use two or more arguments of the same type only in well-known cases such as width and height. In other cases, give them distinct types or group them
 
 ### Path variables
 
@@ -154,16 +154,15 @@ Why: the error reporting channel is a decision at the project level. A second ch
 
 ## Code organization
 
-- Code should be modular (and testability is a good proxy for modularity)
-- Modules should have clear, intuitive APIs that are hard to misuse
-- Modules should not have cyclic dependencies
+- Make code modular. Testability is a good proxy for modularity
+- Give modules clear, intuitive APIs that are hard to misuse
+- Keep modules free of cyclic dependencies
 
-- Component is a minimum unit of code cohesive both logically and physically
-- Package - the primary unit of code (components), organization in a repository
-is the package. A package is a collection of related files (cohesive) and a
-specification of dependencies between them.
-- Dependency is a relationship between two components where one could
-not work/compile without the other.
+- A component is the smallest unit of code that is cohesive both logically and physically
+- A package is the primary unit of code organization in a repository. It holds
+related, cohesive files and specifies the dependencies between them.
+- A dependency is a relationship between two components in which one cannot
+work or compile without the other.
 
 ## Domain modeling
 
@@ -176,9 +175,9 @@ Make invalid states impossible to express in types: model a set of mutually excl
 
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
-- The constructor establishes the invariant; when it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead, and then every caller has to remember the call and every member function has to check the state
+- The constructor establishes the invariant. When it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead. Then every caller must remember the call, and every member function must check the state
 - Every public member function keeps the invariant on each exit, an exit by exception included, so the invariant also holds on entry to the destructor
-- Inside a member function the invariant may break; restore it before the function calls a public member function of the same object, a callback, or a virtual function, since each of them can observe the object
+- Inside a member function the invariant can break. Restore it before the function calls a public member function of the same object, a callback, or a virtual function. Each of them can observe the object
 - A setter exists only for a member outside the invariant, or checks the invariant and rejects a value that breaks it
 
 ```text
