@@ -72,17 +72,17 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 ### Deployment Reliability
 
-- Deployment strategies: Blue-Green, Canary, Rolling Update - not `stop-start` in prod.
-- Feature flags as a control mechanism, not a deployment replacement.
-- Automatic rollback based on metrics (error rate, latency spike).
-- Deploy to prod only from protected branches (`main`, `release/*`).
-- One artifact - image built in CI is deployed to both staging and prod without rebuilding.
+- Deployment strategies - a prod deployment uses Blue-Green, Canary, or Rolling Update, not `stop-start`.
+- Feature flags - feature flags turn features on and off in a deployed release. They do not replace a deployment.
+- Automatic rollback - the pipeline rolls back a release when a metric such as the error rate or the latency spikes.
+- Protected branches - the pipeline deploys to prod only from protected branches, such as `main` and `release/*`.
+- One artifact - CI builds the image once and deploys it to staging and prod without a rebuild.
 
 ### Observability
 
-- DORA metrics: Deployment Frequency, Lead Time, MTTR, Change Failure Rate.
-- Deployment version is visible in monitoring (Grafana annotations, Datadog deployment markers).
-- Notification routing - feature branch failures notify only the PR author; `main`/`release` failures notify the entire team.
+- DORA metrics - the team tracks Deployment Frequency, Lead Time, MTTR, and Change Failure Rate.
+- Deployment markers - monitoring shows the version of each deployment, for example as Grafana annotations or Datadog deployment markers.
+- Notification routing - a failure on a feature branch notifies only the PR author. A failure on `main` or `release/*` notifies the whole team.
 
 ### Default Pipeline and Its Modifications
 
