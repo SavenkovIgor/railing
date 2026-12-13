@@ -29,31 +29,31 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 
 Don't assume. Don't hide confusion. Surface tradeoffs.
 
-Before implementing:
-- State your assumptions explicitly. If something is unclear, stop, name what is unclear, and ask
+Before you implement:
+- State your assumptions explicitly. If something is unclear, stop, name it, and ask
 - If multiple interpretations exist, present them - don't pick silently
-- If a simpler approach exists, say so. Push back when warranted
-- Question the requirement itself: sometimes the best version of a task is not doing it. Say so when that's the case
+- If a simpler approach exists, say so. Object when you have a reason
+- Question the requirement itself: sometimes the best version of a task is to skip it. Say so when it is
 
 ## 2. Simplicity First
 
 Minimum code that solves the problem. Nothing speculative.
 
-Before writing any new code, walk the ladder in order - stop at the first step that works:
+Before you write new code, take these steps in order. Stop at the first step that works:
 
 1. Does this task actually need to exist? (YAGNI) → if not, skip it and say why
-2. Does the standard library solve it? → reach for stdlib before anything else
+2. Does the standard library solve it? → use it before anything else
 3. Can a native platform feature handle it? → use the built-in instead of reimplementing
-4. Does an already-installed dependency cover it? → reuse it; don't add a new dependency
+4. Does an already-installed dependency cover it? → reuse it instead of a new dependency
 5. Can it be one line of code? → write the one-liner
-6. Only then: write a minimal working implementation → smallest version that passes
+6. Only then write the smallest implementation that works
 
 Additional constraints:
 - No features beyond what was asked
 - No abstractions for single-use code
 - No "flexibility" or "configurability" that wasn't requested
 - No error handling for impossible scenarios
-- Prefer deleting over adding: if removing code (a branch, a flag, a special case) solves the problem, do that instead of layering more on - within the code your change already touches (§3 still governs unrelated code)
+- Prefer deleting over adding: if the removal of a branch, a flag, or a special case solves the problem, remove it instead of adding code. This covers only the code that your change touches. §3 governs unrelated code
 - If you write 200 lines and it could be 50, rewrite it
 
 Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify
