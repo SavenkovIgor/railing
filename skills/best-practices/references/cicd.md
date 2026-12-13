@@ -86,17 +86,16 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 ### Default Pipeline and Its Modifications
 
-Here's an approximate schema of stages that can be in a CI/CD pipeline.
-They can be refined and parallelized within a specific stage, but the general structure is usually preserved:
-*Stages are already ordered by Fail Fast principle
+The default pipeline has the stages in the table below. A project can split a stage into more jobs or run its jobs in parallel, but the order of the stages usually stays the same.
+The order obeys the Fail Fast principle: the cheapest checks run first.
 
-| Stage        | Question                               | Typical Tools                      | Cost    |
-|--------------|----------------------------------------|------------------------------------|---------|
-| Lint         | Is code valid? (syntax, style, types)  | lint, format, type check           | seconds |
-| Test         | Is code correct and secure?            | unit tests, integration, SAST, SCA | minutes |
-| Build        | Is artifact created and packaged?      | compile, docker build, bundle      | minutes |
-| Scan & Sign  | Does artifact contain CVE and signed?  | Trivy, Grype, Cosign, SBOM         | minutes |
-| Deliver      | Does it work in production?            | deploy → smoke → monitor           | hours   |
+| Stage         | Question                                       | Typical Tools                      | Cost    |
+|---------------|------------------------------------------------|------------------------------------|---------|
+| Lint          | Is the code valid in syntax, style, and types? | lint, format, type check           | seconds |
+| Test          | Is the code correct and secure?                | unit tests, integration, SAST, SCA | minutes |
+| Build         | Is the artifact built and packaged?            | compile, docker build, bundle      | minutes |
+| Scan and Sign | Is the artifact free of CVEs and signed?       | Trivy, Grype, Cosign, SBOM         | minutes |
+| Deliver       | Does the artifact work in production?          | deploy → smoke → monitor           | hours   |
 
 ```mermaid
 flowchart LR
@@ -104,7 +103,7 @@ flowchart LR
     LINT[Lint]
     TEST[Test]
     BUILD[Build]
-    SCAN[Scan & Sign]
+    SCAN[Scan and Sign]
     DELIVER[Deliver]
 
     TRIGGER --> LINT
