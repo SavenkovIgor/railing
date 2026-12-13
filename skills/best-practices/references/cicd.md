@@ -45,41 +45,44 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 ### Testing
 
-- Tests don't depend on execution order or external services (mock/stub). Randomizing order helps reveal hidden dependencies.
-- Follow Test Pyramid: many unit → fewer integration → few E2E.
-- Code coverage threshold (coverage gate) - 80–85%; higher doesn't make sense for most projects.
+- Test isolation - tests do not depend on their order or on external services. Mocks and stubs replace the external services.
+  A random test order shows hidden dependencies between tests.
+- Test Pyramid - the project has many unit tests, fewer integration tests, and few E2E tests.
+- Coverage gate - the pipeline fails when code coverage drops below 80-85%. A higher threshold does not pay off in most projects.
 - Environment Parity - staging is as close as possible to prod in configuration, data, and infrastructure.
 
 ### Dependency Management
 
-- Pinned deps - all project dependencies (including transitive) must be pinned in lock files.
-- Pinned OS deps - all OS dependencies (libraries, runtime) must be pinned in Dockerfile or similar.
-- Automatic PRs for dependency updates (Renovate, Dependabot): auto-merge for `patch`, manual approval for `minor`/`major`
-- SCA on every PR, not just on schedule - new CVEs appear at any time
+- Pinned dependencies - lock files pin all project dependencies, transitive ones included.
+- Pinned OS dependencies - the Dockerfile or a similar file pins all OS dependencies, such as libraries and runtimes.
+- Automatic update PRs - a bot such as Renovate or Dependabot opens a PR for each dependency update.
+  A `patch` update merges automatically. A `minor` or `major` update needs a manual approval.
+- SCA on every PR - software composition analysis (SCA) runs on every PR, not only on a schedule. New CVEs appear at any time.
 
 ### Security
 
-- Secrets only through secret manager (Vault, AWS Secrets Manager, GitHub Secrets). Never in code.
-- Branch protection - merge to `main`/`release/*` only through PR with mandatory CI passing.
-- No CI bypasses - hotfixes also go through the pipeline; speed comes from fast CI, not skipping it.
-- SAST - on every PR.
-- Docker image scanning (Trivy, Grype) before publishing.
-- Least privilege - CI runner has minimal permissions; separate roles for staging and prod.
-- Artifact signing (Cosign, Sigstore).
+- Secret manager - the pipeline gets secrets only from a secret manager, such as Vault, AWS Secrets Manager, or GitHub Secrets.
+  Code never contains secrets.
+- Branch protection - a change merges to `main` or `release/*` only through a PR, and only after CI passes.
+- No CI bypasses - hotfixes also go through the pipeline. Speed comes from a fast pipeline, not from a skipped one.
+- SAST on every PR - the pipeline runs SAST on every PR.
+- Image scanning - a scanner such as Trivy or Grype checks each Docker image before the pipeline publishes it.
+- Least privilege - the CI runner has the minimum permissions. Staging and prod use separate roles.
+- Artifact signing - the pipeline signs each artifact with a Sigstore tool such as Cosign.
 
 ### Deployment Reliability
 
-- Deployment strategies: Blue-Green, Canary, Rolling Update - not `stop-start` in prod.
-- Feature flags as a control mechanism, not a deployment replacement.
-- Automatic rollback based on metrics (error rate, latency spike).
-- Deploy to prod only from protected branches (`main`, `release/*`).
-- One artifact - image built in CI is deployed to both staging and prod without rebuilding.
+- Deployment strategies - a prod deployment uses Blue-Green, Canary, or Rolling Update, not `stop-start`.
+- Feature flags - feature flags turn features on and off in a deployed release. They do not replace a deployment.
+- Automatic rollback - the pipeline rolls back a release when a metric such as the error rate or the latency spikes.
+- Protected branches - the pipeline deploys to prod only from protected branches, such as `main` and `release/*`.
+- One artifact - CI builds the image once and deploys it to staging and prod without a rebuild.
 
 ### Observability
 
-- DORA metrics: Deployment Frequency, Lead Time, MTTR, Change Failure Rate.
-- Deployment version is visible in monitoring (Grafana annotations, Datadog deployment markers).
-- Notification routing - feature branch failures notify only the PR author; `main`/`release` failures notify the entire team.
+- DORA metrics - the team tracks Deployment Frequency, Lead Time, MTTR, and Change Failure Rate.
+- Deployment markers - monitoring shows the version of each deployment, for example as Grafana annotations or Datadog deployment markers.
+- Notification routing - a failure on a feature branch notifies only the PR author. A failure on `main` or `release/*` notifies the whole team.
 
 ### Default Pipeline and Its Modifications
 
