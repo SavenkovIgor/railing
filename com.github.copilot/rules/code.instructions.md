@@ -10,20 +10,20 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
   - Treat every comment as code that failed to be concise. A reviewer reads it against its author and first tries to replace it with code
   - ✘ `// increase the retry counter` above `++retries;`, ✔ `// the server drops the first request after a reconnect`
   - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule
-- Prefer small, focused, pure functions - if a function needs a comment to explain what it does, consider splitting it
-  - A check function verifies one condition on the inputs it owns and nothing out of its scope, so checks compose into a sequence of validators (e.g. when constructing a validated type) without repeating each other
-- Follow single responsibility principle in classes and functions
+- Prefer small, focused, pure functions. If a function needs a comment to explain what it does, consider a split
+  - A check function verifies one condition on the inputs it owns and nothing outside its scope. Checks then compose into a sequence of validators without repeating each other, for example in the constructor of a validated type
+- Give each class and function a single responsibility
 - Prefer explicit over implicit: make dependencies, side effects, and control flow visible at the call site
-- Prefer deterministic over stochastic: avoid randomness unless the feature requires it; when needed, make it explicit and seedable
+- Prefer deterministic over stochastic code. Use randomness only when the feature requires it, and make it explicit and seedable
   - *Deviate when:* ML/AI training, fuzzing, generative features
-- Prefer stateless over stateful: functions and components should derive output purely from their inputs
+- Prefer stateless over stateful: a function or a component derives its output only from its inputs
   - *Deviate when:* caches (performance), sessions, streaming protocols
   - A cache that grows from external input (requests, files, user data) has a size limit or an eviction policy
-- Prefer idempotent operations: running the same operation multiple times should produce the same result as running it once
+- Prefer idempotent operations: the same operation run several times produces the same result as one run
   - *Deviate when:* intentional side-effectful operations (financial transactions, hardware I/O)
 - Fail fast: detect and surface errors as close to their source as possible
 - Write bitmasks as binary literals with digit separators (`0b0111'0000` in C++, `0b0111_0000` in Python), not hex, when the bit layout matters
-- Never cut corners on: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, or anything explicitly requested
+- Never skip or weaken these: input validation at trust boundaries, error handling that prevents data loss, security measures, accessibility basics, or anything explicitly requested
 
 ## 1. Think Before Coding
 
