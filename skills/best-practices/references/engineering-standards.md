@@ -94,31 +94,31 @@ Find the published standards and widely adopted practices that apply to the code
 
 1. Inventory the code.
    - Read the files in context.
-   - Detect: languages, frameworks, libraries, configuration formats, protocols, communication patterns, auth mechanisms, data formats.
-   - List every detected technology as a candidate for standard mapping.
+   - Detect the languages, frameworks, libraries, configuration formats, protocols, communication patterns, auth mechanisms, and data formats.
+   - List every detected technology as a candidate for step 2.
 
-2. Map technologies to standards.
-   - For each detected technology, consult the catalog above.
-   - Select standards whose applicability trigger matches.
-   - For each selected standard record:
-     - `standard_id`: short name and reference
-     - `trigger_match`: which technology or pattern triggered inclusion
-     - `scope`: which files or code sections are in scope
-     - `priority`: blocking | important | informational
+2. Map each technology to standards.
+   - Look up each detected technology in the catalog above.
+   - Select the standards whose trigger matches the technology.
+   - For each selected standard, record these fields:
+     - `standard_id`: the short name and the reference
+     - `trigger_match`: the technology or pattern that matched the trigger
+     - `scope`: the files or code sections in scope
+     - `priority`: `blocking`, `important`, or `informational`
 
-3. Assess compliance for each standard.
-   - Read the code against the standard's key requirements.
-   - Classify each requirement as:
-     - `compliant`: code satisfies the requirement
-     - `violation`: code clearly contradicts the requirement
-     - `gap`: requirement is missing or unverifiable from current context
-     - `not-applicable`: requirement does not apply to this code's scope
-   - Record evidence: file, line or pattern that supports the classification.
+3. Assess compliance with each standard.
+   - Check the code against the key requirements of the standard.
+   - Classify each requirement as one of these:
+     - `compliant`: the code satisfies the requirement
+     - `violation`: the code clearly contradicts the requirement
+     - `gap`: the code lacks the requirement, or the current context cannot show it
+     - `not-applicable`: the requirement does not apply to the scope of the code
+   - Record the evidence for the class: a file, a line, or a pattern.
 
-4. Prioritize findings.
-   - `blocking`: standard violation that introduces security risk, data loss risk, or protocol incompatibility with external systems.
-   - `important`: deviation from the standard that reduces interoperability, maintainability, or correctness.
-   - `informational`: style or convention gap; low risk but worth tracking.
+4. Prioritize the findings.
+   - `blocking`: a violation that adds a security risk or a risk of data loss, or breaks the protocol with external systems.
+   - `important`: a deviation from the standard that reduces interoperability, maintainability, or correctness.
+   - `informational`: a gap in style or convention. The risk is low, but track it.
 
 5. Build the checklist.
    - For each `violation` or `gap` with priority `blocking` or `important`:
