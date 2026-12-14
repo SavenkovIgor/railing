@@ -4,8 +4,9 @@ description: >-
     You should use this skill when:
     asked to review a file, uncommitted changes, or the current branch,
     asked whether a change is safe to merge,
-    asked to check that a change does what its description says
-argument-hint: "File path, uncommitted, or branch"
+    asked to check that a change does what its description says,
+    asked for a quick review while working on a change
+argument-hint: "File path, uncommitted, or branch. Optional: quick, local: <skills> | none"
 ---
 
 # Review
@@ -16,6 +17,12 @@ and the project. Report the findings and leave every file unchanged.
 ## DependsOn
 
 - [best-practices](/skills/best-practices/SKILL.md)
+
+## Inputs
+
+- The target: a file path, uncommitted changes, or the branch
+- `quick`, optional: a check during development. Without it, the skill runs a full review
+- `local: <skill>, <skill>` or `local: none`, optional: the local review skills that step 3 runs
 
 ## Procedure
 
@@ -28,21 +35,25 @@ and the project. Report the findings and leave every file unchanged.
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
+   - In quick mode, do not ask. Write `Intent: not given` and skip [Scope](#scope)
 3. Start the sub-agents in one round of parallel calls: two for your own pass and one per local
    review skill. Give each sub-agent the target, the intent, the [Findings](#findings) rules,
    and the [Output Format](#output-format), and tell it to report only
    - Own pass: one sub-agent for [Correctness and tests](#correctness-and-tests) and one for
      [Security and safety](#security-and-safety). Each reads the changed code with its callers,
      tests, and types
-   - Local review skills: one sub-agent per skill
-     - Find them in the skills list of the current context and in the skill directories of the
-       project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
-       `~/` counterparts
+   - Local review skills: one sub-agent per skill. Skip them in quick mode
+     - With `local: <skill>, <skill>`, run exactly these skills. List a name you cannot find
+       under `Not checked`. With `local: none`, run no local skill
+     - Otherwise, find them in the skills list of the current context and in the skill
+       directories of the project and the user: `.claude/skills`, `.github/skills`,
+       `.agents/skills` and their `~/` counterparts
      - Take a skill when its name or description says it reviews code or changes and its scope
        covers the target
      - Skip `review` itself, and skip any skill that invokes `review`: it would loop
-   - `best-practices`, only when the user asks for a standards check: run it on the changed files
-     yourself, not in a sub-agent. It starts its own sub-agents, and a sub-agent cannot start one
+   - `best-practices`, only when the user asks for a standards check, and not in quick mode: run
+     it on the changed files yourself, not in a sub-agent. It starts its own sub-agents, and a
+     sub-agent cannot start one
    - Check [Scope](#scope) yourself: it needs only the diff and the intent
    - If you cannot start sub-agents, run the same checks one by one yourself
 4. Merge the results into one report
@@ -88,19 +99,23 @@ unrequested abstractions, and unrequested options.
 - Skip what a formatter or linter owns, and skip problems in unchanged lines the change does not
   make reachable
 - Do not list what is correct
+- In quick mode, keep only `blocking` and `important` findings on changed lines. Report at most
+  5, the most severe first, and give the number of findings you cut
 
 ## Output Format
 
 ```text
+Mode: full | quick
 Verdict: merge | fix first | block
-Intent: <one line>
-Local reviews: <skill names that ran> | none found
+Intent: <one line> | not given
+Local reviews: <skill names that ran> | none found | skipped
 
 Findings:
 1. [blocking | important | minor] [<local skill, if any>] <path>:<line> - <problem>
    Scenario: <input or state> -> <wrong result>
    Fix: <proposed change>
 
+Cut: <number of findings over the quick-mode limit>
 Not checked: <what you did not read or run>
 ```
 
