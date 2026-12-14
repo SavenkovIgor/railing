@@ -26,12 +26,12 @@ and the project. Report the findings and leave every file unchanged.
 
 ## Procedure
 
-1. Pick the mode from what the user said
+1. Pick the target from what the user said
    - A file the user names: review that file as a whole, with no diff
    - Uncommitted changes: review `git diff HEAD` plus untracked files from `git status`
    - The branch: find the default branch with `git remote show origin | grep HEAD`
      (the line reads `HEAD branch: <name>`), then review `git diff origin/<name>...HEAD`
-   - If the request fits none of these, ask which one. Do not pick a mode yourself
+   - If the request fits none of these, ask which one. Do not pick a target yourself
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
@@ -66,8 +66,8 @@ and the project. Report the findings and leave every file unchanged.
 
 ### Scope
 
-In uncommitted and branch modes, every changed line traces to the intent. Flag unrelated edits,
-unrequested abstractions, and unrequested options.
+For uncommitted changes and the branch, every changed line traces to the intent. Flag unrelated
+edits, unrequested abstractions, and unrequested options.
 
 ### Correctness and tests
 
