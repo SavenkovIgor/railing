@@ -232,7 +232,7 @@ public:
     void setTitle(string_view t) { title_ = t; }
 
     // Property check
-    bool isCapitalized() const { return !title_.empty() && std::isupper(title_[0]); }
+    bool isCapitalized() const { return !title_.empty() && std::isupper(static_cast<unsigned char>(title_[0])); }
 
     // --- metadata (optional) ---
 
@@ -334,7 +334,7 @@ class UserManager {
 
 ## Implementation Guidelines
 
-### Development Process
+### Consistent Return Types
 
 ```cpp
 // BAD: Inconsistent API patterns within the same class
@@ -350,17 +350,12 @@ class FileManager {
 // GOOD: Consistent error handling and return patterns
 class FileHandler {
   public:
-    enum class Result { Success, NotFound, PermissionDenied, AlreadyExists };
+    using Result = std::expected<void, std::error_code>;
 
     Result create(const std::filesystem::path& path);
     Result open(const std::filesystem::path& path);
     Result move(const std::filesystem::path& from, const std::filesystem::path& to);
     Result remove(const std::filesystem::path& path);
-
-    Handler* fileHandler();
-
-  private:
-    InternalHandler mFileHandler; // Internal handler for file operations
 };
 ```
 
@@ -414,7 +409,7 @@ class Database {
             return std::unexpected{"SQL query cannot be empty. Provide a valid SQL statement."};
         }
         // ... execute query
-        return SuccessQueryResult{true, data};
+        return SuccessQueryResult{data};
     }
 };
 ```
