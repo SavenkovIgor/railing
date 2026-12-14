@@ -105,7 +105,6 @@ from dataclasses import dataclass
 
 # For functions that may return nothing legitimately
 def find_user(user_id: int) -> User | None:
-    """Returns user or None if not found."""
     return database.get_user(user_id)
 
 # For operations that can fail with specific errors
@@ -118,7 +117,6 @@ class UserNotFoundError(DatabaseError):
         self.user_id = user_id
 
 def get_user(user_id: int) -> User:
-    """Returns user or raises UserNotFoundError."""
     user = database.get_user(user_id)
     if user is None:
         raise UserNotFoundError(user_id)
@@ -213,7 +211,6 @@ def create_window(config: WindowConfig):
 
 # GOOD: For simple, well-known cases with keyword-only args
 def set_size(*, width: int, height: int):
-    """Use keyword-only to prevent confusion about order."""
     pass
 
 # GOOD: Using TypedDict for flexible configurations
@@ -314,7 +311,6 @@ class UserManager:
         pass
 
     def delete_all_users(self, *, confirmation_token: str) -> int:
-        """Returns number of deleted users. Requires confirmation token."""
         if confirmation_token != "CONFIRM_DELETE_ALL":
             raise ValueError("Invalid confirmation token")
         return self._delete_all()
@@ -322,7 +318,6 @@ class UserManager:
     # Context manager for batch operations
     @contextmanager
     def batch_operation(self):
-        """Context manager for efficient batch operations."""
         try:
             self._begin_batch()
             yield self
