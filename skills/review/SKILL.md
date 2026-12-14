@@ -42,6 +42,8 @@ and the project. Report the findings and leave every file unchanged.
      [Security and safety](#security-and-safety), and [Design](#design). The first two read the
      changed code with its callers, tests, and types. Design reads it with the code around it
      and the project instructions
+   - In quick mode, skip Security and safety. Correctness reads only the diff and reports only
+     bugs visible in it
    - Local review skills: one sub-agent per skill. Skip them in quick mode
      - Find them in the skills list of the current context and in the skill directories of the
        project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
@@ -111,8 +113,8 @@ edits, unrequested abstractions, and unrequested options.
 - Leave what a formatter or linter owns to its run in step 3, and skip problems in unchanged lines
   the change does not make reachable
 - Do not list what is correct
-- In quick mode, keep only `blocking` and `important` findings on changed lines. Report at most
-  5, the most severe first, and give the number of findings you cut
+- In quick mode, keep only findings on changed lines. Report at most 10, the most severe first,
+  and give the number of findings you cut
 
 ## Output Format
 
