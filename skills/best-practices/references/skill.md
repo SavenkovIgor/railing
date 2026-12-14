@@ -1,22 +1,21 @@
 # SKILL.md Best Practices
 
-First read the best practice docs:
-[BP](https://agentskills.io/skill-creation/best-practices)
+First read the [skill best practices](https://agentskills.io/skill-creation/best-practices).
 
 ## General Principles
 
-- Line width - 100 characters. Find longer lines with the IDE text search tool:
+- Keep lines within 100 characters. Find longer lines with the IDE text search tool:
   run it on the checked file with the regex `^.{101,}`. Each match is a line over the limit.
-- Avoid long paragraphs; use lists, tables, and formatting to break up content
-- The skill should only include content that truly requires model reasoning or understanding
-- Use paths from the skill root without `./` (`scripts/foo.sh`) for all skill resources and for
-  links to files of the same skill
+- Avoid long paragraphs. Break up content with lists, tables, and formatting
+- Include only content that needs the reasoning or understanding of the model
+- Write paths to skill resources and links to files of the same skill from the skill root,
+  without `./`, such as `scripts/foo.sh`
   - ✔ `[docs.md](references/docs.md)`
   - ✘ `[docs.md](./references/docs.md)`
 - Move supporting material to `references/` or `assets/` if needed
 - Move a template longer than 10 lines to `assets/` and link it from `SKILL.md`
-- `SKILL.md` under 50 lines is great; more than 250 lines is unmanageable and MUST be
-  compressed, cut down, or split by moving content to `references/` or `assets/`
+- Aim for a `SKILL.md` under 50 lines. Compress, cut, or split a `SKILL.md` over 250 lines:
+  move content to `references/` or `assets/`
 - Move the rules of one use case to its own file in `references/` only when all of these hold:
   - `SKILL.md` exceeds 250 lines
   - the use case is separate, so most runs do not need its rules
@@ -24,16 +23,16 @@ First read the best practice docs:
 - Rules of a use case that take a few paragraphs stay in `SKILL.md`: a separate file adds
   indirection and saves nothing
 - State next to each link to a file in `references/` when to read it
-- Do NOT put periods at the end of bullet list items (items starting with `-`)
+- End bullet items, the lines that start with `-`, without a period
 
 ## Frontmatter
 
-- `name` must match the folder name exactly (case-sensitive, lowercase-alphanumeric + hyphens)
-- `description` must be present, and brief
+- `name` must match the folder name exactly, in lowercase letters, digits, and hyphens
+- `description` is required and brief
 
-`argument-hint` is allowed when the skill accepts arguments; at most 7 words.
+`argument-hint` is allowed when the skill accepts arguments. Keep it within 7 words.
 
-Add no other fields (such as `user-invocable`): vendors support them unevenly and they add little.
+Add no other fields, such as `user-invocable`. Vendors support them unevenly, and they add little.
 
 ### Description
 
