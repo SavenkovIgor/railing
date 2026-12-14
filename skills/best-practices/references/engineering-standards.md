@@ -134,18 +134,18 @@ Find the published standards and widely adopted practices that apply to the code
 ## Branching Logic
 
 - If the code uses a technology not in the catalog:
-  - Search for the primary published specification for that technology.
-  - Add it to the ad-hoc section of the report with source link.
-  - Apply the same assessment procedure.
+  - Find the primary published specification of the technology.
+  - Add it to the ad-hoc section of the report, with a link to the source.
+  - Assess it by the same procedure.
 
 - If the code is in a safety-critical domain (embedded, medical, aviation, automotive):
-  - Escalate to MISRA, DO-178C, IEC 62443, or ISO 26262 as appropriate.
-  - Flag for human review - do not make compliance claims for these without expert sign-off.
+  - Add the standard of the domain: MISRA, DO-178C, IEC 62443, or ISO 26262.
+  - Flag the code for human review. Do not claim compliance with these standards until an expert approves it.
 
-- If context is limited (only a snippet, no imports visible):
-  - Narrow to standards that can be evaluated from visible code only.
-  - Mark all technology-detection-dependent standards as `not-verifiable` and explain why.
+- If the context is limited, such as a snippet with no visible imports:
+  - Check only the standards that you can evaluate from the visible code.
+  - Mark each standard whose trigger you cannot detect as `not-verifiable`, and give the reason.
 
-- If a focus area argument was provided (e.g., `security`, `API`):
-  - Prioritize the matching catalog domains.
-  - Still report other domains briefly if high-severity issues are found.
+- If the input names a focus area, such as `security` or `API`:
+  - Check the matching sections of the catalog first.
+  - If another section has a `blocking` issue, report it briefly.
