@@ -31,7 +31,8 @@ publishes nothing: the user posts the replies.
    of a pull request. Group the comments by place and handle one place after another
    - When no tool can read the comments of a place, name the place to the user and go on
    - Group the places by their source service, such as the code host, the issue tracker, or
-     the document service. Keep this grouping in the decisions and draft replies in the chat. Inside the service, group by comment author.
+     the document service. Inside each place, group the comments by author
+   - Keep this grouping in the decisions and draft replies in the chat
 3. Keep the unanswered comments
    - A thread that the platform marks as not resolved, whose last comment is by a reviewer
    - A general comment with no later comment by the author of its place
