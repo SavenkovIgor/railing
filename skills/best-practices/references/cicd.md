@@ -228,18 +228,18 @@ A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanis
 
 ### Reproducible Build Definitions
 
-Source of truth - everything in the repo from which the build is uniquely reproduced: scripts, lock files, CI, pinned toolchain
-Generated artifact - IDE settings, generated project files. Useful, but not required for the build
-Local config - IDE settings, local config files, and other environment state that could affect the build locally but should not affect the main build path on other machines. Should never be committed
-Snowflake - a build that works only on one machine due to undocumented environment state
+- Source of truth - the files in the repo that fully define the build: scripts, lock files, the CI config, and the pinned toolchain.
+- Generated artifact - a file that a tool generates, such as an IDE project file. It is useful, but the build does not need it.
+- Local config - IDE settings, local config files, and other environment state of one machine. It can change a local build, but it must not change the main build on other machines. Never commit it.
+- Snowflake - a build that works on one machine only, because it depends on environment state that nobody documented.
 
 ### Reproducible Build Practices
 
-- Keep everything that affects build output in the repo - otherwise the build can't be reproduced from a clean clone.
-- Don't commit generated files - commit the generator, not its output; artifacts may be stored for convenience, but must not be the only path to a working build.
-- Pin toolchain and dependency versions - otherwise different machines produce different code and different binaries.
-- Don't rely on the IDE for build steps - the editor is optional for the build; all steps must work without it.
-- For long-lived or multi-person projects, use a hermetic environment (Nix, Docker, pinned container) - scripts declare reproducibility, a hermetic environment enforces it.
+- Keep every file that affects the build output in the repo. Otherwise a clean clone cannot reproduce the build.
+- Commit the generator, not the generated files. You can store a generated artifact for convenience, but it must not be the only way to a working build.
+- Pin the versions of the toolchain and the dependencies. Otherwise different machines build different code and different binaries.
+- Make every build step work without the IDE. The build must not need an editor.
+- For a long-lived project or a project of several people, use a hermetic environment, such as Nix, Docker, or a pinned container. Scripts only describe a reproducible build, and a hermetic environment enforces it.
 
 ## Feature Branch vs Release Branch Pipeline
 
