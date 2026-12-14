@@ -1,13 +1,13 @@
 # Engineering Standards Reference
 
-Analyzes the code in context and produces a prioritized report of applicable published standards and widely-adopted practices.
+Find the published standards and widely adopted practices that apply to the code in context. Report them by priority.
 
 ## Output
 
-- Technology inventory: languages, frameworks, protocols, patterns detected in the code.
-- Standards map: for each detected technology, the published standards that apply.
+- Technology inventory: the languages, frameworks, protocols, and patterns in the code.
+- Standards map: the published standards that apply to each detected technology.
 - Compliance gap list: what the code already satisfies and what it violates or omits.
-- Prioritized checklist: actionable items with standard reference, rationale, and verification steps.
+- Prioritized checklist: one item per fix, with the standard reference, the reason, and the steps that verify the fix.
 
 ## Standard Catalog
 
