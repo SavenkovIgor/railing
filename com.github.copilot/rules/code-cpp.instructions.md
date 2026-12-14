@@ -562,6 +562,29 @@ const auto total = sum(items);
 - Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
 - Write a nested namespace as `namespace a::b {`, not as `namespace a { namespace b {`.
 
+### The `std::` prefix
+
+Write `std::` only where a name needs it:
+
+- Write the fixed-width integer types and `size_t` without `std::`: `uint8_t`, `int64_t`, `size_t`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
+- Write `char8_t` without `std::`. It is a keyword, and `std::char8_t` does not exist.
+- Shorten `std::filesystem` to `fs::` and `std::ranges` to `rng::` with a namespace alias. In a header, declare the alias inside the project namespace, so it does not reach the files that include the header.
+
+Why: `std::` on a name that every reader knows adds noise and prevents no name collision.
+
+```cpp
+// BAD
+std::vector<std::uint8_t> readFile(const std::filesystem::path& file);
+std::ranges::sort(names);
+
+// GOOD
+namespace fs = std::filesystem;
+namespace rng = std::ranges;
+
+std::vector<uint8_t> readFile(const fs::path& file);
+rng::sort(names);
+```
+
 ### Unused values
 
 Mark a variable or a parameter that is unused in some builds with `[[maybe_unused]]`, not with `(void)x;`. Drop the name of a parameter that is never used.
