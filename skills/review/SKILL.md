@@ -35,12 +35,13 @@ and the project. Report the findings and leave every file unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given` and skip [Scope](#scope)
-3. Start the sub-agents in one round of parallel calls: two for your own pass and one per local
+3. Start the sub-agents in one round of parallel calls: three for your own pass and one per local
    review skill. Give each sub-agent the target, the intent, the [Findings](#findings) rules,
    and the [Output Format](#output-format), and tell it to report only
-   - Own pass: one sub-agent for [Correctness and tests](#correctness-and-tests) and one for
-     [Security and safety](#security-and-safety). Each reads the changed code with its callers,
-     tests, and types
+   - Own pass: one sub-agent for each of [Correctness and tests](#correctness-and-tests),
+     [Security and safety](#security-and-safety), and [Design](#design). The first two read the
+     changed code with its callers, tests, and types. Design reads it with the code around it
+     and the project instructions
    - Local review skills: one sub-agent per skill. Skip them in quick mode
      - Find them in the skills list of the current context and in the skill directories of the
        project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
@@ -52,6 +53,9 @@ and the project. Report the findings and leave every file unchanged.
      it on the changed files yourself, not in a sub-agent. It starts its own sub-agents, and a
      sub-agent cannot start one
    - Check [Scope](#scope) yourself: it needs only the diff and the intent
+   - Run the formatter and the linter of the project yourself, in check mode, on the changed
+     files. Find them in the project configs and the CI config. Report each failure as a finding.
+     If the project has none, write `Tools: none found`
    - If you cannot start sub-agents, run the same checks one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
@@ -89,14 +93,23 @@ edits, unrequested abstractions, and unrequested options.
     - A data race on shared state
 - Safety: public behavior changes and data loss
 
+### Design
+
+- Names: a name says what the symbol is or does, in the terms of the project
+- API: a public interface is hard to misuse, consistent with the interfaces next to it, and has
+  no part that no caller needs
+- Structure: one job per function, and no logic copied from another place
+
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
-- Outside quick mode, a `minor` finding can give a reason instead, such as for a name or a design
-  choice
-- Drop a finding that has neither
-- Skip what a formatter or linter owns, and skip problems in unchanged lines the change does not
-  make reachable
+- For a [Design](#design) finding, write the reason instead: the rule it breaks, from the
+  project instructions, `best-practices`, or [Design](#design). Give one concrete fix and rate
+  the finding `important`
+- Drop a finding with no scenario or reason. Drop a Design finding that a second review could
+  reverse on equal grounds
+- Leave what a formatter or linter owns to its run in step 3, and skip problems in unchanged lines
+  the change does not make reachable
 - Do not list what is correct
 - In quick mode, keep only `blocking` and `important` findings on changed lines. Report at most
   5, the most severe first, and give the number of findings you cut
@@ -108,10 +121,11 @@ Mode: full | quick
 Verdict: merge | fix first | block
 Intent: <one line> | not given
 Local reviews: <skill names that ran> | none found | skipped
+Tools: <formatter and linter that ran, pass or fail> | none found
 
 Findings:
 1. [blocking | important | minor] [<local skill, if any>] <path>:<line> - <problem>
-   Scenario: <input or state> -> <wrong result> | Reason: <why it matters, minor only>
+   Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
    Fix: <proposed change>
 
 Cut: <number of findings over the quick-mode limit>
