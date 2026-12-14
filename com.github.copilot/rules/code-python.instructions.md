@@ -5,6 +5,11 @@ applyTo: "**/*.py"
 
 # Python coding style
 
+## Scripts and Modules
+
+A script is a standalone file that you run directly from the command line, often with arguments.
+A module is a file that other files import. It runs from the command line only for its own unit tests.
+
 ## Core Principles
 
 Keep the API Pythonic.
@@ -93,36 +98,34 @@ class Vector3:
 
 ### Error Handling and Return Types
 
-When the project has not chosen an error reporting channel, use exceptions for error conditions, since they are part of the language design.
-Use `T | None` when a function may legitimately return `None`.
-Use custom exception types to provide specific error information.
-Consider using union types (`A | B`) or `dataclasses` for complex return types.
+A module reports an error by an error value by default, such as `T | None`.
+A module that defines an API can raise an exception for an exceptional case. Use a custom exception type for it.
+A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
+A script checks an invariant with `assert`.
+Use union types (`A | B`) or `dataclasses` for complex return types.
 
 ```python
 from dataclasses import dataclass
 
-# For functions that may return nothing legitimately
+# Default: an error value
 def find_user(user_id: int) -> User | None:
-    """Returns user or None if not found."""
     return database.get_user(user_id)
 
-# For operations that can fail with specific errors
+# An API module: a custom exception for an exceptional case
 class DatabaseError(Exception):
     pass
 
-class UserNotFoundError(DatabaseError):
-    def __init__(self, user_id: int):
-        super().__init__(f"User with ID {user_id} not found")
-        self.user_id = user_id
+class SchemaVersionError(DatabaseError):
+    def __init__(self, found: int, expected: int):
+        super().__init__(f"Schema version {found}, expected {expected}")
 
-def get_user(user_id: int) -> User:
-    """Returns user or raises UserNotFoundError."""
-    user = database.get_user(user_id)
-    if user is None:
-        raise UserNotFoundError(user_id)
-    return user
+def open_database(path: str) -> Database:
+    db = Database(path)
+    if db.schema_version != SCHEMA_VERSION:
+        raise SchemaVersionError(db.schema_version, SCHEMA_VERSION)
+    return db
 
-# For complex results: data only, a failure raises an exception
+# For a complex result: data only, with no success flag
 @dataclass
 class ProcessResult:
     message: str
@@ -211,7 +214,6 @@ def create_window(config: WindowConfig):
 
 # GOOD: For simple, well-known cases with keyword-only args
 def set_size(*, width: int, height: int):
-    """Use keyword-only to prevent confusion about order."""
     pass
 
 # GOOD: Using TypedDict for flexible configurations
@@ -312,7 +314,6 @@ class UserManager:
         pass
 
     def delete_all_users(self, *, confirmation_token: str) -> int:
-        """Returns number of deleted users. Requires confirmation token."""
         if confirmation_token != "CONFIRM_DELETE_ALL":
             raise ValueError("Invalid confirmation token")
         return self._delete_all()
@@ -320,7 +321,6 @@ class UserManager:
     # Context manager for batch operations
     @contextmanager
     def batch_operation(self):
-        """Context manager for efficient batch operations."""
         try:
             self._begin_batch()
             yield self

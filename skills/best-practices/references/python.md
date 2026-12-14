@@ -1,43 +1,35 @@
 # Python Best Practices
 
-`Scripts` - python files that could be started directly from CLI
-`Modules` - python files that are imported by other python files, but cant be started directly
-
 ## Style
 
-- Follow PEP 8 style guidelines
+- Follow the PEP 8 style guide
 - Use 4 spaces for indentation
-- Sort imports with VSCode's "Organize imports" command
+- Sort imports with the command of the IDE that organizes imports
 
 ## Type hints
 
-- Preserve existing local variable type hints
-- Require type hints for all functions (arguments and return values)
-- If you have a family of related functions, you should consider joining them into a class
-- Use built-in types for type hints (`list`, `dict`, `tuple` instead of `List`, `Dict`, `Tuple` from `typing`) - since Python 3.9 built-ins support generics natively, so `typing` imports are redundant and add noise
+- Keep the existing type hints of local variables
+- Add type hints to the arguments and the return value of every function
+- Consider a class that joins a family of related functions
+- In type hints, use `list`, `dict`, and `tuple` instead of `List`, `Dict`, and `Tuple` from `typing`. Since Python 3.9, built-in types support generics, so these imports only add noise
 
-## Language core & Libraries
+## Language core and libraries
 
 - Use Python 3 syntax and features
-- Prefer standard library modules over third-party dependencies unless strictly necessary
-- Use `pathlib` module for path operations instead of `os.path` or string paths
-- Use the logging module instead of print statements for complex scripts
-
-## Code organization
-
-- Add comments only for complex or non-obvious code; docstrings should be concise (one line max, or none if the function name and type hints are self-explanatory)
-- Prefer explicit type | none semantic over exceptions for control flow (e.g., return None instead of raising an exception for expected cases). Exceptions should be reserved for truly exceptional cases, not for things that happen frequently
+- Prefer the standard library. Add a third-party dependency only when the standard library cannot do the task
+- Use the `pathlib` module for paths instead of `os.path` or strings
+- In complex scripts, use the `logging` module instead of `print`
 
 ## Strings
 
-- Prefer f-strings for string formatting
-- When constructing Path with string literals, use compact notation: `'a/b/c'` instead of `'a' / 'b' / 'c'`
+- Format strings with f-strings
+- When you build a `Path` from string literals, write one literal: `'a/b/c'` instead of `'a' / 'b' / 'c'`
 
-## Script structure & requirements
+## Script structure and requirements
 
-Scripts should be organized using the following pattern (exclude comments):
+Organize a script by the following pattern. Leave out its comments.
 
-For simple cases where no arguments are needed:
+If the script takes no arguments:
 
 ```python
 #!/usr/bin/env python3
@@ -51,10 +43,10 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv))
 ```
 
-This structure allows for better testability, making return codes explicit and usable in CLI.
-It also provides a clear entry point for the script, and allows for easier integration with other tools and scripts.
+With this structure, tests can call `main`, and the shell gets an explicit return code.
+The script also has one clear entry point, so other tools and scripts can call it.
 
-If you need to parse arguments, you can use an extension of this pattern:
+If the script parses arguments, use this extension of the pattern:
 
 ```python
 #!/usr/bin/env python3
@@ -67,15 +59,14 @@ def main(args: argparse.Namespace) -> int:
 
 if __name__ == '__main__':
     arg_parser = argparse.ArgumentParser()
-    # Parser configuration should be done here, so that separation between
-    # argument syntax declaration and main logic is clear
+    # Configure the parser here, to keep the syntax of the arguments
+    # apart from the main logic
     args = arg_parser.parse_args()
     sys.exit(main(args))
 ```
 
-Also ensure the script has executable permissions (`chmod +x`) at git repo level
-(Verify with `git ls-tree HEAD <path>` - should show `100755`)
+If the script declares its dependencies with inline script metadata of PEP 723,
+use the shebang `#!/usr/bin/env -S uv run --script`.
 
-## Modules structure & requirements
-
-- In modules if a main function exists, it is reserved for unit tests
+Make the script executable with `chmod +x` and commit the mode.
+`git ls-tree HEAD <path>` must show `100755`.

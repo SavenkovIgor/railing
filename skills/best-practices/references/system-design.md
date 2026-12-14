@@ -7,13 +7,13 @@ Surface any violations and explain the trade-offs.
 
 ### Idempotency
 
-Running the same operation multiple times must produce the same result as running it once.
+An operation that runs several times must produce the same result as one run.
 
 Check for:
 
 - Operations that mutate state without idempotency guards
 - Side effects that compound on repeated execution
-- Missing deduplication or at-least-once delivery handling
+- Missing deduplication, or no handling of repeated messages under at-least-once delivery
 
 ### Contract in code
 
@@ -21,7 +21,7 @@ A practice is good when it removes the need to coordinate. It writes the contrac
 
 Check for:
 
-- A rule that holds only by agreement (a wiki page, a chat message, a comment) when a type, a name, a signature, or a default could enforce it (important)
+- A rule that only a wiki page, a chat message, or a comment states, when a type, a name, a signature, or a default could enforce it (important)
 - Parts of the system that must agree on an order, a format, or a value before either can change (important)
 - A convention that differs from the one the language, the standard library, or the project already uses, so users must learn it (style)
 
@@ -32,9 +32,9 @@ Check for:
 
 ### Distributed Systems
 
-Design distributed systems to be observable:
+Make a distributed system observable with three signals:
 
-- Logs: levelled and timestamped, with component context in standard/widespread format (consider JSON)
+- Logs: leveled and timestamped, with the name of the component, in a common format such as JSON
 - Metrics: numeric measurements over time, with dimensions for filtering and aggregation
 - Traces: end-to-end request flows across services, including timing and metadata
 
@@ -58,13 +58,13 @@ Check for:
 - No stated or inferable durability class (important)
 - A durable system whose design omits the checks under Operational Requirements (important)
 - A disposable system whose design adds rollback, SLOs, or multi-environment release machinery (style)
-- Isolation claimed as the reason a system is disposable (no customer data, no inbound calls from production systems) without a mechanism that enforces it (important)
+- A claim that isolation makes the system disposable, such as no customer data or no inbound calls from production, with no mechanism that enforces the isolation (important)
 
 ### Operational Requirements
 
 For durable systems, check:
 
 - Release model: How changes reach users, how to roll them back, and whether versions remain compatible during deployment.
-- Availability and recovery: Availability targets, critical failure points, and RTO/RPO where relevant.
+- Availability and recovery: Availability targets, critical failure points, and RTO and RPO where they apply.
 - Failure behavior: How the system handles unavailable dependencies, timeouts, and overload.
-- Observability: Whether available signals reveal issues and help locate their cause.
+- Observability: Whether the signals reveal issues and help find their cause.
