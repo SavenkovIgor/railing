@@ -176,14 +176,14 @@ MAJOR.MINOR.PATCH[-pre_release][+build_metadata]
   1  .  4  .  2  -  rc.1      + git.a3f9c12
 ```
 
-| Component      | When to Increment                                 |
-|-------         |------------------------                           |
-| `MAJOR`        | Backward incompatible API change                  |
-| `MINOR`        | New functionality added, compatibility maintained |
-| `PATCH`        | Bug fix, compatibility maintained                 |
-| `-pre_release` | `alpha`, `beta`, `rc.1` - unstable version        |
+| Component      | When to Increment                                                  |
+|----------------|--------------------------------------------------------------------|
+| `MAJOR`        | A change breaks the backward compatibility of the API.             |
+| `MINOR`        | A change adds a feature and keeps the backward compatibility.      |
+| `PATCH`        | A change fixes a bug and keeps the backward compatibility.         |
+| `-pre_release` | The version is unstable. Examples: `alpha`, `beta`, `rc.1`.        |
 
-In CI: git tag `v1.4.2` → pipeline trigger → version extracted from tag automatically.
+In CI, a push of the git tag `v1.4.2` starts the pipeline. The pipeline reads the version from the tag.
 
 ```bash
 # Example: version from git tag
@@ -198,7 +198,7 @@ YYYY.MM.DD[-build_number]
 2026.05.15-42
 ```
 
-Suitable when "version" is less important than release date (Ubuntu, Grafana, pip).
+Use CalVer when the release date tells the user more than the version number, as in Ubuntu or pip.
 
 #### Image Tagging - for Docker
 
@@ -211,7 +211,8 @@ registry.io/myapp:main-a3f9c12    # Branch + short SHA - for dev/preview
 registry.io/myapp:pr-247          # PR preview
 ```
 
-Rule: image deployed in prod must be **immutable** - the same tag cannot be rebuilt with different content. Tag = promise, not pointer.
+An image in prod must be **immutable**: nobody rebuilds a tag with different content.
+A tag names one fixed image. It does not move to a new image like a branch pointer.
 
 #### API Versioning
 
@@ -221,7 +222,7 @@ Rule: image deployed in prod must be **immutable** - the same tag cannot be rebu
 /api/beta/users  ← experimental, no guarantees
 ```
 
-Version in URL - for REST. For GraphQL and gRPC - other mechanisms (field deprecation, backward-compatible schema evolution).
+A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanisms, such as field deprecation and backward-compatible schema evolution.
 
 ## Reproducible Builds
 
