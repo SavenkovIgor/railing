@@ -28,11 +28,13 @@ publishes nothing: the user posts the replies.
      description, and the commit messages. Read the issue
    - Take all pull requests and documents of this task, such as its investigation doc
 2. Read all comments of each place with the tools of its platform, such as the review threads
-   of a pull request. Group the comments by place and handle one place after another
+   of a pull request. Handle one place after another
    - When no tool can read the comments of a place, name the place to the user and go on
-   - Group the places by their source service, such as the code host, the issue tracker, or
-     the document service. Inside each place, group the comments by author
-   - Keep this grouping in the decisions and draft replies in the chat
+   - Group the comments in three levels. Keep this grouping in the decisions and draft
+     replies in the chat
+     1. Source service, such as the code host, the issue tracker, or the document service
+     2. Place inside the service
+     3. Author inside the place
 3. Keep the unanswered comments
    - A thread that the platform marks as not resolved, whose last comment is by a reviewer
    - A general comment with no later comment by the author of its place
