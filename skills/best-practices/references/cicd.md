@@ -23,9 +23,7 @@ GitHub Actions has no stage keyword, so a stage there is a group of jobs that li
 
 ### Pipeline Speed
 
-A pipeline can fail at any stage. Put the fast checks that fail most often at the start of the pipeline.
-
-- Fail Fast - if the dependencies allow it, fast checks run first and slow checks run after them.
+- Fail Fast - if the dependencies allow it, the fast checks that fail most often run first. Slow checks run after them.
 - Parallelism - independent jobs with similar run times run in parallel.
 - Timeouts - each job has a hard timeout, so a hung job cannot block the pipeline for hours.
 
@@ -33,13 +31,13 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 - Pipeline as Code - the pipeline is stored and versioned in the same repository as the code.
 - Idempotency - a rerun of the pipeline gives the same result.
-- Hermetic builds - the build is *reliably* isolated, not just pinned.
+- Hermetic builds - the build is isolated from its environment. Pinned versions alone do not isolate it.
   Look for unpinned dependencies, timestamps in artifacts, environment variables that change the output, and network calls during the build.
 - Caching - the cache key for dependencies is the hash of the lock file, so any change of a dependency invalidates the cache.
 - No Snowflake runners - all runners are identical, IaC deploys them, and nobody changes them by hand.
 - Immutable infrastructure - nobody changes staging or prod by hand. All changes go through code and the pipeline.
 - Forbid manual changes - a manual change of the infrastructure raises an alert, and automation reverts it to the IaC state.
-- Reproducible artifacts - CI guarantees that a build from the same commit always gives a bit-identical artifact.
+- Reproducible artifacts - two builds from the same commit give bit-identical artifacts.
   Staging and prod get this exact artifact, with no rebuild or changes. This is why a deployment can trust the artifact.
 - Environment-isolated artifacts - a change in the build environment does not change the artifact.
 
@@ -47,7 +45,7 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 - Test isolation - tests do not depend on their order or on external services. Mocks and stubs replace the external services.
   A random test order shows hidden dependencies between tests.
-- Test Pyramid - the project has many unit tests, fewer integration tests, and few E2E tests.
+- Test Pyramid - the project has many unit tests, fewer integration tests, and few end-to-end (E2E) tests.
 - Coverage gate - the pipeline fails when code coverage drops below 80-85%. A higher threshold does not pay off in most projects.
 - Environment Parity - staging is as close as possible to prod in configuration, data, and infrastructure.
 
@@ -65,7 +63,7 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
   Code never contains secrets.
 - Branch protection - a change merges to `main` or `release/*` only through a PR, and only after CI passes.
 - No CI bypasses - hotfixes also go through the pipeline. Speed comes from a fast pipeline, not from a skipped one.
-- SAST on every PR - the pipeline runs SAST on every PR.
+- SAST on every PR - the pipeline runs static application security testing (SAST) on every PR.
 - Image scanning - a scanner such as Trivy or Grype checks each Docker image before the pipeline publishes it.
 - Least privilege - the CI runner has the minimum permissions. Staging and prod use separate roles.
 - Artifact signing - the pipeline signs each artifact with a Sigstore tool such as Cosign.
@@ -80,14 +78,14 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 ### Observability
 
-- DORA metrics - the team tracks Deployment Frequency, Lead Time, MTTR, and Change Failure Rate.
+- DORA metrics - the team tracks the DevOps Research and Assessment (DORA) metrics: Deployment Frequency, Lead Time, mean time to restore (MTTR), and Change Failure Rate.
 - Deployment markers - monitoring shows the version of each deployment, for example as Grafana annotations or Datadog deployment markers.
-- Notification routing - a failure on a feature branch notifies only the PR author. A failure on `main` or `release/*` notifies the whole team.
+- Notification routing - a failure on a feature branch notifies only the PR author, not a shared channel. A failure on `main` or `release/*` notifies the whole team, because it blocks everyone.
 
 ### Default Pipeline and Its Modifications
 
 The default pipeline has the stages in the table below. A project can split a stage into more jobs or run its jobs in parallel, but the order of the stages usually stays the same.
-The order obeys the Fail Fast principle: the cheapest checks run first.
+The order obeys the Fail Fast principle.
 
 | Stage         | Question                                       | Typical Tools                      | Cost    |
 |---------------|------------------------------------------------|------------------------------------|---------|
@@ -132,7 +130,8 @@ Purposes of the trigger:
 - `Scheduled / Bot trigger` - a schedule starts the pipeline, without a git event.
   It runs regular checks that do not need to run on every commit but protect the quality and security of the project.
 - `Manual` - an operator starts the pipeline on request.
-  It runs emergency operations, such as a hotfix or a rollback, or heavy checks on demand, such as all tests or a deployment of a specific tag.
+  It runs emergency operations, such as a hotfix or a rollback.
+  It also runs heavy checks on demand, such as all tests or a deployment of a specific tag.
 
 The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pipeline the most.
 
@@ -140,12 +139,12 @@ The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pip
 
 - Unit Tests - check the logic of one function or class in isolation, without external dependencies.
 - Integration Tests - check how several components work together, such as a database, a queue, or an external service in a container.
-- E2E Tests - end-to-end tests. They run a complete user scenario through the real UI or the API gateway.
+- E2E Tests - run a complete user scenario through the real UI or the API gateway.
 - Smoke Tests - a minimal set of quick checks that the service is alive and responds. They do not test in depth.
 - Contract Tests - check that the API of a producer stays compatible with its consumers, with tools such as Pact or Spring Cloud Contract.
 - Performance / Load Tests - measure throughput, latency percentiles, and behavior under load.
 - Visual Regression Tests - compare screenshots or the DOM of a page between versions.
-- SAST (Static Application Security Testing) - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
+- SAST - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
 - DAST (Dynamic Application Security Testing) - attacks a running application over HTTP to find vulnerabilities, with tools such as OWASP ZAP or Nuclei.
 
 ### Deployment Strategies
@@ -158,11 +157,11 @@ The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pip
 
 ### DORA Metrics
 
-DORA (DevOps Research and Assessment) - four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
+DORA metrics are four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
 
 - Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`).
 - Lead Time for Changes - the time from a commit to working code in prod (`deploy_timestamp - commit_timestamp`).
-- MTTR (Mean Time To Restore) - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
+- MTTR - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
 - Change Failure Rate - the fraction of deployments that cause an incident or a rollback (`failures / total_deployments`).
 
 > How to use: DORA metrics diagnose problems. Do not use them to compare teams. A low Deployment Frequency with a long Lead Time for Changes shows that the batches of changes are too large. Split them into smaller batches. A high Change Failure Rate with a high Deployment Frequency shows that the gate before prod is too weak. Make the gate stricter.
@@ -239,7 +238,7 @@ A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanis
 - Commit the generator, not the generated files. You can store a generated artifact for convenience, but it must not be the only way to a working build.
 - Pin the versions of the toolchain and the dependencies. Otherwise different machines build different code and different binaries.
 - Make every build step work without the IDE. The build must not need an editor.
-- For a long-lived project or a project of several people, use a hermetic environment, such as Nix, Docker, or a pinned container. Scripts only describe a reproducible build, and a hermetic environment enforces it.
+- For a long-lived project or a project of several people, use a hermetic environment. Nix, Docker, and pinned containers give such an environment. Scripts only describe a reproducible build, and a hermetic environment enforces it.
 
 ## Feature Branch vs Release Branch Pipeline
 
@@ -247,13 +246,13 @@ A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanis
 
 Each pipeline answers one question: what must the team know at this point, and how much does it cost to learn it later?
 
-A feature branch is an experimental space, and its developer needs fast feedback on code quality. Here the pipeline is a tool for the developer, not an organizational control point. So it runs only fast checks (under 10 minutes) with high parallelism. It deploys to no long-lived environment.
+A feature branch is an experimental space, and its developer needs fast feedback on code quality. Here the pipeline is a tool for the developer, not an organizational control point. So it runs only fast checks with high parallelism. It deploys to no long-lived environment.
 
 A release branch, or `main` after a merge, is a **trust point**. Its code passed review, and users will get it. So its pipeline runs the checks that cost too much for every commit: full test suites, deployments to staging, security scans of the running service, and approvals.
 
 ### Feature Branch Pipeline (with PR)
 
-Goal: fast feedback to the developer. The pipeline should finish in 5–15 minutes.
+Goal: fast feedback to the developer. The pipeline should finish in 5 to 15 minutes.
 
 ```mermaid
 flowchart LR
@@ -337,10 +336,6 @@ Include:
 - Release Gate: automatic, by a quality or security score, or manual.
 
 Key difference: this pipeline creates a **versioned artifact**. Production gets this exact artifact, the same binary or image that passed all staging checks. Production never gets a rebuild of the code.
-
-### "Silent CI" Rule
-
-A feature branch pipeline sends its failure notifications only to the author of the PR, not to shared channels. A release branch pipeline notifies the entire team, because its failure blocks everyone.
 
 ## Resources for Further Learning
 
