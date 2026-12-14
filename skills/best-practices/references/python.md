@@ -1,37 +1,37 @@
 # Python Best Practices
 
-`Scripts` - python files that could be started directly from CLI
-`Modules` - python files that are imported by other python files, but cant be started directly
+- `Scripts` - Python files that you run directly from the command line
+- `Modules` - Python files that other Python files import. You do not run them directly
 
 ## Style
 
-- Follow PEP 8 style guidelines
+- Follow the PEP 8 style guide
 - Use 4 spaces for indentation
-- Sort imports with VSCode's "Organize imports" command
+- Sort imports with the Organize Imports command of VS Code
 
 ## Type hints
 
-- Preserve existing local variable type hints
-- Require type hints for all functions (arguments and return values)
-- If you have a family of related functions, you should consider joining them into a class
-- Use built-in types for type hints (`list`, `dict`, `tuple` instead of `List`, `Dict`, `Tuple` from `typing`) - since Python 3.9 built-ins support generics natively, so `typing` imports are redundant and add noise
+- Keep the existing type hints of local variables
+- Add type hints to the arguments and the return value of every function
+- Consider a class that joins a family of related functions
+- In type hints, use `list`, `dict`, and `tuple` instead of `List`, `Dict`, and `Tuple` from `typing`. Since Python 3.9, built-in types support generics, so these imports only add noise
 
-## Language core & Libraries
+## Language core and libraries
 
 - Use Python 3 syntax and features
-- Prefer standard library modules over third-party dependencies unless strictly necessary
-- Use `pathlib` module for path operations instead of `os.path` or string paths
-- Use the logging module instead of print statements for complex scripts
+- Prefer the standard library. Add a third-party dependency only when the standard library cannot do the task
+- Use the `pathlib` module for paths instead of `os.path` or strings
+- In complex scripts, use the `logging` module instead of `print`
 
 ## Code organization
 
-- Add comments only for complex or non-obvious code; docstrings should be concise (one line max, or none if the function name and type hints are self-explanatory)
-- Prefer explicit type | none semantic over exceptions for control flow (e.g., return None instead of raising an exception for expected cases). Exceptions should be reserved for truly exceptional cases, not for things that happen frequently
+- Comment only complex or non-obvious code. Keep a docstring to one line, or omit it when the function name and type hints explain the function
+- For an expected outcome, return `None` with a `T | None` return type instead of raising an exception. Raise an exception only for a rare, unexpected case
 
 ## Strings
 
-- Prefer f-strings for string formatting
-- When constructing Path with string literals, use compact notation: `'a/b/c'` instead of `'a' / 'b' / 'c'`
+- Format strings with f-strings
+- When you build a `Path` from string literals, write one literal: `'a/b/c'` instead of `'a' / 'b' / 'c'`
 
 ## Script structure & requirements
 
