@@ -273,10 +273,10 @@ string info = "config.json";
 string location = "/tmp/cache/";
 
 // GOOD: Clear path naming
-std::filesystem::path documentsDir = "/home/user/documents";
-std::filesystem::path configFile = "/home/user/config.json";
-std::filesystem::path configFilename = "config.json";
-std::filesystem::path cachePath = "/tmp/cache/";
+fs::path documentsDir = "/home/user/documents";
+fs::path configFile = "/home/user/config.json";
+fs::path configFilename = "config.json";
+fs::path cachePath = "/tmp/cache/";
 ```
 
 ### API Completeness
@@ -352,10 +352,10 @@ class FileHandler {
   public:
     using Result = std::expected<void, std::error_code>;
 
-    Result create(const std::filesystem::path& path);
-    Result open(const std::filesystem::path& path);
-    Result move(const std::filesystem::path& from, const std::filesystem::path& to);
-    Result remove(const std::filesystem::path& path);
+    Result create(const fs::path& path);
+    Result open(const fs::path& path);
+    Result move(const fs::path& from, const fs::path& to);
+    Result remove(const fs::path& path);
 };
 ```
 
