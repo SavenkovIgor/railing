@@ -68,6 +68,9 @@ if __name__ == '__main__':
     sys.exit(main(args))
 ```
 
+If the script declares its dependencies with inline script metadata of PEP 723,
+use the shebang `#!/usr/bin/env -S uv run --script`.
+
 Make the script executable with `chmod +x` and commit the mode.
 `git ls-tree HEAD <path>` must show `100755`.
 
