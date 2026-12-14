@@ -7,19 +7,25 @@ applyTo: '**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}'
 
 Rules for the harness, the AI context files: `AGENTS.md`, skills, instruction files, and agents.
 
-## Where a new rule lives
+## Where a rule lives
 
-Put a rule in the narrowest place that always loads it. A rule that applies to files by glob goes in an instruction file. A procedure that runs on demand goes in a skill. A rule that needs its own context or tool limits goes in an agent. When a program can check the rule, write the check (a task, a linter, a hook) instead of prose.
+Each rule lives in one place: the first row of the table that fits it.
 
-Why: a rule in a wider place than it needs costs context on every task. A rule in a skill loads only when someone invokes it.
+| The rule                                                                         | Place                                                  |
+|----------------------------------------------------------------------------------|--------------------------------------------------------|
+| A compiler flag, a linter, a formatter, or a hook can enforce it                 | The tool, and one line in the instruction file at most |
+| It changes what the writer writes, and a later fix is expensive                  | The instruction file whose `applyTo` covers the file   |
+| It needs its own context or tool limits                                          | An agent                                               |
+| It is a procedure that runs on demand                                            | A skill                                                |
+| Only a check of a change needs it, and the diff alone shows its failure scenario | A quick-mode check of the `review` skill               |
+| Only a check of a change needs it, and a violation has a failure scenario        | A full-mode check of the `review` skill                |
+| Only a check of a ready file needs it: a rare domain or a published standard     | A reference of the `best-practices` skill              |
 
-## Where a duplicated rule stays
+A `best-practices` reference holds only what the instruction file for the same files lacks.
 
-Each rule lives in one file. Another file that needs the rule refers to that file as a whole. Agents often copy, summarize, or cite single rules of the other file, by text or by ID. Remove such a copy and keep the reference.
+Another file that needs a rule refers to the file of the rule as a whole. Agents often copy, summarize, or cite single rules of the other file, by text or by ID. Remove such a copy and keep the reference.
 
-When the same rule appears in an instruction file and in a skill, keep it in the instruction. By default, remove it from the skill.
-
-Why: a copied or cited rule drifts from its source. A reader who follows a link to one rule skips the rest of that file. An instruction applies by default through `applyTo`, while a skill applies only when someone invokes it.
+Why: a rule in the context of the writer costs tokens on every edit. A rule in `review` or `best-practices` loads only for a check. A copied rule drifts from its source.
 
 ## Phrasing of requirements
 
