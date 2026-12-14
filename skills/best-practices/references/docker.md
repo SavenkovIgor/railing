@@ -69,9 +69,9 @@ Example: `COPY local.txt /app/`
 
 ## Rule 7: Use multi-stage builds
 
-Problem: Shipping build toolchain in runtime image bloats size and risk.
-Solution: Build in heavy stage, copy only runtime artifact to final stage.
-Reasoning: Lean runtime image, smaller attack surface, faster deploy.
+Problem: A build toolchain in the runtime image increases its size and attack surface.
+Solution: Build in a full stage, and copy only the runtime artifact to the final stage.
+Reasoning: A smaller image also deploys faster.
 Example:
 
 ```dockerfile
@@ -83,16 +83,15 @@ COPY --from=builder /app /app # Copy ONLY binary from builder
 
 ## Rule 8: Use BuildKit features
 
-Problem: Legacy builder misses useful optimizations and secure secret mounts.
-Solution: Ensure BuildKit is enabled (new Docker enables it by default).
-Reasoning: Better performance and modern Dockerfile features.
+Problem: The legacy builder has no parallel stages, cache mounts, or secret mounts.
+Solution: Enable BuildKit. Docker Engine 23.0 and later enable it by default.
 Example: `DOCKER_BUILDKIT=1 docker build .`
 
-## Rule 9: Do not run app as root
+## Rule 9: Do not run the app as root
 
-Problem: Root in container is high-impact if container escape happens.
-Solution: Create unprivileged user and switch with `USER`.
-Reasoning: Least-privilege is a baseline hardening control.
+Problem: After a container escape, an attacker gets the privileges of the app process. Root gives the most.
+Solution: Create an unprivileged user and switch to it with `USER`.
+Reasoning: Least privilege is a baseline hardening control.
 Example:
 
 ```dockerfile
@@ -101,11 +100,11 @@ COPY --chown=app:app . .
 USER app
 ```
 
-## Rule 10: Use Build Secrets, not `ARG`/`ENV`, for creds
+## Rule 10: Use build secrets, not `ARG` or `ENV`, for credentials
 
-Problem: `ARG`/`ENV` values can leak via layers/history.
-Solution: Mount secrets at build time with BuildKit and consume in a single `RUN`.
-Reasoning: Secret is ephemeral and not baked into final image/history.
+Problem: `ARG` and `ENV` values can leak through the image layers and history.
+Solution: Mount each secret with BuildKit and read it in the one `RUN` that needs it.
+Reasoning: The secret exists only during that `RUN`, so the final image does not contain it.
 Example:
 
 ```dockerfile
@@ -116,10 +115,10 @@ RUN --mount=type=secret,id=token \
 
 ## Rule 11: Handle PID 1 and signals correctly
 
-Problem: Shell wrappers often swallow `SIGTERM`; app gets `SIGKILL` from k8s later.
-**Solution A:** Use `exec` in entrypoint script so app becomes PID 1.
-**Solution B:** Use `tini` as init/entrypoint to forward signals and reap zombies.
-Reasoning: Graceful shutdown protects in-flight requests and data integrity.
+Problem: A shell wrapper often does not pass `SIGTERM` to the app. Kubernetes then stops the app with `SIGKILL`.
+**Solution A:** Use `exec` in the entrypoint script so that the app becomes PID 1.
+**Solution B:** Use `tini` as the init process. It forwards signals and reaps zombie processes.
+Reasoning: A graceful shutdown lets the app finish in-flight requests and keep data consistent.
 Example:
 
 ```bash
@@ -128,7 +127,7 @@ exec node app.js
 ```
 
 ```dockerfile
-# Setup tini
+# Install tini
 RUN apk add --no-cache tini
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "app.js"]
@@ -136,9 +135,9 @@ CMD ["node", "app.js"]
 
 ## Rule 12: Add `HEALTHCHECK`
 
-Problem: "Process alive" is not equal to "service healthy". Cuz app may be in deadlock, connect lost or smth.
-Solution: Probe a real health endpoint with timeout.
-Reasoning: Orchestrator can stop routing to broken containers sooner.
+Problem: A running process is not always a healthy service. The app can hang in a deadlock or lose a connection.
+Solution: Probe a real health endpoint with a timeout.
+Reasoning: The orchestrator then stops routing traffic to a broken container sooner.
 Example:
 
 ```dockerfile
@@ -149,6 +148,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
 ## Rule 13: Lint Dockerfiles with Hadolint
 
 Problem: Manual review misses common issues.
-Solution: Run hadolint locally and in CI.
+Solution: Run Hadolint locally and in CI.
 Reasoning: Fast static checks catch risky patterns early.
 Example: `docker run --rm -i hadolint/hadolint < Dockerfile # In CI`
