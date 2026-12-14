@@ -6,7 +6,7 @@ description: >-
     asked whether a change is safe to merge,
     asked to check that a change does what its description says,
     asked for a quick review while working on a change
-argument-hint: "File path, uncommitted, or branch. Optional: quick, local: <skills> | none"
+argument-hint: "File path, uncommitted, or branch. Optional: quick"
 ---
 
 # Review
@@ -22,7 +22,6 @@ and the project. Report the findings and leave every file unchanged.
 
 - The target: a file path, uncommitted changes, or the branch
 - `quick`, optional: a check during development. Without it, the skill runs a full review
-- `local: <skill>, <skill>` or `local: none`, optional: the local review skills that step 3 runs
 
 ## Procedure
 
@@ -43,11 +42,9 @@ and the project. Report the findings and leave every file unchanged.
      [Security and safety](#security-and-safety). Each reads the changed code with its callers,
      tests, and types
    - Local review skills: one sub-agent per skill. Skip them in quick mode
-     - With `local: <skill>, <skill>`, run exactly these skills. List a name you cannot find
-       under `Not checked`. With `local: none`, run no local skill
-     - Otherwise, find them in the skills list of the current context and in the skill
-       directories of the project and the user: `.claude/skills`, `.github/skills`,
-       `.agents/skills` and their `~/` counterparts
+     - Find them in the skills list of the current context and in the skill directories of the
+       project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their
+       `~/` counterparts
      - Take a skill when its name or description says it reviews code or changes and its scope
        covers the target
      - Skip `review` itself, and skip any skill that invokes `review`: it would loop
