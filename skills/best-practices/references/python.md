@@ -33,11 +33,11 @@
 - Format strings with f-strings
 - When you build a `Path` from string literals, write one literal: `'a/b/c'` instead of `'a' / 'b' / 'c'`
 
-## Script structure & requirements
+## Script structure and requirements
 
-Scripts should be organized using the following pattern (exclude comments):
+Organize a script by the following pattern. Leave out its comments.
 
-For simple cases where no arguments are needed:
+If the script takes no arguments:
 
 ```python
 #!/usr/bin/env python3
@@ -51,10 +51,10 @@ if __name__ == '__main__':
     sys.exit(main(sys.argv))
 ```
 
-This structure allows for better testability, making return codes explicit and usable in CLI.
-It also provides a clear entry point for the script, and allows for easier integration with other tools and scripts.
+With this structure, tests can call `main`, and the shell gets an explicit return code.
+The script also has one clear entry point, so other tools and scripts can call it.
 
-If you need to parse arguments, you can use an extension of this pattern:
+If the script parses arguments, use this extension of the pattern:
 
 ```python
 #!/usr/bin/env python3
@@ -67,15 +67,15 @@ def main(args: argparse.Namespace) -> int:
 
 if __name__ == '__main__':
     arg_parser = argparse.ArgumentParser()
-    # Parser configuration should be done here, so that separation between
-    # argument syntax declaration and main logic is clear
+    # Configure the parser here, to keep the syntax of the arguments
+    # apart from the main logic
     args = arg_parser.parse_args()
     sys.exit(main(args))
 ```
 
-Also ensure the script has executable permissions (`chmod +x`) at git repo level
-(Verify with `git ls-tree HEAD <path>` - should show `100755`)
+Make the script executable with `chmod +x` and commit the mode.
+`git ls-tree HEAD <path>` must show `100755`.
 
-## Modules structure & requirements
+## Module structure and requirements
 
-- In modules if a main function exists, it is reserved for unit tests
+- In a module, use a `main` function only for unit tests
