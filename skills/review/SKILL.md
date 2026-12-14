@@ -6,7 +6,7 @@ description: >-
     asked whether a change is safe to merge,
     asked to check that a change does what its description says,
     asked for a quick review while working on a change
-argument-hint: "File path, uncommitted, or branch. Optional: quick"
+argument-hint: "File path, uncommitted, or branch, and quick or full"
 ---
 
 # Review
@@ -21,7 +21,8 @@ and the project. Report the findings and leave every file unchanged.
 ## Inputs
 
 - The target: a file path, uncommitted changes, or the branch
-- `quick`, optional: a check during development. Without it, the skill runs a full review
+- The mode: `quick` for a check during development, or `full` for a check before a handoff.
+  If the user named no mode, ask for it with the dialog tool. Do not pick a mode yourself
 
 ## Procedure
 
