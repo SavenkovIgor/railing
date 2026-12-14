@@ -334,7 +334,7 @@ class UserManager {
 
 ## Implementation Guidelines
 
-### Development Process
+### Consistent Return Types
 
 ```cpp
 // BAD: Inconsistent API patterns within the same class
@@ -356,11 +356,6 @@ class FileHandler {
     Result open(const std::filesystem::path& path);
     Result move(const std::filesystem::path& from, const std::filesystem::path& to);
     Result remove(const std::filesystem::path& path);
-
-    Handler* fileHandler();
-
-  private:
-    InternalHandler mFileHandler; // Internal handler for file operations
 };
 ```
 
