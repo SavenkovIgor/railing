@@ -79,7 +79,7 @@ Define success criteria. Loop until verified.
 
 Turn each task into a goal that you can verify:
 - "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
+- "Fix the bug" → "Write a test that reproduces it, run it and see it fail, then fix the code until it passes"
 - "Refactor X" → "Ensure tests pass before and after"
 
 Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
