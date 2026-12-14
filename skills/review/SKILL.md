@@ -41,7 +41,7 @@ and the project. Report the findings and leave every file unchanged.
    - Own pass: one sub-agent for each of [Correctness and tests](#correctness-and-tests),
      [Security and safety](#security-and-safety), and [Design](#design). The first two read the
      changed code with its callers, tests, and types. Design reads it with the code around it
-     and the project instructions
+     and the rule files that [Design](#design) lists
    - In quick mode, skip Security and safety. Correctness reads only the diff and reports only
      bugs visible in it
    - Local review skills: one sub-agent per skill. Skip them in quick mode
@@ -97,17 +97,22 @@ edits, unrequested abstractions, and unrequested options.
 
 ### Design
 
-- Names: a name says what the symbol is or does, in the terms of the project
-- API: a public interface is hard to misuse, consistent with the interfaces next to it, and has
-  no part that no caller needs
-- Structure: one job per function, and no logic copied from another place
+The Design sub-agent checks names, API design, and code structure against these rule files, each
+as a whole:
+
+- Every instruction file whose `applyTo` matches a changed file: those of the project, of the
+  user, and of this plugin
+- The `best-practices` references that its
+  [selection table](/skills/best-practices/SKILL.md#2-select-relevant-references) picks for the
+  changed files
+
+If no rule file matches, list Design under `Not checked`.
 
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
-- For a [Design](#design) finding, write the reason instead: the rule it breaks, from the
-  project instructions, `best-practices`, or [Design](#design). Give one concrete fix and rate
-  the finding `important`
+- For a [Design](#design) finding, write the reason instead: the rule it breaks, as the rule
+  file and its heading. Give one concrete fix and rate the finding `important`
 - Drop a finding with no scenario or reason. Drop a Design finding that a second review could
   reverse on equal grounds
 - Leave what a formatter or linter owns to its run in step 3, and skip problems in unchanged lines
