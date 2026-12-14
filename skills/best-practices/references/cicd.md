@@ -33,13 +33,13 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 - Pipeline as Code - the pipeline is stored and versioned in the same repository as the code.
 - Idempotency - a rerun of the pipeline gives the same result.
-- Hermetic builds - the build is *reliably* isolated, not just pinned.
+- Hermetic builds - the build is isolated from its environment. Pinned versions alone do not isolate it.
   Look for unpinned dependencies, timestamps in artifacts, environment variables that change the output, and network calls during the build.
 - Caching - the cache key for dependencies is the hash of the lock file, so any change of a dependency invalidates the cache.
 - No Snowflake runners - all runners are identical, IaC deploys them, and nobody changes them by hand.
 - Immutable infrastructure - nobody changes staging or prod by hand. All changes go through code and the pipeline.
 - Forbid manual changes - a manual change of the infrastructure raises an alert, and automation reverts it to the IaC state.
-- Reproducible artifacts - CI guarantees that a build from the same commit always gives a bit-identical artifact.
+- Reproducible artifacts - two builds from the same commit give bit-identical artifacts.
   Staging and prod get this exact artifact, with no rebuild or changes. This is why a deployment can trust the artifact.
 - Environment-isolated artifacts - a change in the build environment does not change the artifact.
 
@@ -132,7 +132,8 @@ Purposes of the trigger:
 - `Scheduled / Bot trigger` - a schedule starts the pipeline, without a git event.
   It runs regular checks that do not need to run on every commit but protect the quality and security of the project.
 - `Manual` - an operator starts the pipeline on request.
-  It runs emergency operations, such as a hotfix or a rollback, or heavy checks on demand, such as all tests or a deployment of a specific tag.
+  It runs emergency operations, such as a hotfix or a rollback.
+  It also runs heavy checks on demand, such as all tests or a deployment of a specific tag.
 
 The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pipeline the most.
 
@@ -239,7 +240,7 @@ A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanis
 - Commit the generator, not the generated files. You can store a generated artifact for convenience, but it must not be the only way to a working build.
 - Pin the versions of the toolchain and the dependencies. Otherwise different machines build different code and different binaries.
 - Make every build step work without the IDE. The build must not need an editor.
-- For a long-lived project or a project of several people, use a hermetic environment, such as Nix, Docker, or a pinned container. Scripts only describe a reproducible build, and a hermetic environment enforces it.
+- For a long-lived project or a project of several people, use a hermetic environment. Nix, Docker, and pinned containers give such an environment. Scripts only describe a reproducible build, and a hermetic environment enforces it.
 
 ## Feature Branch vs Release Branch Pipeline
 
