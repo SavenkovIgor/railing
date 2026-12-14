@@ -1,31 +1,29 @@
 # Docker best practices
 
-Target outcomes: speed, security, reliability.
-Speed achieved with minimalist images, caching, and BuildKit features.
-Security achieved with least-privilege, secret handling, and small attack surface.
-Reliability achieved with deterministic builds, health checks, and proper signal handling.
+The rules aim at speed, security, and reliability.
+Minimal images, caching, and BuildKit features make builds fast.
+Least privilege, secret handling, and a small attack surface make images secure.
+Deterministic builds, health checks, and correct signal handling make containers reliable.
 
 ## Rule 1: Use the smallest viable base image
 
-Problem: Fat base images increase CVE surface and pull time.
-Solution: Choose image by runtime needs: `alpine` for static bins, `slim` for glibc apps, `distroless`/`scratch` for prod-only runtime.
-Reasoning: Less OS stuff = fewer vulnerabilities and faster shipping.
+Problem: A large base image has more CVEs and takes longer to pull.
+Solution: Choose the base image by the runtime needs: `alpine` for static binaries, `slim` for glibc apps, and `distroless` or `scratch` for a production-only runtime.
 Avoid: `FROM ubuntu:latest # 200+ MB`
 Example: `FROM python:3.11.4-slim`
 
 ## Rule 2: Never use `latest` tags
 
-Problem: `latest` is non-deterministic; same Dockerfile can produce different images cuz upstream moves.
+Problem: `latest` moves each time upstream publishes a new image. The same Dockerfile then builds different images.
 Solution: Pin exact tags for base images and toolchains.
-Reasoning: Reproducible builds make rollback/debug much easier.
+Reasoning: A reproducible build makes rollback and debugging easier.
 Avoid: `FROM python:latest`
 Example: `FROM node:18.20.3-alpine3.20`
 
 ## Rule 3: Keep build context clean with `.dockerignore`
 
-Problem: Sending junk (`.git`, `node_modules`, `.env`) slows build and may leak secrets.
-Solution: Exclude everything not needed for build.
-Reasoning: Smaller context = faster and safer builds.
+Problem: Unneeded files in the build context, such as `.git`, `node_modules`, and `.env`, slow the build and can leak secrets.
+Solution: Exclude every file that the build does not need.
 Example:
 
 ```dockerignore
@@ -36,9 +34,9 @@ node_modules/
 
 ## Rule 4: Optimize layer order for cache hits
 
-Problem: If a top layer changes, all following layers rebuild.
-Solution: Put rarely changed stuff first (deps), frequently changed code last.
-Reasoning: Better cache locality cuts CI time hard cuz cache hits stay high.
+Problem: When a layer changes, Docker rebuilds every layer after it.
+Solution: Put rarely changed steps, such as the dependency install, first. Put frequently changed code last.
+Reasoning: Most builds then reuse the cached dependency layers, which cuts CI time.
 Example:
 
 ```dockerfile
@@ -49,9 +47,9 @@ COPY . .
 
 ## Rule 5: Merge related `RUN` steps and clean in same layer
 
-Problem: Every `RUN` adds a layer; cleaning in another layer does not shrink previous one.
-Solution: Install + cleanup in one `RUN`.
-Reasoning: Fewer layers and no stale package cache.
+Problem: Every `RUN` adds a layer. A cleanup in a later layer does not shrink an earlier one.
+Solution: Install the packages and remove their cache in one `RUN`.
+Reasoning: The image then has fewer layers and no stale package cache.
 Example:
 
 ```dockerfile
@@ -63,17 +61,17 @@ RUN apt-get update && \
 
 ## Rule 6: Prefer `COPY` over `ADD`
 
-Problem: `ADD` has magic behavior (URL download, auto-unpack), which is less predictable.
-Solution: Use `COPY` for files; use explicit `RUN curl|tar` when needed.
+Problem: `ADD` has hidden behavior: it downloads URLs and unpacks archives.
+Solution: Use `COPY` for files. For a download, write an explicit `RUN curl|tar`.
 Reasoning: Explicit build logic is easier to cache, audit, and debug.
 Avoid: `ADD https://prostodevops.ru/file.tar.gz /app/`
 Example: `COPY local.txt /app/`
 
 ## Rule 7: Use multi-stage builds
 
-Problem: Shipping build toolchain in runtime image bloats size and risk.
-Solution: Build in heavy stage, copy only runtime artifact to final stage.
-Reasoning: Lean runtime image, smaller attack surface, faster deploy.
+Problem: A build toolchain in the runtime image increases its size and attack surface.
+Solution: Build in a full stage, and copy only the runtime artifact to the final stage.
+Reasoning: A smaller image also deploys faster.
 Example:
 
 ```dockerfile
@@ -85,16 +83,15 @@ COPY --from=builder /app /app # Copy ONLY binary from builder
 
 ## Rule 8: Use BuildKit features
 
-Problem: Legacy builder misses useful optimizations and secure secret mounts.
-Solution: Ensure BuildKit is enabled (new Docker enables it by default).
-Reasoning: Better performance and modern Dockerfile features.
+Problem: The legacy builder has no parallel stages, cache mounts, or secret mounts.
+Solution: Enable BuildKit. Docker Engine 23.0 and later enable it by default.
 Example: `DOCKER_BUILDKIT=1 docker build .`
 
-## Rule 9: Do not run app as root
+## Rule 9: Do not run the app as root
 
-Problem: Root in container is high-impact if container escape happens.
-Solution: Create unprivileged user and switch with `USER`.
-Reasoning: Least-privilege is a baseline hardening control.
+Problem: After a container escape, an attacker gets the privileges of the app process. Root gives the most.
+Solution: Create an unprivileged user and switch to it with `USER`.
+Reasoning: Least privilege is a baseline hardening control.
 Example:
 
 ```dockerfile
@@ -103,11 +100,11 @@ COPY --chown=app:app . .
 USER app
 ```
 
-## Rule 10: Use Build Secrets, not `ARG`/`ENV`, for creds
+## Rule 10: Use build secrets, not `ARG` or `ENV`, for credentials
 
-Problem: `ARG`/`ENV` values can leak via layers/history.
-Solution: Mount secrets at build time with BuildKit and consume in a single `RUN`.
-Reasoning: Secret is ephemeral and not baked into final image/history.
+Problem: `ARG` and `ENV` values can leak through the image layers and history.
+Solution: Mount each secret with BuildKit and read it in the one `RUN` that needs it.
+Reasoning: The secret exists only during that `RUN`, so the final image does not contain it.
 Example:
 
 ```dockerfile
@@ -118,10 +115,10 @@ RUN --mount=type=secret,id=token \
 
 ## Rule 11: Handle PID 1 and signals correctly
 
-Problem: Shell wrappers often swallow `SIGTERM`; app gets `SIGKILL` from k8s later.
-**Solution A:** Use `exec` in entrypoint script so app becomes PID 1.
-**Solution B:** Use `tini` as init/entrypoint to forward signals and reap zombies.
-Reasoning: Graceful shutdown protects in-flight requests and data integrity.
+Problem: A shell wrapper often does not pass `SIGTERM` to the app. Kubernetes then stops the app with `SIGKILL`.
+**Solution A:** Use `exec` in the entrypoint script so that the app becomes PID 1.
+**Solution B:** Use `tini` as the init process. It forwards signals and reaps zombie processes.
+Reasoning: A graceful shutdown lets the app finish in-flight requests and keep data consistent.
 Example:
 
 ```bash
@@ -130,7 +127,7 @@ exec node app.js
 ```
 
 ```dockerfile
-# Setup tini
+# Install tini
 RUN apk add --no-cache tini
 ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["node", "app.js"]
@@ -138,9 +135,9 @@ CMD ["node", "app.js"]
 
 ## Rule 12: Add `HEALTHCHECK`
 
-Problem: "Process alive" is not equal to "service healthy". Cuz app may be in deadlock, connect lost or smth.
-Solution: Probe a real health endpoint with timeout.
-Reasoning: Orchestrator can stop routing to broken containers sooner.
+Problem: A running process is not always a healthy service. The app can hang in a deadlock or lose a connection.
+Solution: Probe a real health endpoint with a timeout.
+Reasoning: The orchestrator then stops routing traffic to a broken container sooner.
 Example:
 
 ```dockerfile
@@ -151,6 +148,6 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s \
 ## Rule 13: Lint Dockerfiles with Hadolint
 
 Problem: Manual review misses common issues.
-Solution: Run hadolint locally and in CI.
+Solution: Run Hadolint locally and in CI.
 Reasoning: Fast static checks catch risky patterns early.
 Example: `docker run --rm -i hadolint/hadolint < Dockerfile # In CI`
