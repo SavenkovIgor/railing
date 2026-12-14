@@ -87,8 +87,8 @@ Never use `.h`, `.cc`, `.C`, `.H`, `.c++`, or `.h++`.
 Why:
 
 - Never `.h`. It is the C header extension, and C and C++ are
-  different languages. A `.h` file does not say which one it contains, so
-  every tool without a compile command has to guess: editors, clangd,
+  different languages. A `.h` file does not say which one it contains.
+  Every tool without a compile command must guess: editors, clangd,
   clang-format, GitHub syntax highlighting. `.hpp` has one meaning. A
   header that must compile as C is a C file and is outside this
   convention.
@@ -100,18 +100,18 @@ Why:
 - `.ipp` for template definitions. Such a file cannot be included or
   compiled on its own, so it must stay out of both the header and the
   source sets.
-- Never `.cc`. It is a second spelling of `.cpp`, and mixing the two in
-  one tree makes globs and tooling configs list both. It also has no
+- Never `.cc`. It is a second spelling of `.cpp`. In a tree that mixes
+  the two, globs and tool configs must list both. It also has no
   matching header extension, so it does not form a pair like `.cpp` and
   `.hpp`.
-- Never `.C` / `.H`. The meaning is carried by case, which
-  case-insensitive filesystems discard.
-- Never `.c++` / `.h++`. `+` needs escaping in regex, make, and URLs.
+- Never `.C` or `.H`. Case carries the meaning, and case-insensitive
+  filesystems discard case.
+- Never `.c++` or `.h++`. `+` needs escaping in regex, make, and URLs.
 
 ### Exceptions
 
-- The language or tool dictates the name: QML components start with an
-  uppercase letter; `CMakeLists.txt`, `README.md`.
+- The language or tool dictates the name: a QML component starts with an
+  uppercase letter. Other examples are `CMakeLists.txt` and `README.md`.
 - An existing codebase with one consistent convention keeps it. When
-  reviewing, report only deviations from the project's own convention
+  you review, report only deviations from the project's own convention
   and case-only path collisions.
