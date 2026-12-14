@@ -95,7 +95,8 @@ class Vector3:
 
 When the project has not chosen an error reporting channel, use exceptions for error conditions, since they are part of the language design.
 For an expected outcome, such as a missing record, return `T | None` instead of raising an exception.
-In a one-file script, raise and catch no exceptions of your own. Report a failure by the exit code that `main` returns.
+In a one-file script, raise and catch no exceptions of your own. Check an invariant with `assert`.
+Report an expected failure, such as a missing input file, by the exit code that `main` returns.
 Use custom exception types to provide specific error information.
 Consider using union types (`A | B`) or `dataclasses` for complex return types.
 
