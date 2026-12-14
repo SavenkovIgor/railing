@@ -7,7 +7,7 @@
 
 - Follow the PEP 8 style guide
 - Use 4 spaces for indentation
-- Sort imports with the Organize Imports command of VS Code
+- Sort imports with the command of the IDE that organizes imports
 
 ## Type hints
 
