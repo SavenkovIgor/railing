@@ -1,8 +1,5 @@
 # Python Best Practices
 
-- `Scripts` - Python files that you run directly from the command line
-- `Modules` - Python files that other Python files import. You do not run them directly
-
 ## Style
 
 - Follow the PEP 8 style guide
@@ -73,7 +70,3 @@ use the shebang `#!/usr/bin/env -S uv run --script`.
 
 Make the script executable with `chmod +x` and commit the mode.
 `git ls-tree HEAD <path>` must show `100755`.
-
-## Module structure and requirements
-
-- In a module, use a `main` function only for unit tests

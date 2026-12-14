@@ -5,6 +5,11 @@ applyTo: "**/*.py"
 
 # Python coding style
 
+## Scripts and Modules
+
+A script is a standalone file that you run directly from the command line, often with arguments.
+A module is a file that other files import. It runs from the command line only for its own unit tests.
+
 ## Core Principles
 
 Keep the API Pythonic.
