@@ -11,43 +11,43 @@ Find the published standards and widely adopted practices that apply to the code
 
 ## Standard Catalog
 
-### Coding Style & Language Standards
+### Coding Style and Language Standards
 
 | Standard                        | Trigger                              |
 |---                              |---                                   |
-| PEP 8 – Style Guide for Python  | Python files present                 |
-| PEP 257 – Docstring Conventions | Python files with functions/classes  |
-| PEP 484 – Type Hints            | Python files, esp. public APIs       |
+| PEP 8 - Style Guide for Python  | Python files present                 |
+| PEP 257 - Docstring Conventions | Python functions or classes          |
+| PEP 484 - Type Hints            | Python files, especially public APIs |
 | Google C++ Style Guide          | C/C++ files present                  |
-| MISRA C:2012                    | Embedded / safety-critical C code    |
+| MISRA C:2012                    | Embedded or safety-critical C code   |
 | CERT C Coding Standard          | C/C++ code with manual memory or I/O |
 | ISO/IEC 9899:2018 (C18)         | Any C code                           |
 | ISO/IEC 14882:2020 (C++20)      | Any C++ code                         |
-| ESLint Airbnb Style Guide       | JavaScript / TypeScript files        |
+| ESLint Airbnb Style Guide       | JavaScript or TypeScript files       |
 | Google TypeScript Style Guide   | TypeScript files                     |
 
-### API & Protocol Standards
+### API and Protocol Standards
 
 | Standard                                 | Trigger                                |
 |---                                       |---                                     |
-| RFC 9110 – HTTP Semantics                | HTTP servers, clients, or middleware   |
-| RFC 9112 – HTTP/1.1                      | HTTP/1.1 wire format                   |
-| RFC 9113 – HTTP/2                        | HTTP/2 usage                           |
-| RFC 7807 – Problem Details for HTTP APIs | REST APIs returning errors             |
-| RFC 8259 – JSON                          | Any JSON serialization                 |
+| RFC 9110 - HTTP Semantics                | HTTP servers, clients, or middleware   |
+| RFC 9112 - HTTP/1.1                      | HTTP/1.1 wire format                   |
+| RFC 9113 - HTTP/2                        | HTTP/2 usage                           |
+| RFC 7807 - Problem Details for HTTP APIs | REST APIs returning errors             |
+| RFC 8259 - JSON                          | Any JSON serialization                 |
 | OpenAPI Specification 3.x                | REST API definitions                   |
-| RFC 6749 – OAuth 2.0                     | Authorization flows                    |
-| RFC 7519 – JWT                           | Token-based auth                       |
-| RFC 7517 – JWK                           | Key management in auth                 |
-| RFC 3986 – URI                           | URL construction or parsing            |
-| RFC 4122 – UUID                          | ID generation                          |
-| ISO 8601 – Date and Time                 | Date/time serialization                |
-| gRPC / Protocol Buffers                  | gRPC services or .proto files          |
+| RFC 6749 - OAuth 2.0                     | Authorization flows                    |
+| RFC 7519 - JWT                           | Token-based auth                       |
+| RFC 7517 - JWK                           | Key management in auth                 |
+| RFC 3986 - URI                           | URL construction or parsing            |
+| RFC 4122 - UUID                          | ID generation                          |
+| ISO 8601 - Date and Time                 | Date or time serialization             |
+| gRPC / Protocol Buffers                  | gRPC services or `.proto` files        |
 | GraphQL Specification                    | GraphQL schemas or resolvers           |
 | WebSocket RFC 6455                       | WebSocket connections                  |
-| AMQP 1.0 – ISO/IEC 19464                 | Message queue usage                    |
+| AMQP 1.0 - ISO/IEC 19464                 | Message queue usage                    |
 | OpenTelemetry Specification              | Tracing, metrics, logs instrumentation |
-| Semantic Versioning 2.0.0                | Package/API versioning                 |
+| Semantic Versioning 2.0.0                | Package or API versioning              |
 | Keep a Changelog                         | Changelog files                        |
 
 ### Security Standards
