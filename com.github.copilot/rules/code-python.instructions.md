@@ -94,7 +94,8 @@ class Vector3:
 ### Error Handling and Return Types
 
 When the project has not chosen an error reporting channel, use exceptions for error conditions, since they are part of the language design.
-Use `T | None` when a function may legitimately return `None`.
+For an expected outcome, such as a missing record, return `T | None` instead of raising an exception.
+In a one-file script, raise and catch no exceptions of your own. Report a failure by the exit code that `main` returns.
 Use custom exception types to provide specific error information.
 Consider using union types (`A | B`) or `dataclasses` for complex return types.
 

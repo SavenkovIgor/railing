@@ -23,10 +23,6 @@
 - Use the `pathlib` module for paths instead of `os.path` or strings
 - In complex scripts, use the `logging` module instead of `print`
 
-## Code organization
-
-- For an expected outcome, return `None` with a `T | None` return type instead of raising an exception. Raise an exception only for a rare, unexpected case
-
 ## Strings
 
 - Format strings with f-strings
