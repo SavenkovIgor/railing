@@ -37,3 +37,8 @@ When an edit replaces one option with another, write only the new option. Agents
 ✔ `Find longer lines with the IDE text search tool`
 
 Why: a prohibition for an error that never happens costs tokens and clutters the context of both the model and the human reader. Break the rule when a mistake is costly and likely enough to justify the extra line.
+
+Phrase a rule of an instruction file as an action of the writer.
+
+✘ `Check that the successful path is obvious`
+✔ `Make the successful path the obvious one`
