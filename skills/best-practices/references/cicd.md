@@ -47,7 +47,7 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 - Test isolation - tests do not depend on their order or on external services. Mocks and stubs replace the external services.
   A random test order shows hidden dependencies between tests.
-- Test Pyramid - the project has many unit tests, fewer integration tests, and few E2E tests.
+- Test Pyramid - the project has many unit tests, fewer integration tests, and few end-to-end (E2E) tests.
 - Coverage gate - the pipeline fails when code coverage drops below 80-85%. A higher threshold does not pay off in most projects.
 - Environment Parity - staging is as close as possible to prod in configuration, data, and infrastructure.
 
@@ -65,7 +65,7 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
   Code never contains secrets.
 - Branch protection - a change merges to `main` or `release/*` only through a PR, and only after CI passes.
 - No CI bypasses - hotfixes also go through the pipeline. Speed comes from a fast pipeline, not from a skipped one.
-- SAST on every PR - the pipeline runs SAST on every PR.
+- SAST on every PR - the pipeline runs static application security testing (SAST) on every PR.
 - Image scanning - a scanner such as Trivy or Grype checks each Docker image before the pipeline publishes it.
 - Least privilege - the CI runner has the minimum permissions. Staging and prod use separate roles.
 - Artifact signing - the pipeline signs each artifact with a Sigstore tool such as Cosign.
@@ -80,7 +80,7 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 ### Observability
 
-- DORA metrics - the team tracks Deployment Frequency, Lead Time, MTTR, and Change Failure Rate.
+- DORA metrics - the team tracks the DevOps Research and Assessment (DORA) metrics: Deployment Frequency, Lead Time, mean time to restore (MTTR), and Change Failure Rate.
 - Deployment markers - monitoring shows the version of each deployment, for example as Grafana annotations or Datadog deployment markers.
 - Notification routing - a failure on a feature branch notifies only the PR author. A failure on `main` or `release/*` notifies the whole team.
 
@@ -140,12 +140,12 @@ The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pip
 
 - Unit Tests - check the logic of one function or class in isolation, without external dependencies.
 - Integration Tests - check how several components work together, such as a database, a queue, or an external service in a container.
-- E2E Tests - end-to-end tests. They run a complete user scenario through the real UI or the API gateway.
+- E2E Tests - run a complete user scenario through the real UI or the API gateway.
 - Smoke Tests - a minimal set of quick checks that the service is alive and responds. They do not test in depth.
 - Contract Tests - check that the API of a producer stays compatible with its consumers, with tools such as Pact or Spring Cloud Contract.
 - Performance / Load Tests - measure throughput, latency percentiles, and behavior under load.
 - Visual Regression Tests - compare screenshots or the DOM of a page between versions.
-- SAST (Static Application Security Testing) - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
+- SAST - finds vulnerabilities in the source code without running it, such as SQL injection or hardcoded secrets.
 - DAST (Dynamic Application Security Testing) - attacks a running application over HTTP to find vulnerabilities, with tools such as OWASP ZAP or Nuclei.
 
 ### Deployment Strategies
@@ -158,11 +158,11 @@ The `Scheduled / Bot trigger` and `Manual` pipelines differ from the default pip
 
 ### DORA Metrics
 
-DORA (DevOps Research and Assessment) - four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
+DORA metrics are four metrics that measure how well a team delivers changes. Measure them for a team or a product, not for one pipeline.
 
 - Deployment Frequency - how often the team deploys to prod (`number_of_deployments / period`).
 - Lead Time for Changes - the time from a commit to working code in prod (`deploy_timestamp - commit_timestamp`).
-- MTTR (Mean Time To Restore) - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
+- MTTR - the average time to restore the service after an incident (`sum(restore_time) / incidents`).
 - Change Failure Rate - the fraction of deployments that cause an incident or a rollback (`failures / total_deployments`).
 
 > How to use: DORA metrics diagnose problems. Do not use them to compare teams. A low Deployment Frequency with a long Lead Time for Changes shows that the batches of changes are too large. Split them into smaller batches. A high Change Failure Rate with a high Deployment Frequency shows that the gate before prod is too weak. Make the gate stricter.
