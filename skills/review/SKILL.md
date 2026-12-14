@@ -36,11 +36,12 @@ and the project. Report the findings and leave every file unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each section of [Checks](#checks) whose `Modes` line names the mode
-   - Start one sub-agent per section, all in one round of parallel calls. Give each sub-agent the
-     target, the intent, its section, the [Findings](#findings) rules, and the
-     [Output Format](#output-format), and tell it to report only
-   - Run a section that says `Run it yourself` without a sub-agent
+3. Run each section of [Checks](#checks) whose `Modes` item names the mode
+   - For each section with `Runner: sub-agent`, start one sub-agent, all in one round of
+     parallel calls. Give each sub-agent the target, the intent, its section, the
+     [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
+     only
+   - Run each section with `Runner: main agent` yourself
    - If you cannot start sub-agents, run the sections one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
@@ -52,14 +53,16 @@ and the project. Report the findings and leave every file unchanged.
 
 ### Scope
 
-Modes: full. Run it yourself: it needs only the diff and the intent.
+- Modes: full
+- Runner: main agent
 
 For uncommitted changes and the branch, every changed line traces to the intent. Flag unrelated
 edits, unrequested abstractions, and unrequested options.
 
 ### Correctness and tests
 
-Modes: quick, full.
+- Modes: quick, full
+- Runner: sub-agent
 
 Read the changed code with its callers, tests, and types. In quick mode, read only the diff and
 report only bugs visible in it.
@@ -69,7 +72,8 @@ report only bugs visible in it.
 
 ### Security and safety
 
-Modes: full.
+- Modes: full
+- Runner: sub-agent
 
 Read the changed code with its callers, tests, and types.
 
@@ -91,7 +95,8 @@ Read the changed code with its callers, tests, and types.
 
 ### Design
 
-Modes: quick, full.
+- Modes: quick, full
+- Runner: sub-agent
 
 Read the changed code with the code around it. Check names, API design, and code structure
 against these rule files, each as a whole:
@@ -106,7 +111,8 @@ If no rule file matches, list Design under `Not checked`.
 
 ### Tools
 
-Modes: quick, full. Run it yourself.
+- Modes: quick, full
+- Runner: main agent
 
 Run the formatter and the linter of the project in check mode on the changed files. Find them in
 the project configs and the CI config. Report each failure as a finding. If the project has none,
@@ -114,7 +120,8 @@ write `Tools: none found`.
 
 ### Local review skills
 
-Modes: full. Start one sub-agent per skill.
+- Modes: full
+- Runner: sub-agent, one per skill
 
 - Find them in the skills list of the current context and in the skill directories of the
   project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their `~/`
@@ -125,10 +132,11 @@ Modes: full. Start one sub-agent per skill.
 
 ### Standards
 
-Modes: full, only when the user asks for a standards check. Run it yourself: `best-practices`
-starts its own sub-agents, and a sub-agent cannot start one.
+- Modes: full, only when the user asks for a standards check
+- Runner: main agent
 
-Run `best-practices` on the changed files.
+Run `best-practices` on the changed files. It starts its own sub-agents, and a sub-agent cannot
+start one.
 
 ## Findings
 
