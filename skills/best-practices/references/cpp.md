@@ -5,8 +5,8 @@
 ### Naming
 
 Name every C++ file and directory in lowercase `snake_case`, starting with a
-letter. Use only `a-z`, `0-9`, and `_`; module partition filenames may also
-contain one hyphen as described below. A file name matches this pattern:
+letter. Use only `a-z`, `0-9`, and `_`. A module partition file name can
+also contain one hyphen. A file name matches this pattern:
 
 ```text
 ^(?:[a-z][a-z0-9_]*\.(?:cpp|hpp|ipp)|[a-z][a-z0-9_]*(?:-[a-z][a-z0-9_]*)?\.cppm)$
@@ -28,30 +28,29 @@ text_tools/
   is the `snake_case` form of the module name (acronyms count as words):
   `Graph.GraphLayout` → `graph/graph_layout.cppm`.
 - Two module names must not differ only by case.
-- No Windows reserved stems: `con`, `prn`, `aux`, `nul`, `com1`–`com9`,
-  `lpt1`–`lpt9`.
+- Do not use Windows reserved stems: `con`, `prn`, `aux`, `nul`, `com1` to
+  `com9`, `lpt1` to `lpt9`.
 
 Why:
 
 - Case-insensitive filesystems. NTFS and APFS ignore case by default,
-  ext4 does not. Uppercase letters make three failures possible:
+  but ext4 does not. Uppercase letters make three failures possible:
   - `#include "HttpServer.h"` for a file named `HTTPServer.h` builds on
     Windows and macOS and fails on Linux.
   - Two paths that differ only by case break checkout on Windows and
     macOS.
-  - A case-only rename made outside `git mv` goes unnoticed by git.
+  - Git does not notice a case-only rename made outside `git mv`.
 
   A lowercase name has exactly one spelling, so these failures cannot
   occur.
 - Standard library. Standard headers are lowercase, and multi-word
   ones use underscores: `<string_view>`, `<unordered_map>`,
-  `<source_location>`. Project includes then read the same way as the
-  standard ones next to them, and file names match the `snake_case` of
-  standard identifiers.
-- Acronyms. CamelCase has no single answer for `HTTPServer` vs
-  `HttpServer`. `http_server` has one.
-- Predictability. One convention for all files means the name can be
-  guessed without opening the file. Choosing the style by content
+  `<source_location>`. Project includes then read like the standard ones
+  next to them. File names match the `snake_case` of standard identifiers.
+- Acronyms. In CamelCase, both `HTTPServer` and `HttpServer` are valid.
+  `http_server` has one spelling.
+- Predictability. With one convention for all files, you can guess the
+  name without opening the file. A style that depends on the content
   (CamelCase for classes, `snake_case` for functions) breaks that.
 - Underscore over hyphen. File names leak into include guards and target
   names, where a hyphen is not a valid identifier character.
@@ -63,13 +62,13 @@ Why:
   2026-10-03).
 - Suffix over prefix (`http_server_test.cpp`, not
   `test_http_server.cpp`). The stem comes first, so a search by stem
-  finds the header, the source, and the test together, and a directory
+  finds the header, the source, and the test together. A directory
   listing shows them side by side.
 - CamelCase module names. Unlike `#include`, `import Graph;` does not
   name a file, so a module name does not have to follow the file name
   rules. Project-defined types should stand out in code, so name modules
-  like the types they export. File names stay `snake_case` because file
-  systems treat case differently.
+  like the types they export. File names stay `snake_case` because
+  filesystems treat case differently.
 - Module names must not differ only by case. Compilers name the compiled
   interface file after the module, so `Graph` and `graph` collide on
   case-insensitive filesystems.
