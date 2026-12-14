@@ -176,14 +176,14 @@ MAJOR.MINOR.PATCH[-pre_release][+build_metadata]
   1  .  4  .  2  -  rc.1      + git.a3f9c12
 ```
 
-| Component      | When to Increment                                 |
-|-------         |------------------------                           |
-| `MAJOR`        | Backward incompatible API change                  |
-| `MINOR`        | New functionality added, compatibility maintained |
-| `PATCH`        | Bug fix, compatibility maintained                 |
-| `-pre_release` | `alpha`, `beta`, `rc.1` - unstable version        |
+| Component      | When to Increment                                                  |
+|----------------|--------------------------------------------------------------------|
+| `MAJOR`        | A change breaks the backward compatibility of the API.             |
+| `MINOR`        | A change adds a feature and keeps the backward compatibility.      |
+| `PATCH`        | A change fixes a bug and keeps the backward compatibility.         |
+| `-pre_release` | The version is unstable. Examples: `alpha`, `beta`, `rc.1`.        |
 
-In CI: git tag `v1.4.2` → pipeline trigger → version extracted from tag automatically.
+In CI, a push of the git tag `v1.4.2` starts the pipeline. The pipeline reads the version from the tag.
 
 ```bash
 # Example: version from git tag
@@ -198,7 +198,7 @@ YYYY.MM.DD[-build_number]
 2026.05.15-42
 ```
 
-Suitable when "version" is less important than release date (Ubuntu, Grafana, pip).
+Use CalVer when the release date tells the user more than the version number, as in Ubuntu or pip.
 
 #### Image Tagging - for Docker
 
@@ -211,7 +211,8 @@ registry.io/myapp:main-a3f9c12    # Branch + short SHA - for dev/preview
 registry.io/myapp:pr-247          # PR preview
 ```
 
-Rule: image deployed in prod must be **immutable** - the same tag cannot be rebuilt with different content. Tag = promise, not pointer.
+An image in prod must be **immutable**: nobody rebuilds a tag with different content.
+A tag names one fixed image. It does not move to a new image like a branch pointer.
 
 #### API Versioning
 
@@ -221,24 +222,24 @@ Rule: image deployed in prod must be **immutable** - the same tag cannot be rebu
 /api/beta/users  ← experimental, no guarantees
 ```
 
-Version in URL - for REST. For GraphQL and gRPC - other mechanisms (field deprecation, backward-compatible schema evolution).
+A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanisms, such as field deprecation and backward-compatible schema evolution.
 
 ## Reproducible Builds
 
 ### Reproducible Build Definitions
 
-Source of truth - everything in the repo from which the build is uniquely reproduced: scripts, lock files, CI, pinned toolchain
-Generated artifact - IDE settings, generated project files. Useful, but not required for the build
-Local config - IDE settings, local config files, and other environment state that could affect the build locally but should not affect the main build path on other machines. Should never be committed
-Snowflake - a build that works only on one machine due to undocumented environment state
+- Source of truth - the files in the repo that fully define the build: scripts, lock files, the CI config, and the pinned toolchain.
+- Generated artifact - a file that a tool generates, such as an IDE project file. It is useful, but the build does not need it.
+- Local config - IDE settings, local config files, and other environment state of one machine. It can change a local build, but it must not change the main build on other machines. Never commit it.
+- Snowflake - a build that works on one machine only, because it depends on environment state that nobody documented.
 
 ### Reproducible Build Practices
 
-- Keep everything that affects build output in the repo - otherwise the build can't be reproduced from a clean clone.
-- Don't commit generated files - commit the generator, not its output; artifacts may be stored for convenience, but must not be the only path to a working build.
-- Pin toolchain and dependency versions - otherwise different machines produce different code and different binaries.
-- Don't rely on the IDE for build steps - the editor is optional for the build; all steps must work without it.
-- For long-lived or multi-person projects, use a hermetic environment (Nix, Docker, pinned container) - scripts declare reproducibility, a hermetic environment enforces it.
+- Keep every file that affects the build output in the repo. Otherwise a clean clone cannot reproduce the build.
+- Commit the generator, not the generated files. You can store a generated artifact for convenience, but it must not be the only way to a working build.
+- Pin the versions of the toolchain and the dependencies. Otherwise different machines build different code and different binaries.
+- Make every build step work without the IDE. The build must not need an editor.
+- For a long-lived project or a project of several people, use a hermetic environment, such as Nix, Docker, or a pinned container. Scripts only describe a reproducible build, and a hermetic environment enforces it.
 
 ## Feature Branch vs Release Branch Pipeline
 
