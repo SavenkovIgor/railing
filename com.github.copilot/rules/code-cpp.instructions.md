@@ -232,7 +232,7 @@ public:
     void setTitle(string_view t) { title_ = t; }
 
     // Property check
-    bool isCapitalized() const { return !title_.empty() && std::isupper(title_[0]); }
+    bool isCapitalized() const { return !title_.empty() && std::isupper(static_cast<unsigned char>(title_[0])); }
 
     // --- metadata (optional) ---
 
@@ -414,7 +414,7 @@ class Database {
             return std::unexpected{"SQL query cannot be empty. Provide a valid SQL statement."};
         }
         // ... execute query
-        return SuccessQueryResult{true, data};
+        return SuccessQueryResult{data};
     }
 };
 ```
