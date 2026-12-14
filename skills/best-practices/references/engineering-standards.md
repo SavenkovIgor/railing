@@ -55,40 +55,40 @@ Find the published standards and widely adopted practices that apply to the code
 | Standard                       | Trigger                                      |
 |--------------------------------|--------------------------------------        |
 | OWASP Top 10                   | Any web application code                     |
-| OWASP API Security Top 10      | REST/GraphQL/gRPC APIs                       |
+| OWASP API Security Top 10      | REST, GraphQL, or gRPC APIs                  |
 | OWASP ASVS 4.0                 | Applications requiring formal security level |
 | OWASP Cheat Sheet Series       | Specific attack surface patterns detected    |
 | CERT Secure Coding (Java)      | Java code                                    |
-| NIST SP 800-53 Rev 5           | Federal/regulated systems                    |
-| NIST SP 800-190                | Container / Docker usage                     |
+| NIST SP 800-53 Rev 5           | Federal or regulated systems                 |
+| NIST SP 800-190                | Container or Docker usage                    |
 | CWE Top 25                     | General vulnerability patterns               |
-| RFC 8446 – TLS 1.3             | TLS configuration                            |
-| RFC 7525 – TLS Recommendations | TLS cipher/cert setup                        |
-| NIST SP 800-63B                | Authentication / password handling           |
+| RFC 8446 - TLS 1.3             | TLS configuration                            |
+| RFC 7525 - TLS Recommendations | TLS cipher or certificate configuration      |
+| NIST SP 800-63B                | Authentication or password handling          |
 
-### Systems & Architecture Standards
+### Systems and Architecture Standards
 
 | Standard                               | Trigger                                                    |
 |--------------------------------------- |--------------------------------------                      |
 | 12-Factor App                          | Any server-side application                                |
-| POSIX.1-2017 (IEEE Std 1003.1-2017)    | POSIX system calls, shell scripts                          |
-| ISO/IEC 25010 – Software Quality Model | Architecture / quality attribute decisions                 |
-| IEEE 830 – SRS / Requirements          | Requirements or spec documents in repo                     |
+| POSIX.1-2017 (IEEE Std 1003.1-2017)    | POSIX system calls or shell scripts                        |
+| ISO/IEC 25010 - Software Quality Model | Architecture or quality attribute decisions                |
+| IEEE 830 - SRS / Requirements          | Requirements or specification documents in the repository  |
 | C4 Model (Simon Brown)                 | Architecture diagrams or docs                              |
 | Richardson Maturity Model              | REST API design level assessment                           |
-| CAP Theorem                            | Distributed system with consistency/availability tradeoffs |
-| The Reactive Manifesto                 | Async / reactive architecture                              |
+| CAP Theorem                            | Consistency or availability choice in a distributed system |
+| The Reactive Manifesto                 | Async or reactive architecture                             |
 
-### Data & Persistence Standards
+### Data and Persistence Standards
 
 | Standard                           | Trigger                             |
 |---------------------------------   |-------------------------------------|
-| SQL:2016 – ISO/IEC 9075            | SQL queries or schema definitions   |
-| RFC 5321 – SMTP                    | Email sending logic                 |
-| RFC 5322 – Internet Message Format | Email header/body construction      |
-| RFC 4180 – CSV                     | CSV file parsing or generation      |
-| RFC 8785 – JSON Canonicalization   | Deterministic JSON for signing      |
-| OpenID Connect 1.0                 | SSO / identity layer over OAuth 2.0 |
+| SQL:2016 - ISO/IEC 9075            | SQL queries or schema definitions   |
+| RFC 5321 - SMTP                    | Email sending logic                 |
+| RFC 5322 - Internet Message Format | Email header or body construction   |
+| RFC 4180 - CSV                     | CSV file parsing or generation      |
+| RFC 8785 - JSON Canonicalization   | Deterministic JSON for signing      |
+| OpenID Connect 1.0                 | SSO or identity over OAuth 2.0      |
 
 ## Procedure
 
