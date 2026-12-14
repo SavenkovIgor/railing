@@ -121,15 +121,15 @@ Find the published standards and widely adopted practices that apply to the code
    - `informational`: a gap in style or convention. The risk is low, but track it.
 
 5. Build the checklist.
-   - For each `violation` or `gap` with priority `blocking` or `important`:
-     - Item title (one line)
-     - Standard reference (name + URL)
+   - For each `violation` or `gap` with priority `blocking` or `important`, write an item with these parts:
+     - A title of one line
+     - The name and URL of the standard
      - What the standard requires
-     - What the code does instead (with file/line if available)
-     - How to verify compliance after the fix (command, test, or manual check)
+     - What the code does instead, with the file and line if known
+     - A command, a test, or a manual check that verifies compliance after the fix
 
 6. Report what is already compliant.
-   - List standards that were checked and satisfied - gives confidence baseline.
+   - List the standards that you checked and that the code satisfies. This list gives a baseline of confidence.
 
 ## Branching Logic
 
