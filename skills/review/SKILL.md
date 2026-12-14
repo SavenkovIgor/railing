@@ -95,7 +95,9 @@ unrequested abstractions, and unrequested options.
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
-- Drop a finding when you cannot write its scenario
+- Outside quick mode, a `minor` finding can give a reason instead, such as for a name or a design
+  choice
+- Drop a finding that has neither
 - Skip what a formatter or linter owns, and skip problems in unchanged lines the change does not
   make reachable
 - Do not list what is correct
@@ -112,7 +114,7 @@ Local reviews: <skill names that ran> | none found | skipped
 
 Findings:
 1. [blocking | important | minor] [<local skill, if any>] <path>:<line> - <problem>
-   Scenario: <input or state> -> <wrong result>
+   Scenario: <input or state> -> <wrong result> | Reason: <why it matters, minor only>
    Fix: <proposed change>
 
 Cut: <number of findings over the quick-mode limit>
