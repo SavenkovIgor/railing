@@ -1,31 +1,29 @@
 # Docker best practices
 
-Target outcomes: speed, security, reliability.
-Speed achieved with minimalist images, caching, and BuildKit features.
-Security achieved with least-privilege, secret handling, and small attack surface.
-Reliability achieved with deterministic builds, health checks, and proper signal handling.
+The rules aim at speed, security, and reliability.
+Minimal images, caching, and BuildKit features make builds fast.
+Least privilege, secret handling, and a small attack surface make images secure.
+Deterministic builds, health checks, and correct signal handling make containers reliable.
 
 ## Rule 1: Use the smallest viable base image
 
-Problem: Fat base images increase CVE surface and pull time.
-Solution: Choose image by runtime needs: `alpine` for static bins, `slim` for glibc apps, `distroless`/`scratch` for prod-only runtime.
-Reasoning: Less OS stuff = fewer vulnerabilities and faster shipping.
+Problem: A large base image has more CVEs and takes longer to pull.
+Solution: Choose the base image by the runtime needs: `alpine` for static binaries, `slim` for glibc apps, and `distroless` or `scratch` for a production-only runtime.
 Avoid: `FROM ubuntu:latest # 200+ MB`
 Example: `FROM python:3.11.4-slim`
 
 ## Rule 2: Never use `latest` tags
 
-Problem: `latest` is non-deterministic; same Dockerfile can produce different images cuz upstream moves.
+Problem: `latest` moves each time upstream publishes a new image. The same Dockerfile then builds different images.
 Solution: Pin exact tags for base images and toolchains.
-Reasoning: Reproducible builds make rollback/debug much easier.
+Reasoning: A reproducible build makes rollback and debugging easier.
 Avoid: `FROM python:latest`
 Example: `FROM node:18.20.3-alpine3.20`
 
 ## Rule 3: Keep build context clean with `.dockerignore`
 
-Problem: Sending junk (`.git`, `node_modules`, `.env`) slows build and may leak secrets.
-Solution: Exclude everything not needed for build.
-Reasoning: Smaller context = faster and safer builds.
+Problem: Unneeded files in the build context, such as `.git`, `node_modules`, and `.env`, slow the build and can leak secrets.
+Solution: Exclude every file that the build does not need.
 Example:
 
 ```dockerignore
@@ -36,9 +34,9 @@ node_modules/
 
 ## Rule 4: Optimize layer order for cache hits
 
-Problem: If a top layer changes, all following layers rebuild.
-Solution: Put rarely changed stuff first (deps), frequently changed code last.
-Reasoning: Better cache locality cuts CI time hard cuz cache hits stay high.
+Problem: When a layer changes, Docker rebuilds every layer after it.
+Solution: Put rarely changed steps, such as the dependency install, first. Put frequently changed code last.
+Reasoning: Most builds then reuse the cached dependency layers, which cuts CI time.
 Example:
 
 ```dockerfile
@@ -49,9 +47,9 @@ COPY . .
 
 ## Rule 5: Merge related `RUN` steps and clean in same layer
 
-Problem: Every `RUN` adds a layer; cleaning in another layer does not shrink previous one.
-Solution: Install + cleanup in one `RUN`.
-Reasoning: Fewer layers and no stale package cache.
+Problem: Every `RUN` adds a layer. A cleanup in a later layer does not shrink an earlier one.
+Solution: Install the packages and remove their cache in one `RUN`.
+Reasoning: The image then has fewer layers and no stale package cache.
 Example:
 
 ```dockerfile
@@ -63,8 +61,8 @@ RUN apt-get update && \
 
 ## Rule 6: Prefer `COPY` over `ADD`
 
-Problem: `ADD` has magic behavior (URL download, auto-unpack), which is less predictable.
-Solution: Use `COPY` for files; use explicit `RUN curl|tar` when needed.
+Problem: `ADD` has hidden behavior: it downloads URLs and unpacks archives.
+Solution: Use `COPY` for files. For a download, write an explicit `RUN curl|tar`.
 Reasoning: Explicit build logic is easier to cache, audit, and debug.
 Avoid: `ADD https://prostodevops.ru/file.tar.gz /app/`
 Example: `COPY local.txt /app/`
