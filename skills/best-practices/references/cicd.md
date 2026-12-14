@@ -23,9 +23,7 @@ GitHub Actions has no stage keyword, so a stage there is a group of jobs that li
 
 ### Pipeline Speed
 
-A pipeline can fail at any stage. Put the fast checks that fail most often at the start of the pipeline.
-
-- Fail Fast - if the dependencies allow it, fast checks run first and slow checks run after them.
+- Fail Fast - if the dependencies allow it, the fast checks that fail most often run first. Slow checks run after them.
 - Parallelism - independent jobs with similar run times run in parallel.
 - Timeouts - each job has a hard timeout, so a hung job cannot block the pipeline for hours.
 
@@ -82,12 +80,12 @@ A pipeline can fail at any stage. Put the fast checks that fail most often at th
 
 - DORA metrics - the team tracks the DevOps Research and Assessment (DORA) metrics: Deployment Frequency, Lead Time, mean time to restore (MTTR), and Change Failure Rate.
 - Deployment markers - monitoring shows the version of each deployment, for example as Grafana annotations or Datadog deployment markers.
-- Notification routing - a failure on a feature branch notifies only the PR author. A failure on `main` or `release/*` notifies the whole team.
+- Notification routing - a failure on a feature branch notifies only the PR author, not a shared channel. A failure on `main` or `release/*` notifies the whole team, because it blocks everyone.
 
 ### Default Pipeline and Its Modifications
 
 The default pipeline has the stages in the table below. A project can split a stage into more jobs or run its jobs in parallel, but the order of the stages usually stays the same.
-The order obeys the Fail Fast principle: the cheapest checks run first.
+The order obeys the Fail Fast principle.
 
 | Stage         | Question                                       | Typical Tools                      | Cost    |
 |---------------|------------------------------------------------|------------------------------------|---------|
@@ -248,13 +246,13 @@ A REST API puts the version in the URL. GraphQL and gRPC APIs use other mechanis
 
 Each pipeline answers one question: what must the team know at this point, and how much does it cost to learn it later?
 
-A feature branch is an experimental space, and its developer needs fast feedback on code quality. Here the pipeline is a tool for the developer, not an organizational control point. So it runs only fast checks (under 10 minutes) with high parallelism. It deploys to no long-lived environment.
+A feature branch is an experimental space, and its developer needs fast feedback on code quality. Here the pipeline is a tool for the developer, not an organizational control point. So it runs only fast checks with high parallelism. It deploys to no long-lived environment.
 
 A release branch, or `main` after a merge, is a **trust point**. Its code passed review, and users will get it. So its pipeline runs the checks that cost too much for every commit: full test suites, deployments to staging, security scans of the running service, and approvals.
 
 ### Feature Branch Pipeline (with PR)
 
-Goal: fast feedback to the developer. The pipeline should finish in 5–15 minutes.
+Goal: fast feedback to the developer. The pipeline should finish in 5 to 15 minutes.
 
 ```mermaid
 flowchart LR
@@ -338,10 +336,6 @@ Include:
 - Release Gate: automatic, by a quality or security score, or manual.
 
 Key difference: this pipeline creates a **versioned artifact**. Production gets this exact artifact, the same binary or image that passed all staging checks. Production never gets a rebuild of the code.
-
-### "Silent CI" Rule
-
-A feature branch pipeline sends its failure notifications only to the author of the PR, not to shared channels. A release branch pipeline notifies the entire team, because its failure blocks everyone.
 
 ## Resources for Further Learning
 
