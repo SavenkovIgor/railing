@@ -350,7 +350,7 @@ class FileManager {
 // GOOD: Consistent error handling and return patterns
 class FileHandler {
   public:
-    enum class Result { Success, NotFound, PermissionDenied, AlreadyExists };
+    using Result = std::expected<void, std::error_code>;
 
     Result create(const std::filesystem::path& path);
     Result open(const std::filesystem::path& path);
