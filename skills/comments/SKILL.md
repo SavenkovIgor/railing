@@ -33,7 +33,7 @@ publishes nothing: the user posts the replies.
    - Group the comments in three levels. Keep this grouping in the decisions and draft
      replies in the chat
      1. Source service, such as the code host, the issue tracker, or the document service
-     2. Place inside the service
+     2. Place inside the service, such as a pull request, an issue, or a document
      3. Author inside the place
 3. Keep the unanswered comments
    - A thread that the platform marks as not resolved, whose last comment is by a reviewer
