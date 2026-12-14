@@ -232,7 +232,7 @@ public:
     void setTitle(string_view t) { title_ = t; }
 
     // Property check
-    bool isCapitalized() const { return !title_.empty() && std::isupper(title_[0]); }
+    bool isCapitalized() const { return !title_.empty() && std::isupper(static_cast<unsigned char>(title_[0])); }
 
     // --- metadata (optional) ---
 
@@ -273,10 +273,10 @@ string info = "config.json";
 string location = "/tmp/cache/";
 
 // GOOD: Clear path naming
-std::filesystem::path documentsDir = "/home/user/documents";
-std::filesystem::path configFile = "/home/user/config.json";
-std::filesystem::path configFilename = "config.json";
-std::filesystem::path cachePath = "/tmp/cache/";
+fs::path documentsDir = "/home/user/documents";
+fs::path configFile = "/home/user/config.json";
+fs::path configFilename = "config.json";
+fs::path cachePath = "/tmp/cache/";
 ```
 
 ### API Completeness
@@ -334,7 +334,7 @@ class UserManager {
 
 ## Implementation Guidelines
 
-### Development Process
+### Consistent Return Types
 
 ```cpp
 // BAD: Inconsistent API patterns within the same class
@@ -350,17 +350,12 @@ class FileManager {
 // GOOD: Consistent error handling and return patterns
 class FileHandler {
   public:
-    enum class Result { Success, NotFound, PermissionDenied, AlreadyExists };
+    using Result = std::expected<void, std::error_code>;
 
-    Result create(const std::filesystem::path& path);
-    Result open(const std::filesystem::path& path);
-    Result move(const std::filesystem::path& from, const std::filesystem::path& to);
-    Result remove(const std::filesystem::path& path);
-
-    Handler* fileHandler();
-
-  private:
-    InternalHandler mFileHandler; // Internal handler for file operations
+    Result create(const fs::path& path);
+    Result open(const fs::path& path);
+    Result move(const fs::path& from, const fs::path& to);
+    Result remove(const fs::path& path);
 };
 ```
 
@@ -414,7 +409,7 @@ class Database {
             return std::unexpected{"SQL query cannot be empty. Provide a valid SQL statement."};
         }
         // ... execute query
-        return SuccessQueryResult{true, data};
+        return SuccessQueryResult{data};
     }
 };
 ```
@@ -566,6 +561,28 @@ const auto total = sum(items);
 
 - Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
 - Write a nested namespace as `namespace a::b {`, not as `namespace a { namespace b {`.
+
+### The `std::` prefix
+
+`std::` is a necessary evil: it makes every line longer and harder to read. Drop it wherever the code stays correct:
+
+- Write the fixed-width integer types and `size_t` without `std::`: `uint8_t`, `int64_t`, `size_t`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
+- Write `char8_t` without `std::`. It is a keyword, and `std::char8_t` does not exist.
+- Shorten `std::filesystem` to `fs::` and `std::ranges` to `rng::` with a namespace alias. In a header, declare the alias inside the project namespace, so it does not reach the files that include the header.
+- In a module unit, write `using namespace std;` after the imports. A module cannot export this directive, so it does not reach the files that import the module.
+
+```cpp
+// BAD
+std::vector<std::uint8_t> readFile(const std::filesystem::path& file);
+std::ranges::sort(names);
+
+// GOOD
+namespace fs = std::filesystem;
+namespace rng = std::ranges;
+
+std::vector<uint8_t> readFile(const fs::path& file);
+rng::sort(names);
+```
 
 ### Unused values
 

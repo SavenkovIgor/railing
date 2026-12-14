@@ -330,10 +330,7 @@ class UserManager:
 
 ## Implementation Guidelines
 
-### Development Process
-
-- Use type hints consistently
-- Implement appropriate dunder methods (`__str__`, `__repr__`, `__eq__`, etc.)
+### Consistent Return Types
 
 ```python
 # BAD: Inconsistent API patterns within the same class
