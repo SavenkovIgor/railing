@@ -10,6 +10,7 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
   - Treat every comment as code that failed to be concise. A reviewer reads it against its author and first tries to replace it with code
   - ✘ `// increase the retry counter` above `++retries;`, ✔ `// the server drops the first request after a reconnect`
   - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule
+  - Docstrings and doc comments are comments for this rule
 - Prefer small, focused, pure functions. If a function needs a comment to explain what it does, consider a split
   - A check function verifies one condition on the inputs it owns and nothing outside its scope. Checks then compose into a sequence of validators without repeating each other, for example in the constructor of a validated type
 - Give each class and function a single responsibility

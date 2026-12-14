@@ -25,7 +25,6 @@
 
 ## Code organization
 
-- Comment only complex or non-obvious code. Keep a docstring to one line, or omit it when the function name and type hints explain the function
 - For an expected outcome, return `None` with a `T | None` return type instead of raising an exception. Raise an exception only for a rare, unexpected case
 
 ## Strings
