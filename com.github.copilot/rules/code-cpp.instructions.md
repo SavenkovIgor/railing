@@ -561,6 +561,7 @@ const auto total = sum(items);
 
 - Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
 - Write a nested namespace as `namespace a::b {`, not as `namespace a { namespace b {`.
+- In a test `.cpp` file, shorten a repeated namespace qualifier longer than 10 characters, `::` included, with `using namespace`. Put the directive at file scope. When the change adds a function to an existing file, put it inside that function.
 
 ### The `std::` prefix
 
@@ -582,6 +583,32 @@ namespace rng = std::ranges;
 
 std::vector<uint8_t> readFile(const fs::path& file);
 rng::sort(names);
+```
+
+### Assertions in tests
+
+Fit each assertion on one line. Compute the inputs and the expected value before the assertion, in local variables named after the scenario they represent.
+
+```cpp
+// BAD
+EXPECT_EQ(parseRange(" 10 - 20 ", Options{.trim = true, .strict = false}),
+          (Range{.begin = 10, .end = 20}));
+
+// GOOD
+const auto paddedRange = " 10 - 20 ";
+const Options lenient{.trim = true, .strict = false};
+const Range expected{.begin = 10, .end = 20};
+EXPECT_EQ(parseRange(paddedRange, lenient), expected);
+```
+
+```cpp
+// BAD
+ASSERT_TRUE(rng::all_of(order.items(),
+                        [](const Item& item) { return item.price() > 0; }));
+
+// GOOD
+const auto hasPrice = [](const Item& item) { return item.price() > 0; };
+ASSERT_TRUE(rng::all_of(order.items(), hasPrice));
 ```
 
 ### Unused values
