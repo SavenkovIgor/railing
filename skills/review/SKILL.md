@@ -12,11 +12,13 @@ argument-hint: "File path, uncommitted, or branch, and quick or full"
 # Review
 
 Review a file or a change against its intent, together with the local review skills of the user
-and the project. Report the findings and leave every file unchanged.
+and the project. Post each finding as a VS Code editor comment on its line and leave every file
+unchanged.
 
 ## DependsOn
 
 - [best-practices](/skills/best-practices/SKILL.md)
+- [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
 
 ## Inputs
 
@@ -48,6 +50,13 @@ and the project. Report the findings and leave every file unchanged.
    - Prefix each finding from a local skill with its name
    - If a check fails or returns no response, list it under `Not checked`. Do not retry it
    - Append the `best-practices` report as a separate section
+5. Post the report
+   - Post each finding that has a line as one editor comment with `addComment`, on the range of
+     that line. Write the text in the [Comment Format](#comment-format)
+   - In the chat, write the header of the [Output Format](#output-format), the findings with no
+     line, the `best-practices` report, `Cut`, and `Not checked`
+   - Write the full report in the chat only when the user asks for it, when you run as a
+     sub-agent, or when the comment tools are missing
 
 ## Checks
 
@@ -170,3 +179,13 @@ Not checked: <what you did not read or run>
 ```
 
 Apply findings only after the user picks them (for example, "fix 1, 3").
+
+### Comment Format
+
+```text
+<number>. [blocking | important | minor] [<local skill, if any>] <problem>
+Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
+Fix: <proposed change>
+```
+
+The number matches the finding in the full report.
