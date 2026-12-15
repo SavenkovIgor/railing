@@ -10,7 +10,7 @@ Checks for `*.instructions.md` files. Every check is pass/fail. Cite findings by
   ✘ `applyTo: ''`
   ✔ `applyTo: '**/*.py'`
 
-- FM02 The frontmatter has an explicit `name`, so that a reader can find the file by it.
+- FM02 The frontmatter has an explicit `name`, so that agents and readers can find the file by it.
 
 ## Content
 
