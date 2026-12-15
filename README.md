@@ -42,7 +42,7 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── system-layout.instructions.md        default places of skills, instructions, and plugins
 │       ├── code.instructions.md                 shared coding principles for C++, Python, JavaScript, TypeScript
 │       ├── code-cpp.instructions.md             C++ coding style
-│       ├── code-python.instructions.md          Python coding style
+│       ├── code-py.instructions.md              Python coding style
 │       ├── markdown.instructions.md             formatting checks for all *.md files
 │       ├── prose.instructions.md                how developer-facing prose reads, in all *.md files
 │       ├── harness.instructions.md              where a rule of an AI context file lives and how it is phrased
