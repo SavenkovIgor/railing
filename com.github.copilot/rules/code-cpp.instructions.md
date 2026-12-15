@@ -561,6 +561,7 @@ const auto total = sum(items);
 
 - Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
 - Write a nested namespace as `namespace a::b {`, not as `namespace a { namespace b {`.
+- In a test `.cpp` file, shorten a repeated namespace qualifier longer than 10 characters, `::` included, with `using namespace`. Put the directive at file scope. When the change adds a function to an existing file, put it inside that function.
 
 ### The `std::` prefix
 
