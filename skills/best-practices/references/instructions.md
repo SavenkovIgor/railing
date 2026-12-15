@@ -4,11 +4,8 @@ Checks for `*.instructions.md` files. Every check is pass/fail. Cite findings by
 
 ## Frontmatter
 
-- FM01 The frontmatter has `applyTo` with a non-empty glob.
+- FM01 The frontmatter has `applyTo` with a non-empty glob, such as `applyTo: '**/*.py'`.
   Why: without `applyTo` the editor does not attach the file on its own, so its rules never apply.
-
-  ✘ `applyTo: ''`
-  ✔ `applyTo: '**/*.py'`
 
 - FM02 The frontmatter has an explicit `name`, so that agents and readers can find the file by it.
 
