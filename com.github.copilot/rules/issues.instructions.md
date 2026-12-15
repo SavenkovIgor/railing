@@ -29,9 +29,9 @@ Why: the user reads the issue and then reviews the diff. An issue longer than it
 
 ## Dependencies
 
-List every issue, pull request, or branch that the issue waits for in one `## DependsOn` section after the fix. Write one item per dependency, with its reason after a colon. Keep dependencies out of the problem, the place, and the fix.
+List every issue that the issue waits for in one `## DependsOn` section after the fix. Write one item per issue, with the number and the reason. Keep dependencies out of the problem, the place, and the fix.
 
 ✘ `Place: code-cpp.instructions.md. Start after #141: it edits the same file.`
-✔ `## DependsOn` with the item `- #141: edits code-cpp.instructions.md`
+✔ `## DependsOn` with the item `- #141 edits code-cpp.instructions.md`
 
 Why: the user finds the order of the work in one place. A dependency inside a sentence is easy to miss when the user scans the issue.
