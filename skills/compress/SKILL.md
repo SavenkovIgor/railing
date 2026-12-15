@@ -32,7 +32,6 @@ Make one markdown file shorter with the same meaning.
    After all answers, apply only the accepted proposals
 5. Check the diff: each changed paragraph has fewer words than before. If one grew, the skill
    failed. Tell the user which step let it grow, and propose a fix of this skill
-6. Commit the result separately from other changes
 
 ## Removal candidates
 
