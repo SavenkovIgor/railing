@@ -26,3 +26,7 @@ Keep the body of an issue no longer than the diff it plans. The minimum is three
 ✔ Three lines: `Problem: the link to prose.instructions.md is broken`, `Place: AGENTS.md, line 12`, `Fix: add the leading /`
 
 Why: the user reads the issue and then reviews the diff. An issue longer than its diff costs more time to read than the fix costs to review.
+
+## Dependencies
+
+Link each issue that this issue waits for with the tracker's dependency links. If the tracker has no such links, list the issues in one `## DependsOn` section after the fix. Give each issue its own item with the number and the reason. Keep dependencies out of the problem, the place, and the fix.
