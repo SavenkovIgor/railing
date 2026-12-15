@@ -2,28 +2,28 @@
 
 ## Best practices
 
-Infrastructure as Code (IaC): The practice of managing and provisioning
-infrastructure through git repositories and code, rather than manual configuration.
+Infrastructure as Code (IaC) manages and provisions infrastructure from code in a
+repository, instead of manual configuration.
 
-If you start work with IaC, you should always use IaC instead of manual configuration, even for small tasks. This ensures that all changes are tracked and can be easily rolled back if necessary.
+After you adopt IaC, make every change through IaC, even a small one. Then the repository tracks every change, and you can revert any of them.
 
-Idempotency: important property of scripts and tools, meaning that repeated
-execution will always produce the same result, regardless of the current state of the system.
+Make scripts and tools idempotent: a repeated run gives the same result,
+whatever the current state of the system.
 
-Split responsibilities:
+Split the responsibilities:
 
-- Provisioning (resource creation): hardware, network, storage, balancers.
-  Terraform is a common tool for this
-- Configuration management (software install & config): nginx, databases, applications etc.
-  Ansible is a common tool for this
+- Provisioning creates resources: hardware, network, storage, and load balancers.
+  A common tool for it is Terraform
+- Configuration management installs and configures software, such as nginx, databases, and applications.
+  A common tool for it is Ansible
 
 ### Difference between declarative and scripting approaches
 
-- Declarative approach: Define the desired state of the infrastructure
-- Scripting approach: Define the steps to achieve the desired state
+- The declarative approach defines the desired state of the infrastructure
+- The scripting approach defines the steps that reach the desired state
 
 ## Antipatterns
 
-ClickOps: The practice of using a click-based interface to perform operations
-tasks, instead of using command-line tools or scripts.
-It is long, unreliable and undocumented
+ClickOps runs operations tasks by clicks in a graphical interface, instead of
+command-line tools or scripts.
+ClickOps is slow, unreliable, and leaves no record
