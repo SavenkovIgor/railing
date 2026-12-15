@@ -29,9 +29,4 @@ Why: the user reads the issue and then reviews the diff. An issue longer than it
 
 ## Dependencies
 
-Record every issue that the issue waits for with the dependency links of the issue tracker. If the tracker has no such links, list the issues in one `## DependsOn` section after the fix. In the section, write one item per issue, with the number and the reason. Keep dependencies out of the problem, the place, and the fix.
-
-✘ `Place: code-cpp.instructions.md. Start after #141: it edits the same file.`
-✔ A tracker link `blocked by #141`, or a `## DependsOn` section with the item `- #141 edits code-cpp.instructions.md`
-
-Why: a tracker link shows the order of the work in the tracker itself, and the section keeps it in one place. A dependency inside a sentence is easy to miss when the user scans the issue.
+Link each issue that this issue waits for with the tracker's dependency links. If the tracker has no such links, list the issues in one `## DependsOn` section after the fix. Give each issue its own item with the number and the reason. Keep dependencies out of the problem, the place, and the fix.
