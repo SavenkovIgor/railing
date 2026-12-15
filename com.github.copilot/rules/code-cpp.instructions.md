@@ -585,6 +585,32 @@ std::vector<uint8_t> readFile(const fs::path& file);
 rng::sort(names);
 ```
 
+### Assertions in tests
+
+Fit each assertion on one line. Compute the inputs and the expected value before the assertion, in local variables named after the scenario they represent.
+
+```cpp
+// BAD
+EXPECT_EQ(parseRange(" 10 - 20 ", Options{.trim = true, .strict = false}),
+          (Range{.begin = 10, .end = 20}));
+
+// GOOD
+const auto paddedRange = " 10 - 20 ";
+const Options lenient{.trim = true, .strict = false};
+const Range expected{.begin = 10, .end = 20};
+EXPECT_EQ(parseRange(paddedRange, lenient), expected);
+```
+
+```cpp
+// BAD
+ASSERT_TRUE(rng::all_of(order.items(),
+                        [](const Item& item) { return item.price() > 0; }));
+
+// GOOD
+const auto hasPrice = [](const Item& item) { return item.price() > 0; };
+ASSERT_TRUE(rng::all_of(order.items(), hasPrice));
+```
+
 ### Unused values
 
 Mark a variable or a parameter that is unused in some builds with `[[maybe_unused]]`, not with `(void)x;`. Drop the name of a parameter that is never used.
