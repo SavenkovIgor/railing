@@ -1,16 +1,13 @@
 # Instructions Files Best Practices
 
-Checks for `*.instructions.md` files. Every check is pass/fail; cite findings by ID.
+Checks for `*.instructions.md` files. Every check is pass/fail. Cite findings by ID.
 
 ## Frontmatter
 
-- FM01 The frontmatter has `applyTo` with a non-empty glob.
+- FM01 The frontmatter has `applyTo` with a non-empty glob, such as `applyTo: '**/*.py'`.
   Why: without `applyTo` the editor does not attach the file on its own, so its rules never apply.
 
-  ✘ `applyTo: ''`
-  ✔ `applyTo: '**/*.py'`
-
-- FM02 The frontmatter has an explicit `name` for discoverability.
+- FM02 The frontmatter has an explicit `name`, so that agents and readers can find the file by it.
 
 ## Content
 
@@ -22,7 +19,7 @@ Checks for `*.instructions.md` files. Every check is pass/fail; cite findings by
   ✔ `Split a function that needs a comment to explain what it does`
 
 - CT02 A rule whose wrong form is easy to produce has an example pair of the wrong and the right
-  form. The pair may be code or text. A rule whose wrong form is not a realistic mistake needs no
+  form. The pair can be code or text. A rule whose wrong form is not a realistic mistake needs no
   example.
   Why: an example raises compliance more than a description of the rule does.
 

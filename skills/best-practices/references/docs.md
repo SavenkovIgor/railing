@@ -1,7 +1,6 @@
 # Documentation Validation
 
-Evaluate documentation files for quality and effectiveness.
-Verify that the documentation is up to date and accurately reflects the current state of the code.
+Check that each documentation file meets the principles below and matches the current state of the code.
 
 ## Evaluation Framework
 
@@ -17,11 +16,11 @@ Verify that the documentation is up to date and accurately reflects the current 
 
 ### Documentation Categories (Diátaxis Framework)
 
-Assess whether the documentation provides adequate coverage across these categories:
+Check that the documentation covers these categories:
 
-1. Tutorials - Help developers learn and get started.
+1. Tutorials - Help new developers learn the project and start work.
    - TU1 Provide step-by-step instructions for new contributors.
-   - TU2 Explain the context and why, as well as how.
+   - TU2 Explain the context and the reasons, not only the steps.
 
 2. How-to Guides - Address specific tasks and goals.
    - HT1 Provide clear instructions for common development tasks.
@@ -29,8 +28,8 @@ Assess whether the documentation provides adequate coverage across these categor
 
 3. Explanation - Provide understanding of concepts and architecture.
    - EX1 Explain the project's structure and design decisions.
-   - EX2 Explain relationships between components.
+   - EX2 Explain the relationships between components.
 
 4. Reference - Provide technical specifications.
    - RF1 Make API documentation clear and complete.
-   - RF2 Document configuration options.
+   - RF2 Document every configuration option.
