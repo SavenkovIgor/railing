@@ -26,7 +26,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
     - `**/*.{cpp,hpp,cppm,ipp,h,cc}`
       - [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md) - coding style in C++
     - `**/*.py`
-      - [code-python.instructions.md](/com.github.copilot/rules/code-python.instructions.md) - coding style in Python
+      - [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md) - coding style in Python
 
 Nesting is a required property of this tree. A new instruction file joins the scope equal to its own. If no such scope exists, the file opens a new scope inside the narrowest scope that contains its own. A file whose scope partly overlaps another scope breaks the nesting.
 
