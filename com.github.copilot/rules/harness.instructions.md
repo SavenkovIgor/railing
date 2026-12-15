@@ -9,17 +9,15 @@ Rules for the harness, the AI context files: `AGENTS.md`, skills, instruction fi
 
 ## Where a rule lives
 
-Each rule lives in one place: the first row of the table that fits it.
+Put each rule in one place: the first item of this list that fits it.
 
-| The rule                                                                         | Place                                                  |
-|----------------------------------------------------------------------------------|--------------------------------------------------------|
-| A compiler flag, a linter, a formatter, or a hook can enforce it                 | The tool, and one line in the instruction file at most |
-| It changes what the writer writes, and a later fix is expensive                  | The instruction file whose `applyTo` covers the file   |
-| It needs its own context or tool limits                                          | An agent                                               |
-| It is a procedure that runs on demand                                            | A skill                                                |
-| Only a check of a change needs it, and the diff alone shows its failure scenario | A quick-mode check of the `review` skill               |
-| Only a check of a change needs it, and a violation has a failure scenario        | A full-mode check of the `review` skill                |
-| Only a check of a ready file needs it: a rare domain or a published standard     | A reference of the `best-practices` skill              |
+1. If a compiler flag, a linter, a formatter, or a hook can enforce the rule, put it in the tool. Add at most one line on it to the instruction file.
+2. If the rule changes what the writer writes and a later fix is expensive, put it in the instruction file whose `applyTo` covers the file.
+3. If the rule needs its own context or tool limits, put it in an agent.
+4. If the rule is a procedure that runs on demand, put it in a skill.
+5. If only a check of a change needs the rule and the diff alone shows its failure scenario, put it in a quick-mode check of the `review` skill.
+6. If only a check of a change needs the rule and a violation has a failure scenario, put it in a full-mode check of the `review` skill.
+7. If only a check of a ready file needs the rule, as in a rare domain or a published standard, put it in a reference of the `best-practices` skill.
 
 A `best-practices` reference holds only what the instruction file for the same files lacks.
 
