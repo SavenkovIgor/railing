@@ -179,8 +179,6 @@ A view is a zero-cost, read-only handle that does not own the data. Pick the fir
 - `std::vector<T>`: `std::span<T>`
 - any other type: `const T&`
 
-A `setObj` row applies only to a member outside the class invariant.
-
 Rules for always-present member (`T` always exists):
 
 | Method            | Semantics                                           |
@@ -200,6 +198,31 @@ Rules for optional member (`std::optional<T>`, may be absent):
 | `setObj(view)`                     | Sets or replaces the value                                   |
 | `takeObj() -> T`                   | Moves out ownership; after the call `hasObj() == false`      |
 | `isFoo() -> bool`                  | `true` if present **and** the value satisfies property *Foo* |
+
+Give a member a setter `setObj(view)` only when no argument value can break the class invariant. This covers a direct break and a break through a pointer or a reference that the member keeps. Change the members of an invariant with one operation that keeps it.
+
+```cpp
+// BAD: setLeft(20) on a rectangle from x = 0 to x = 10 breaks left_ <= right_
+class Rect {
+    int left_ = 0;
+    int right_ = 0;
+public:
+    void setLeft(int left) { left_ = left; }
+    void setRight(int right) { right_ = right; }
+};
+
+// GOOD: one call checks and keeps left_ <= right_
+class Rect {
+    int left_ = 0;
+    int right_ = 0;
+public:
+    void setSpan(int left, int right) {
+        assert(left <= right);
+        left_ = left;
+        right_ = right;
+    }
+};
+```
 
 #### Variable and Path Naming
 
