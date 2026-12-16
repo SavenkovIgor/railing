@@ -499,15 +499,7 @@ struct Point {
 
 ### Structured bindings
 
-Name the parts of a pair or a tuple with a structured binding instead of `.first` and `.second`:
-
-```cpp
-// BAD: the reader has to remember what first and second hold
-for (const auto& item : prices) std::println("{}: {}", item.first, item.second);
-
-// GOOD
-for (const auto& [product, price] : prices) std::println("{}: {}", product, price);
-```
+Name the parts of a pair or a tuple with a structured binding instead of `.first` and `.second`.
 
 ### Absent enum values
 
@@ -614,17 +606,6 @@ ASSERT_TRUE(rng::all_of(order.items(), hasPrice));
 
 Mark a variable or a parameter that is unused in some builds with `[[maybe_unused]]`, not with `(void)x;`. Drop the name of a parameter that is never used.
 
-```cpp
-// BAD
-const bool removed = ids.erase(id) == 1;
-(void)removed;
-assert(removed);
-
-// GOOD: the declaration says the variable is unused in release builds
-[[maybe_unused]] const bool removed = ids.erase(id) == 1;
-assert(removed);
-```
-
 ### `switch` over a closed enum
 
 A `switch` over a closed enum (one whose values your code defines, not a value read from outside) lists every enumerator and has no `default:`, so adding an enumerator makes the compiler report every `switch` that misses it.
@@ -682,12 +663,3 @@ public:
 Write an `#include` path from an include directory, never with `../`: a header of another target through its public include directory, a private header of the same target by a path from the target directory.
 
 Why: a `../` path breaks when the including file moves, and it reaches into another component without linking to it, so the dependency is invisible in the build.
-
-```cpp
-// BAD
-#include "../../core/parser.hpp"
-
-// GOOD
-#include <core/parser.hpp>
-#include "detail/lexer.hpp"
-```
