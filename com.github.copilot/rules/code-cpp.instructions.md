@@ -176,7 +176,7 @@ A view is a zero-cost, read-only handle that does not own the data. Pick the fir
 
 - `int` and other trivially copyable types up to `sizeof(void*)`: a plain copy
 - `std::string`: `std::string_view`
-- `std::vector<T>`: `std::span<T>`
+- `std::vector<T>`: `std::span<const T>`
 - any other type: `const T&`
 
 Rules for always-present member (`T` always exists):
