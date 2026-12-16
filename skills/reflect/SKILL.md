@@ -40,11 +40,12 @@ Open a link only when its file is missing from the context.
 1. Get the reviewed sessions and the skipped proposals as [Journal](#journal) describes.
 2. Select the sessions as [Scope of the review](#scope-of-the-review) describes.
 3. Assess each session as [Session assessment](#session-assessment) describes.
-4. Look for problems in the failed sessions only: [Cases to look for](#cases-to-look-for),
+4. Rank the sessions by duration as [Session duration](#session-duration) describes.
+5. Look for problems in the failed sessions and the 3 longest sessions only: [Cases to look for](#cases-to-look-for),
    [Possible points to focus](#possible-points-to-focus), and
    [Context management](#context-management).
-5. Propose fixes and cuts as [Proposals](#proposals) describes.
-6. Append the entry of this run as [Journal](#journal) describes.
+6. Propose fixes and cuts as [Proposals](#proposals) describes.
+7. Append the entry of this run as [Journal](#journal) describes.
 
 ## Journal
 
@@ -119,10 +120,22 @@ Give the reason in 1-3 sentences that name the failed criteria and the step.
 When more than 5 sessions are in scope, split them into groups of at most 5.
 Start one sub-agent per group, all in one round of parallel calls.
 Give each sub-agent its session IDs, this section, and [Cases to look for](#cases-to-look-for).
-Each sub-agent returns, per session, the failed criteria with the reason,
+Each sub-agent returns, per session, the duration, the failed criteria with the reason,
 the evidence for each problem, and the rule files the session had in its context.
 It returns no transcripts. Write the proposals yourself from these results.
 If you cannot start sub-agents, assess the sessions one by one yourself.
+
+## Session duration
+
+Measure each session from its first to its last message, by the send time of each message.
+For a session without send times, estimate the duration from the text of the agent answers and tool calls.
+Count about 4 characters per token and 50 tokens per second, and mark the duration as estimated.
+After the summary line, print the 3 longest sessions with their durations.
+
+For each of the 3, find why it took so long, even if it passed every criterion.
+Read the turns around the longest gaps between messages.
+Name the cause in 1-3 sentences, such as a repeated step, a slow tool, a wait for the user, or an idle session.
+A cause other than an idle session is evidence for a proposal, as a failed criterion is.
 
 ## Cases to look for
 
@@ -193,7 +206,7 @@ Notes for the proposals:
 
 ## Proposals
 
-- Propose 4 fixes, ranked by importance. Base each one on a failed session.
+- Propose 4 fixes, ranked by importance. Base each one on a failed session or a cause of a long session.
 - At least one proposal changes a skill (`SKILL.md`),
   and at least one changes an instruction file (`*.instructions.md`, `AGENTS.md`).
 - When the failed sessions give no evidence for one of these two kinds,
