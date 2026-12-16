@@ -44,6 +44,7 @@ unchanged.
      parallel calls. Give each sub-agent the target, the intent, its section, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
      only
+   - Start the [Gilfoyle](#gilfoyle) section in the same round, as that agent by name
    - Run each section with `Runner: main agent` yourself
    - If you cannot start sub-agents, run the sections one by one yourself
 4. Merge the results into one report
@@ -139,6 +140,15 @@ write `Tools: none found`.
 - Take a skill when its name or description says it reviews code or changes and its scope covers
   the target
 - Skip `review` itself, and skip any skill that invokes `review`: it would loop
+
+### Gilfoyle
+
+- Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
+- Runner: the `Gilfoyle` agent
+
+Give the agent the target and the intent. Turn each technical point of its answer into a finding
+by the [Findings](#findings) rules, with the prefix `Gilfoyle`. Write the fix yourself when the
+answer gives none.
 
 ### Standards
 
