@@ -31,8 +31,9 @@ unchanged.
 1. Pick the target from what the user said
    - A file the user names: review that file as a whole, with no diff
    - Uncommitted changes: review `git diff HEAD` plus untracked files from `git status`
-   - The branch: find the default branch with `git remote show origin | grep HEAD`
-     (the line reads `HEAD branch: <name>`), then review `git diff origin/<name>...HEAD`
+   - The branch: find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`,
+     which prints `origin/<name>`. If it fails, read the `HEAD branch:` line of
+     `git remote show origin`. Then review `git diff origin/<name>...HEAD`
    - If the request fits none of these, ask which one. Do not pick a target yourself
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
