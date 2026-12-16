@@ -146,6 +146,9 @@ write `Tools: none found`.
 - Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: the `Gilfoyle` agent
 
+The hash is a coin toss: the section runs in about a third of reviews on purpose. When it does
+not run, skip it in silence and do not list it under `Not checked`.
+
 Give the agent the target and the intent. Turn each technical point of its answer into a finding
 by the [Findings](#findings) rules, with the prefix `Gilfoyle`. Write the fix yourself when the
 answer gives none.
