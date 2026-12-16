@@ -76,8 +76,9 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
 - Link every statement about specific code: `[Symbol](path/from/repo/root#L42)`
 - State only what you read in the code. Prefix an inference with `Assumption:`
 - Explain intent, contracts, and non-obvious behavior. Do not retell code line by line
-- Keep a block of source code to 15 lines at most, with only the lines the text discusses. Link
-  to longer code
+- Show non-obvious logic as pseudocode in a `text` fence, with a link to the code
+- Quote source code only when the exact lines matter. Keep a block to 15 lines at most, with only
+  the lines the text discusses. Link to longer code
 
 ## Diagrams
 
