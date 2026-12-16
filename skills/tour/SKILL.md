@@ -85,6 +85,8 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
 - Write Mermaid in a `mermaid` fence
 - Use `flowchart` for structure, `sequenceDiagram` for flows over time, and `stateDiagram-v2`
   for lifecycle
+- Show a nested call chain inside one process as an indented call tree in a `text` fence, one
+  function per line. Put it next to the numbered steps of `Flow`
 - Use `classDiagram` in a drill whose structure comes from types: inheritance, composition, or
   ownership. Draw ownership as `*--` and a reference without ownership as `-->`
 - In a class, show only the members that the text discusses
