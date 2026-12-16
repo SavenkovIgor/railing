@@ -104,6 +104,10 @@ When this skill runs from another directory, use the path of `journal.py` next t
 
 ## Session assessment
 
+Before the assessment, read the [No AI Slop manifesto](https://www.slopmanifesto.com/).
+Apply its principles to the criteria below and to the proposals.
+If the page does not open, continue without it and say so in the summary line.
+
 Check each session against 4 criteria. A session fails when it fails at least one.
 Give the reason in 1-3 sentences that name the failed criteria and the step.
 
