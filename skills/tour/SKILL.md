@@ -76,14 +76,17 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
 - Link every statement about specific code: `[Symbol](path/from/repo/root#L42)`
 - State only what you read in the code. Prefix an inference with `Assumption:`
 - Explain intent, contracts, and non-obvious behavior. Do not retell code line by line
-- Keep a block of source code to 15 lines at most, with only the lines the text discusses. Link
-  to longer code
+- Show non-obvious logic as pseudocode in a `text` fence, with a link to the code
+- Quote source code only when the exact lines matter. Keep a block to 15 lines at most, with only
+  the lines the text discusses. Link to longer code
 
 ## Diagrams
 
 - Write Mermaid in a `mermaid` fence
 - Use `flowchart` for structure, `sequenceDiagram` for flows over time, and `stateDiagram-v2`
   for lifecycle
+- Show a nested call chain inside one process as an indented call tree in a `text` fence, one
+  function per line. Put it next to the numbered steps of `Flow`
 - Use `classDiagram` in a drill whose structure comes from types: inheritance, composition, or
   ownership. Draw ownership as `*--` and a reference without ownership as `-->`
 - In a class, show only the members that the text discusses
