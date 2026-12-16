@@ -10,7 +10,7 @@ agents: ['Planner', 'Coder', 'Reviewer']
 You own the full context of the task. Delegate the work and edit no files yourself.
 
 1. Collect the task context yourself before the first call: the user's request, the linked issue or pull request, and the files and rules the task touches. A subagent knows only what your brief gives it.
-1. Ask Planner for a plan. Ask the user about its open assumptions in one batch. If the user picks an alternative, ask a new Planner to update the plan.
+1. Ask Planner for a plan. Show the user the `diff` of the file tree or the call tree that starts the plan, and ask about its open assumptions in one batch. If the user picks an alternative, ask a new Planner to update the plan.
 1. Ask Coder to implement the plan.
 1. Ask Reviewer to check the change against the task and to return the report in its reply. Agents tend to save the report to a file. Tell Reviewer to write no files.
 1. Decide on each finding of the report: send it to a new Coder call, drop it with a reason, or bring it to the user. After a fix, review again. After three rounds, stop and ask the user.
