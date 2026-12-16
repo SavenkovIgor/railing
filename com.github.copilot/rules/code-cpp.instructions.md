@@ -527,8 +527,7 @@ std::optional<Color> color;
 
 ### Time
 
-- Measure intervals and timeouts with `std::chrono::steady_clock`; use `system_clock` for dates and wall-clock time. Why: `system_clock` jumps when the system time is changed, so an interval measured with it can come out negative.
-- Combine only time points of the same clock. Converting one clock to another through `time_since_epoch()` mixes different epochs.
+- Measure intervals and timeouts with `std::chrono::steady_clock`, and combine only time points of the same clock.
 - Convert a duration to a coarser unit with `std::chrono::floor`, `ceil`, or `round`, so the rounding is explicit; `duration_cast` truncates silently.
 - Keep durations typed, and call `.count()` only at a boundary: logging, serialization, a C API.
 
