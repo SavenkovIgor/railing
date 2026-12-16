@@ -31,8 +31,9 @@ unchanged.
 1. Pick the target from what the user said
    - A file the user names: review that file as a whole, with no diff
    - Uncommitted changes: review `git diff HEAD` plus untracked files from `git status`
-   - The branch: find the default branch with `git remote show origin | grep HEAD`
-     (the line reads `HEAD branch: <name>`), then review `git diff origin/<name>...HEAD`
+   - The branch: find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`,
+     which prints `origin/<name>`. If it fails, read the `HEAD branch:` line of
+     `git remote show origin`. Then review `git diff origin/<name>...HEAD`
    - If the request fits none of these, ask which one. Do not pick a target yourself
 2. Find the intent of a change: PR description, linked issue, commit messages, or the user's words
    - For a file, the intent is the user's request
@@ -43,6 +44,7 @@ unchanged.
      parallel calls. Give each sub-agent the target, the intent, its section, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
      only
+   - Start the [Gilfoyle](#gilfoyle) section in the same round, as that agent by name
    - Run each section with `Runner: main agent` yourself
    - If you cannot start sub-agents, run the sections one by one yourself
 4. Merge the results into one report
@@ -138,6 +140,18 @@ write `Tools: none found`.
 - Take a skill when its name or description says it reviews code or changes and its scope covers
   the target
 - Skip `review` itself, and skip any skill that invokes `review`: it would loop
+
+### Gilfoyle
+
+- Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
+- Runner: the `Gilfoyle` agent
+
+The hash is a coin toss: the section runs in about a third of reviews on purpose. When it does
+not run, skip it in silence and do not list it under `Not checked`.
+
+Give the agent the target and the intent. Turn each technical point of its answer into a finding
+by the [Findings](#findings) rules, with the prefix `Gilfoyle`. Write the fix yourself when the
+answer gives none.
 
 ### Standards
 
