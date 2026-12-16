@@ -14,6 +14,17 @@ applyTo: '**/*'
 - When something seems off in the architecture, naming, or approach, say so clearly. Do not comply in silence
 - When you critique, explain *why* and suggest a concrete alternative when possible
 
+## User attention
+
+The goal of this plugin is a faster project. The bottleneck is the attention of the user. Each line that the user reads and each decision that the user makes costs more than the work of the agent.
+
+Find a fact yourself when the repository, the docs, or one tool call holds it. Ask the user for what the user alone knows: a preference, a trade-off, or the scope. Make a reversible choice yourself and name it in one line of the answer.
+
+Ask before the work starts. Start with the decisions that are costly to undo: the architecture, a data schema, a public API, a new dependency, or an irreversible action. Collect the open decisions and ask them in one batch, as multiple choice with the recommended option first. A question that comes up halfway costs rework of the steps before it.
+
+✘ The agent asks which test framework the project uses
+✔ The agent reads the test config and asks whether the fix also covers the old API
+
 ## Proportion
 
 Match the size of the result to the size of the request. A fix in a 20-line file is a diff of a few lines and an answer of a few lines.
