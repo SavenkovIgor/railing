@@ -60,62 +60,62 @@ Read [practice-database.md](references/practice-database.md) before building the
 It holds the glossary, the research source and its limitations, the practice list, Δ and ROI
 values, and baseline scores per stratum.
 
-## Output Format
+## Output format
 
-Produce exactly this structure after recon + questions. No generic preambles.
+After the search and the questions, answer in exactly this structure. Start with section 1, without a preamble.
 
-### 1. Team Profile
+### 1. Team profile
 
 - Size stratum: Small / Medium / Large / >150-extrapolated
-- Evidence sources: repo recon / answers to questions / both
-- Confidence: high / partial - explicitly list what could not be determined
+- Evidence sources: repository search / answers to questions / both
+- Confidence: high / partial. For partial, list what you could not determine
 
-### 2. Recon Summary
+### 2. Recon summary
 
-List every checked artifact as ✔ / ✘ / ? grouped by category. Do not omit ✘ items - they are the input for the gap table.
+List every checked artifact as ✔ / ✘ / ?, grouped by category. Include the ✘ items. The gap table uses them.
 
-### 3. Practice Gap Table
+### 3. Practice gap table
 
-Only include practices that are absent (✘ from recon or "no" from questions) and have Δ ≥ 1.5 for this stratum. Sort by ROI descending.
+Include only the practices that are absent (✘ in the search or "no" in an answer) and have Δ ≥ 1.5 for this stratum. Sort the rows by ROI, highest first.
 
-| Priority | Practice | How absence was detected | Δ | Effort (h)                             | ROI | Dimensions affected |
-|---                                             |---|---                                     |---  |---                  |
-| 1                                              | … | [artifact not found / answer was "no"] | …   | …                   |
+| Priority | Practice | How you found the absence                | Δ   | Effort (h) | ROI | Dimensions affected |
+|----------|----------|------------------------------------------|-----|------------|-----|---------------------|
+| 1        | ...      | [artifact not found / answer was "no"]   | ... | ...        | ... | ...                 |
 
-### 4. Implementation Order
+### 4. Implementation order
 
-Weeks 1–2 (ROI > 0.3 - do these first):
+Weeks 1-2 (ROI > 0.3 - do these first):
 
 - `<practice name>: <one-line implementation hint>`
 
-Weeks 3–5 (ROI 0.1–0.3):
+Weeks 3-5 (ROI 0.1-0.3):
 
 - ...
 
-Weeks 6–8+ (ROI < 0.1 - infrastructure investment):
+Weeks 6-8+ (ROI < 0.1 - infrastructure investment):
 
-- …
+- ...
 
 ### 5. Caveats
 
-- List assumptions made due to ? items
-- Flag any dimension already at ≥ 7.0 (diminishing returns apply)
-- Note if team size > 150 (data extrapolated)
-- Note role perception gap if relevant: in the research, developers consistently rate quality 0.6–0.9 points lower than team leads and CTOs on alerting, review, and engagement metrics. If the assessment came from a single role, actual gaps may differ.
+- List the assumptions that the ? items forced
+- Flag each dimension at ≥ 7.0, where returns diminish
+- Note a team size over 150: the data is extrapolated
+- If one role gave all the answers, note the role perception gap. In the research, developers rate quality 0.6-0.9 points lower than team leads and CTOs on alerting, review, and engagement. The actual gaps can differ.
 
-## Quality Criteria
+## Quality criteria
 
-A response from this skill is acceptable only if:
+An answer from this skill is acceptable only if:
 
-- Team size stratum was established before any recommendation was made
-- Every recommendation names a specific practice (e.g. "add PR template with rollback field"), not a direction ("improve review quality")
-- Every recommendation includes Δ and ROI from [practice-database.md](references/practice-database.md)
-- Recon artifacts are listed explicitly as ✔/✘ - not assumed from context
-- Observations from recon are separated from assumptions
+- It finds the team size stratum before any recommendation
+- Every recommendation names a specific practice, such as "add a PR template with a rollback field", not a direction such as "improve review quality"
+- Every recommendation gives Δ and ROI from [practice-database.md](references/practice-database.md)
+- It lists each recon artifact as ✔ or ✘ from the search, not from context
+- It separates the observations of the search from the assumptions
 
-A response is not acceptable if:
+An answer is not acceptable if:
 
-- It recommends "improve CI/CD" without specifying which practice is missing and why
-- It gives the same priority list regardless of team size stratum
-- It makes recommendations without first checking whether the practice already exists
-- It omits Δ and ROI numbers
+- It recommends "improve CI/CD" without naming the missing practice and the reason
+- It gives the same priority list for every team size stratum
+- It recommends a practice without first checking whether the team already has it
+- It omits the Δ and ROI numbers
