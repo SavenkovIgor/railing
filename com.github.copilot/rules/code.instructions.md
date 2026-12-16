@@ -28,11 +28,10 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 
 ## 1. Think Before Coding
 
-Don't assume. Don't hide confusion. Surface tradeoffs.
+Surface assumptions and tradeoffs.
 
 Before you implement:
-- State your assumptions explicitly. If something is unclear, stop, name it, and ask
-- If multiple interpretations exist, present them - don't pick silently
+- State your assumptions explicitly
 - If a simpler approach exists, say so. Object when you have a reason
 - Question the requirement itself: sometimes the best version of a task is to skip it. Say so when it is
 
