@@ -172,27 +172,14 @@ void moveFile(string_view source, string_view destination, bool overwrite = fals
 
 #### Member Accessor Naming
 
-Standard naming pattern for class member accessors.
+A view is a zero-cost, read-only handle that does not own the data. Pick the first view that fits the type of the member:
+
+- `int` and other trivially copyable types up to `sizeof(void*)`: a plain copy
+- `std::string`: `std::string_view`
+- `std::vector<T>`: `std::span<T>`
+- any other type: `const T&`
+
 A `setObj` row applies only to a member outside the class invariant.
-The general idea is to provide a cheap way to access the member value without
-forcing an allocation or copy, while still allowing for an explicit owning copy when needed.
-
-Lets assume that:
-
-View - is a zero-cost, read-only handle that does not own the data:
-
-- plain copy of a trivially-copyable small type (`sizeof(T) <= sizeof(void*)`) - cheaper than a reference
-- `std::string_view`, `std::span<T>` - non-owning slice of a sequence
-- `const T&` - reference to a complex object
-
-The View examples are priority-ordered from preferable API to less preferable.
-The exact result depends on the type of the member and the expected usage patterns.
-So, it should look like this:
-
-- `int` -> plain copy
-- `std::string` -> `std::string_view`
-- `std::vector<T>` -> `std::span<T>`
-- `complex objects` -> `const T&`
 
 Rules for always-present member (`T` always exists):
 
@@ -213,54 +200,6 @@ Rules for optional member (`std::optional<T>`, may be absent):
 | `setObj(view)`                     | Sets or replaces the value                                   |
 | `takeObj() -> T`                   | Moves out ownership; after the call `hasObj() == false`      |
 | `isFoo() -> bool`                  | `true` if present **and** the value satisfies property *Foo* |
-
-```cpp
-class Document {
-    std::string title_;                  // always exists
-    std::optional<Metadata> metadata_;   // may be absent
-
-public:
-    // --- title (always present) ---
-
-    // Cheap access - returns string_view (no allocation)
-    string_view title() const { return title_; }
-
-    // Owning copy of a non-trivial type - signals allocation cost
-    std::string getTitle() const { return title_; }
-
-    // Setter
-    void setTitle(string_view t) { title_ = t; }
-
-    // Property check
-    bool isCapitalized() const { return !title_.empty() && std::isupper(static_cast<unsigned char>(title_[0])); }
-
-    // --- metadata (optional) ---
-
-    // Existence check - meaningful only for optional fields
-    bool hasMetadata() const { return metadata_.has_value(); }
-
-    // Cheap access - returns optional ref so caller decides how to handle absence
-    const std::optional<Metadata>& metadata() const { return metadata_; }
-
-    // Owning copy of a non-trivial type
-    Metadata getMetadata() const {
-        assert(metadata_.has_value());  // Precondition: metadata must be present
-        return metadata_.value();
-    }
-
-    // Setter
-    void setMetadata(const Metadata& m) { metadata_ = m; }
-
-    // Move out - caller takes ownership, field becomes empty
-    Metadata takeMetadata() {
-        assert(metadata_.has_value());  // Precondition: metadata must be present
-        return std::exchange(metadata_, std::nullopt).value();
-    }
-
-    // Property check - implies existence for optional fields
-    bool isReadOnly() const { return hasMetadata() && metadata_->readOnly; }
-};
-```
 
 #### Variable and Path Naming
 
