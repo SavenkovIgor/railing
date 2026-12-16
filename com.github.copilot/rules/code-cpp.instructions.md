@@ -172,27 +172,12 @@ void moveFile(string_view source, string_view destination, bool overwrite = fals
 
 #### Member Accessor Naming
 
-Standard naming pattern for class member accessors.
-A `setObj` row applies only to a member outside the class invariant.
-The general idea is to provide a cheap way to access the member value without
-forcing an allocation or copy, while still allowing for an explicit owning copy when needed.
+A view is a zero-cost, read-only handle that does not own the data. Pick the first view that fits the type of the member:
 
-Lets assume that:
-
-View - is a zero-cost, read-only handle that does not own the data:
-
-- plain copy of a trivially-copyable small type (`sizeof(T) <= sizeof(void*)`) - cheaper than a reference
-- `std::string_view`, `std::span<T>` - non-owning slice of a sequence
-- `const T&` - reference to a complex object
-
-The View examples are priority-ordered from preferable API to less preferable.
-The exact result depends on the type of the member and the expected usage patterns.
-So, it should look like this:
-
-- `int` -> plain copy
-- `std::string` -> `std::string_view`
-- `std::vector<T>` -> `std::span<T>`
-- `complex objects` -> `const T&`
+- `int` and other trivially copyable types up to `sizeof(void*)`: a plain copy
+- `std::string`: `std::string_view`
+- `std::vector<T>`: `std::span<const T>`
+- any other type: `const T&`
 
 Rules for always-present member (`T` always exists):
 
@@ -214,51 +199,28 @@ Rules for optional member (`std::optional<T>`, may be absent):
 | `takeObj() -> T`                   | Moves out ownership; after the call `hasObj() == false`      |
 | `isFoo() -> bool`                  | `true` if present **and** the value satisfies property *Foo* |
 
+Give a member a setter `setObj(view)` only when no argument value can break the class invariant. This covers a direct break and a break through a pointer or a reference that the member keeps. Change the members of an invariant with one operation that keeps it.
+
 ```cpp
-class Document {
-    std::string title_;                  // always exists
-    std::optional<Metadata> metadata_;   // may be absent
-
+// BAD: setLeft(20) on a rectangle from x = 0 to x = 10 breaks left_ <= right_
+class Rect {
+    int left_ = 0;
+    int right_ = 0;
 public:
-    // --- title (always present) ---
+    void setLeft(int left) { left_ = left; }
+    void setRight(int right) { right_ = right; }
+};
 
-    // Cheap access - returns string_view (no allocation)
-    string_view title() const { return title_; }
-
-    // Owning copy of a non-trivial type - signals allocation cost
-    std::string getTitle() const { return title_; }
-
-    // Setter
-    void setTitle(string_view t) { title_ = t; }
-
-    // Property check
-    bool isCapitalized() const { return !title_.empty() && std::isupper(static_cast<unsigned char>(title_[0])); }
-
-    // --- metadata (optional) ---
-
-    // Existence check - meaningful only for optional fields
-    bool hasMetadata() const { return metadata_.has_value(); }
-
-    // Cheap access - returns optional ref so caller decides how to handle absence
-    const std::optional<Metadata>& metadata() const { return metadata_; }
-
-    // Owning copy of a non-trivial type
-    Metadata getMetadata() const {
-        assert(metadata_.has_value());  // Precondition: metadata must be present
-        return metadata_.value();
+// GOOD: one call checks and keeps left_ <= right_
+class Rect {
+    int left_ = 0;
+    int right_ = 0;
+public:
+    void setSpan(int left, int right) {
+        assert(left <= right);
+        left_ = left;
+        right_ = right;
     }
-
-    // Setter
-    void setMetadata(const Metadata& m) { metadata_ = m; }
-
-    // Move out - caller takes ownership, field becomes empty
-    Metadata takeMetadata() {
-        assert(metadata_.has_value());  // Precondition: metadata must be present
-        return std::exchange(metadata_, std::nullopt).value();
-    }
-
-    // Property check - implies existence for optional fields
-    bool isReadOnly() const { return hasMetadata() && metadata_->readOnly; }
 };
 ```
 
