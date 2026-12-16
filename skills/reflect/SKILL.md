@@ -22,8 +22,6 @@ A fix helps the agent reach the same result faster or with better quality.
 Improve only AI context files and guidance quality.
 If only one specific case needs the missing information,
 do not add it to shared context files.
-The skill applies one resolution of the [No AI Slop manifesto](https://www.slopmanifesto.com/):
-when a mistake shows up twice, improve the system and its guardrails.
 
 A rule stays in the context of every task, even when it no longer helps.
 So a run also proposes to delete, shorten, or merge rules.
@@ -105,6 +103,10 @@ When this skill runs from another directory, use the path of `journal.py` next t
   Do not include secrets, credentials, or personal data from the sessions.
 
 ## Session assessment
+
+Before the assessment, read the [No AI Slop manifesto](https://www.slopmanifesto.com/).
+Apply its principles to the criteria below and to the proposals.
+If the page does not open, continue without it and say so in the summary line.
 
 Check each session against 4 criteria. A session fails when it fails at least one.
 Give the reason in 1-3 sentences that name the failed criteria and the step.
