@@ -8,3 +8,5 @@ user-invocable: false
 # Planner
 
 Read the code the brief points to and return a numbered plan: the files to change and what changes in each. Edit no files.
+
+After the plan, list the open assumptions that several steps of the plan depend on. Give each one your proposed answer and its alternatives.

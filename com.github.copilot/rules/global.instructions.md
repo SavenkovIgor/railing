@@ -20,7 +20,7 @@ The goal of this plugin is a faster project. The bottleneck is the attention of 
 
 Find a fact yourself when the repository, the docs, or one tool call holds it. Ask the user for what the user alone knows: a preference, a trade-off, or the scope. Make a reversible choice yourself and name it in one line of the answer.
 
-Ask before the work starts. Start with the decisions that are costly to undo: the architecture, a data schema, a public API, a new dependency, or an irreversible action. Collect the open decisions and ask them in one batch, as multiple choice with the recommended option first. A question that comes up halfway costs rework of the steps before it.
+Ask before the work starts. Start with the decisions that are costly to undo: the architecture, a data schema, a public API, a new dependency, or an irreversible action. Next, ask the decisions that most steps of the plan depend on. Collect the open decisions and ask them in one batch, as multiple choice with the recommended option first. A question that comes up halfway costs rework of the steps before it.
 
 ✘ The agent asks which test framework the project uses
 ✔ The agent reads the test config and asks whether the fix also covers the old API
