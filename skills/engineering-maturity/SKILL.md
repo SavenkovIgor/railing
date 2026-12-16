@@ -1,7 +1,7 @@
 ---
 name: engineering-maturity
 description: >-
-    You should use this skill when a team asks which engineering practices are missing and in
+    Use this skill when a team asks which engineering practices are missing and in
     what order to adopt them (maturity assessment, practice gap analysis, "what should we
     improve first?"). Do not use it for bug fixes, code review, or architecture decisions.
 ---
@@ -14,50 +14,45 @@ Do not give generic advice like "improve CI/CD".
 
 ## Procedure
 
-### Step 0: Establish Team Size Stratum
+### Step 1: Find the team size stratum
 
-**Do this before anything else. Without stratum, all recommendations are unreliable.**
+Do this first. Every recommendation depends on the stratum.
 
 Ask: "How many engineers are on this team (including QA, DevOps, and embedded SRE)?"
 
-Classify as:
+Classify the team:
 
 - Small: ≤10
-- Medium: 11–50
-- Large: 51–150
-- >150: Note that the source research excluded these teams (sample too small). Recommendations will be extrapolated - state this explicitly.
+- Medium: 11-50
+- Large: 51-150
+- More than 150: the research excluded these teams because the sample was too small. State in the answer that the recommendations are extrapolated.
 
-### Phase 1: Repo reconnaissance
+### Step 2: Search the repository
 
 Search the repository for each artifact. Record each as ✔ present / ✘ absent / ? unclear.
-Do not assume. If a file is not found, mark ✘.
+If you do not find a file, mark it ✘.
 
 Read [recon-checklist.md](references/recon-checklist.md) for the artifacts to search for.
 
-### Phase 2: Targeted questions
+### Step 3: Ask targeted questions
 
-Ask **only** for items that recon marked ✘ or ? and that have Δ ≥ 2.0 for the team's stratum.
-Keep questions binary or single-choice. Do not ask open-ended questions.
+Ask only about items that recon marked ✘ or ? and that have Δ ≥ 2.0 for the team's stratum.
+Ask yes-no or single-choice questions.
 
-Always ask (cannot be inferred from repo):
+Always ask these questions. The repository does not answer them:
 
-1. How many engineers are on the team? *(if not yet established)*
+1. If step 1 did not settle it: how many engineers are on the team?
 2. Does each release have a single named owner (DRI) who is responsible end-to-end?
 3. Are secrets stored in a centralized secrets manager (Vault, AWS Secrets Manager, GCP Secret Manager) - not in `.env` files or config repos?
 4. When a test fails in CI, does it block the merge, or can developers override and merge anyway?
 5. Are your CI/CD pipelines based on a shared template, or does each service maintain its own independently?
 
-Ask only if no onboarding guide was found in recon:
-6. Does a written onboarding guide exist outside the repo (Confluence, Notion, internal wiki)?
+Ask each question below only if the search did not find the artifact before the colon:
 
-Ask only if no ADR directory was found:
-7. Are significant technical decisions documented anywhere (ADRs, RFCs, decision logs - even informal)?
-
-Ask only if no SLO/SLI files were found:
-8. Are SLIs and SLOs defined for any key user-facing flows (availability, latency)?
-
-Ask only if no rollback docs were found:
-9. Have you ever deliberately rehearsed a rollback (rolled back a real release to verify the procedure works)?
+6. Onboarding guide: does a written onboarding guide exist outside the repository, such as in a wiki?
+7. ADR directory: does the team record significant technical decisions anywhere, such as in ADRs, RFCs, or informal decision logs?
+8. SLO or SLI files: are SLIs and SLOs defined for key user-facing flows, such as availability and latency?
+9. Rollback docs: have you ever rolled back a real release to rehearse the procedure?
 
 ## Practice data
 
