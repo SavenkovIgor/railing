@@ -124,7 +124,8 @@ If you cannot start sub-agents, assess the sessions one by one yourself.
 ## Session duration
 
 Measure each session from its first to its last message, by the send time of each message.
-Leave a session without send times out of the ranking and name it in the report.
+For a session without send times, estimate the duration from the text of the agent answers and tool calls.
+Count about 4 characters per token and 50 tokens per second, and mark the duration as estimated.
 After the summary line, print the 3 longest sessions with their durations.
 
 For each of the 3, find why it took so long, even if it passed every criterion.
