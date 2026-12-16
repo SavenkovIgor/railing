@@ -47,7 +47,7 @@ Always ask these questions. The repository does not answer them:
 4. When a test fails in CI, does it block the merge, or can developers override and merge anyway?
 5. Are your CI/CD pipelines based on a shared template, or does each service maintain its own independently?
 
-Ask each question below only if the search did not find the artifact before the colon:
+Ask each question below only if recon did not find the artifact before the colon:
 
 6. Onboarding guide: does a written onboarding guide exist outside the repository, such as in a wiki?
 7. ADR directory: does the team record significant technical decisions anywhere, such as in ADRs, RFCs, or informal decision logs?
@@ -62,12 +62,12 @@ values, and baseline scores per stratum.
 
 ## Output format
 
-After the search and the questions, answer in exactly this structure. Start with section 1, without a preamble.
+After recon and the questions, answer in exactly this structure. Start with section 1, without a preamble.
 
 ### 1. Team profile
 
 - Size stratum: Small / Medium / Large / >150-extrapolated
-- Evidence sources: repository search / answers to questions / both
+- Evidence sources: repo recon / answers to questions / both
 - Confidence: high / partial. For partial, list what you could not determine
 
 ### 2. Recon summary
@@ -76,7 +76,7 @@ List every checked artifact as ✔ / ✘ / ?, grouped by category. Include the �
 
 ### 3. Practice gap table
 
-Include only the practices that are absent (✘ in the search or "no" in an answer) and have Δ ≥ 1.5 for this stratum. Sort the rows by ROI, highest first.
+Include only the practices that are absent (✘ in recon or "no" in an answer) and have Δ ≥ 1.5 for this stratum. Sort the rows by ROI, highest first.
 
 | Priority | Practice | How you found the absence                | Δ   | Effort (h) | ROI | Dimensions affected |
 |----------|----------|------------------------------------------|-----|------------|-----|---------------------|
@@ -110,8 +110,8 @@ An answer from this skill is acceptable only if:
 - It finds the team size stratum before any recommendation
 - Every recommendation names a specific practice, such as "add a PR template with a rollback field", not a direction such as "improve review quality"
 - Every recommendation gives Δ and ROI from [practice-database.md](references/practice-database.md)
-- It lists each recon artifact as ✔ or ✘ from the search, not from context
-- It separates the observations of the search from the assumptions
+- It lists each recon artifact as ✔ or ✘ from recon, not from context
+- It separates the recon observations from the assumptions
 
 An answer is not acceptable if:
 
