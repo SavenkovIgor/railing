@@ -28,11 +28,10 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 
 ## 1. Think Before Coding
 
-Don't assume. Don't hide confusion. Surface tradeoffs.
+Surface assumptions and tradeoffs.
 
 Before you implement:
-- State your assumptions explicitly. If something is unclear, stop, name it, and ask
-- If multiple interpretations exist, present them - don't pick silently
+- State your assumptions explicitly
 - If a simpler approach exists, say so. Object when you have a reason
 - Question the requirement itself: sometimes the best version of a task is to skip it. Say so when it is
 
@@ -56,8 +55,6 @@ Additional constraints:
 - No error handling for impossible scenarios
 - Prefer deleting over adding: if the removal of a branch, a flag, or a special case solves the problem, remove it instead of adding code. This covers only the code that your change touches. §3 governs unrelated code
 - If you write 200 lines and it could be 50, rewrite it
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify
 
 ## 3. Surgical Changes, Engineering Proposals
 
@@ -93,7 +90,6 @@ For multi-step tasks, state a brief plan:
 ```
 
 Clear success criteria let you loop without help. You can still ask questions when you are stuck.
-Keep a clear definition of "done" in mind as you work
 
 ## 5. Surface conflicts between approaches
 
