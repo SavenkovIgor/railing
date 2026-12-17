@@ -1,16 +1,22 @@
 # Best Practices: CMake Project Config
 
-## Rule of thumb: what goes where
+## Config layers
 
-| Question                                          | Where                    |
-| ------------------------------------------------- | ------------------------ |
-| What we build and by what rules                   | CMakeLists               |
-| With what and where we build (shared recipes)     | CMakePresets.json        |
-| With what and where we build (personal overrides) | CMakeUserPresets.json    |
-| Where the toolchain is and how it works           | Toolchain file           |
-| Reusable logic, conditional branches              | In-project CMake modules |
-| Where things are installed on the user's machine  | Environment vars         |
-| Which dependencies and how to build them          | Conan profile            |
+Put each setting into the first layer whose question it answers. A policy
+is a project decision that does not depend on who builds or where, such as
+the warning set or the C++ standard: it goes into `CMakeLists.txt`.
+Plumbing depends on the machine or the invocation, such as paths, compiler
+names, and output directories: it goes into a preset.
+
+| Question                                          | Where                   | Owner                              |
+| ------------------------------------------------- | ----------------------- | ---------------------------------- |
+| What we build and by what rules                   | `CMakeLists.txt`        | Project, in git                    |
+| With what and where we build (shared recipes)     | `CMakePresets.json`     | Project, in git                    |
+| With what and where we build (personal overrides) | `CMakeUserPresets.json` | User, in `.gitignore`              |
+| Where the toolchain is and how it works           | Toolchain file          | SDK vendor or package manager      |
+| Reusable logic, conditional branches              | `cmake/*.cmake` modules | Project, in git                    |
+| Where things are installed on the user's machine  | Environment variables   | User; the README lists them        |
+| Which dependencies and how to build them          | Conan manifest, profile | Project (manifest), user (profile) |
 
 ## Examples
 
@@ -98,7 +104,10 @@ Set [`CMAKE_EXPORT_COMPILE_COMMANDS`](https://cmake.org/cmake/help/latest/variab
 to `ON` in `CMakeLists.txt` - needed always, not per-preset. clangd expects
 this file; without it IDE integration does not work.
 
-## Toolchain files: where they live and who writes them
+## Toolchain files
+
+Take a toolchain file from the SDK vendor or from the package manager. Write
+one in the project only as a thin wrapper that combines others.
 
 ### Combining toolchain files
 
@@ -1343,6 +1352,9 @@ Invocation level (`CMakePresets.json`):
       not in `CMakeLists.txt`.
 - [ ] No personal paths in shared presets; everything via env vars
       or UserPresets.
+- [ ] Shared presets do not inherit from `CMakeUserPresets.json`.
+- [ ] A new compiler, sanitizer build, CI config, or compiler cache needs
+      only a new preset, with no edit of `CMakeLists.txt` or `cmake/` modules.
 
 Dependencies:
 
@@ -1351,6 +1363,8 @@ Dependencies:
 - [ ] Conan profile is separate from the project profile.
 - [ ] Third-party does not inherit `-Werror` and other strict policies.
 - [ ] Dependency versions are pinned in a lock file / manifest.
+- [ ] `CMakeLists.txt` finds every dependency with `find_package`, with no
+      Conan-specific code.
 - [ ] `conan_toolchain.cmake` is included via
       `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when stacked on top of a
       vendor toolchain (e.g. Android NDK, iOS, etc.).
