@@ -497,23 +497,13 @@ void wait(std::chrono::milliseconds timeout);
 
 ### Const correctness
 
-- Mark `const` every method that does not change the object, and every variable that is not reassigned. Leave a local non-`const` when it is moved from later: `std::move` of a `const` object copies it.
+- Enable the clang-tidy checks `misc-const-correctness` and `readability-make-member-function-const`. If the build lacks them, propose adding them in your answer.
 - Fix a missing `const` where it is missing instead of hiding it with `mutable` or `const_cast`. `mutable` stays for members that are not part of the observable state, such as a mutex or a cache.
-
-```cpp
-// BAD
-size_t itemCount() { return items_.size(); }
-auto total = sum(items);  // never reassigned
-
-// GOOD
-size_t itemCount() const { return items_.size(); }
-const auto total = sum(items);
-```
 
 ### Namespaces
 
 - Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
-- Write a nested namespace as `namespace a::b {`, not as `namespace a { namespace b {`.
+- Enable the clang-tidy check `modernize-concat-nested-namespaces`. If the build lacks it, propose adding it in your answer.
 - In a test `.cpp` file, shorten a repeated namespace qualifier longer than 10 characters, `::` included, with `using namespace`. Put the directive at file scope. When the change adds a function to an existing file, put it inside that function.
 
 ### The `std::` prefix
@@ -570,55 +560,11 @@ Mark a variable or a parameter that is unused in some builds with `[[maybe_unuse
 
 ### `switch` over a closed enum
 
-A `switch` over a closed enum (one whose values your code defines, not a value read from outside) lists every enumerator and has no `default:`, so adding an enumerator makes the compiler report every `switch` that misses it.
-
-Why: the compiler reports a missing `case` as a warning, and the rule only works when the build turns that warning into an error. Before you write such a `switch`, check the build flags:
-
-- GCC and Clang: `-Werror=switch`, or `-Wswitch` together with `-Werror`
-- MSVC: warning C4062 enabled and treated as an error (`/we4062`)
-
-If the build has no such flag, propose adding it in your answer instead of dropping `default:` silently.
-
-```cpp
-// BAD: a new State compiles and lands in default
-switch (state) {
-    case State::Idle: start(); break;
-    default: break;
-}
-
-// GOOD: a new State is a compile error until it gets a case
-switch (state) {
-    case State::Idle: start(); break;
-    case State::Running: break;
-}
-```
+In a `switch` over a closed enum, list every enumerator and write no `default:`. Enable `-Werror=switch` in GCC and Clang, or `/we4062` in MSVC. If the build lacks the flag, propose adding it in your answer.
 
 ### Special member functions
 
-The five special member functions are the destructor, the copy constructor, copy assignment, the move constructor, and move assignment. Pick the first step that fits:
-
-1. Rule of zero, the default: a class that does not manage a resource by hand declares none of the five.
-2. When one of them is needed for another reason, such as a `virtual ~Base()` or a move-only type, declare all five with `= default` or `= delete`. Why: declaring one of them removes the implicit move operations without a warning, and copies replace moves.
-3. Rule of five: a class that owns a resource by hand implements all five.
-
-```cpp
-// BAD: the destructor removes the implicit moves; copying a Shape slices it
-class Shape {
-public:
-    virtual ~Shape() = default;
-};
-
-// GOOD: all five are declared
-class Shape {
-public:
-    Shape() = default;
-    virtual ~Shape() = default;
-    Shape(const Shape&) = delete;
-    Shape& operator=(const Shape&) = delete;
-    Shape(Shape&&) = delete;
-    Shape& operator=(Shape&&) = delete;
-};
-```
+Enable the clang-tidy check `cppcoreguidelines-special-member-functions`. If the build lacks it, propose adding it in your answer.
 
 ### Include paths
 
