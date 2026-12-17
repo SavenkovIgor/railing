@@ -5,14 +5,14 @@ applyTo: "**/*.py"
 
 # Python coding style
 
-## Scripts and Modules
+## Scripts and modules
 
 A script is a standalone file that you run directly from the command line, often with arguments.
 A module is a file that other files import. It runs from the command line only for its own unit tests.
 
-## Core Principles
+## Core principles
 
-Keep the API Pythonic.
+Make the API hard to use incorrectly and consistent with Python conventions.
 
 ```python
 # BAD: Easy to use incorrectly
@@ -53,10 +53,10 @@ class Buffer:
         return self._data.copy()
 ```
 
-### Principle of Least Astonishment
+### Principle of least astonishment
 
-- Use Pythonic operators and patterns (dunder methods, context managers)
-- Follow PEP 8 naming conventions
+- Use Python operators and patterns, such as dunder methods and context managers.
+- Name things by PEP 8.
 
 ```python
 # BAD: Unexpected behavior and poor error messages
@@ -94,15 +94,15 @@ class Vector3:
         return f"Vector3({self.x}, {self.y}, {self.z})"
 ```
 
-## Design Standards
+## Design standards
 
-### Error Handling and Return Types
+### Error handling and return types
 
-A module reports an error by an error value by default, such as `T | None`.
+By default, a module returns an error value, such as `T | None`.
 A module that defines an API can raise an exception for an exceptional case. Use a custom exception type for it.
 A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
 A script checks an invariant with `assert`.
-Use union types (`A | B`) or `dataclasses` for complex return types.
+Return a union type (`A | B`) or a dataclass when a result has several kinds or several fields.
 
 ```python
 from dataclasses import dataclass
@@ -132,13 +132,13 @@ class ProcessResult:
     data: dict
 ```
 
-### Naming Conventions
+### Naming conventions
 
-#### Function Names
+#### Function names
 
-- Use `snake_case` for functions and variables
-- Write a well-known abbreviation in lowercase like `set_html`, not `set_HTML`
-- Expose cheap reads with the `@property` decorator
+- Use `snake_case` for functions and variables.
+- Write a well-known abbreviation in lowercase, such as `set_html`.
+- Expose a cheap read with the `@property` decorator.
 
 ```python
 # BAD: Non-descriptive and inconsistent naming
@@ -182,12 +182,14 @@ class Document:
         pass
 ```
 
-#### Function Arguments
+#### Function arguments
 
-- Use type hints for all parameters
-- Use built-in generics (`list[int]`) and `T | None` in type hints; import from `typing` only for constructs built-ins do not cover (`TypedDict`, `ClassVar`), or for projects that target Python older than 3.9 (3.10 for `|`)
-- Use keyword-only arguments for clarity when needed
-- Group arguments with `dataclasses` or `TypedDict`
+- Give every parameter a type hint.
+- Write built-in generics, such as `list[int]`, and `T | None` in type hints.
+- Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
+- Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
+- Group related arguments in a dataclass or a `TypedDict`.
+- Keep one argument order across similar functions.
 
 ```python
 from dataclasses import dataclass
@@ -243,10 +245,11 @@ def move_file(source: Path, destination: Path, *, overwrite: bool = False):
     pass
 ```
 
-#### Variable and Path Naming
+#### Variable and path naming
 
-- Always prefer to use `pathlib.Path` for any path handling
-- The `_path` suffix is allowed in place of `_file`
+- Use `pathlib.Path` for paths.
+- Name a path by its kind: `_dir` for a directory, `_file` for a file, and `_filename` for a bare name.
+- You can use the `_path` suffix in place of `_file`.
 
 ```python
 from pathlib import Path
@@ -263,9 +266,9 @@ config_filename = "config.json"
 cache_dir = Path("/tmp/cache")
 ```
 
-### API Completeness
+### API completeness
 
-- Use context managers for resource management
+- Manage a resource with a context manager.
 
 ```python
 from collections.abc import Iterator
@@ -328,9 +331,11 @@ class UserManager:
             self._commit_batch()
 ```
 
-## Implementation Guidelines
+## Implementation guidelines
 
-### Consistent Return Types
+### Consistent return types
+
+Give similar methods of a class one return pattern: the same result type, or exceptions in all of them.
 
 ```python
 # BAD: Inconsistent API patterns within the same class
@@ -379,12 +384,12 @@ class FileHandler:
         return self._current_file
 ```
 
-### Testing Requirements
+### Testing requirements
 
-- Use `pytest` for testing with clear test names
-- Test both success and failure cases
+- Write tests with `pytest`. Name each test after the behavior that it checks.
+- Test the success case and the failure cases.
 
-### Common Tasks
+### Common tasks
 
 ```python
 # BAD: Complex setup for simple operations
