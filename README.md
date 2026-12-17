@@ -52,16 +52,19 @@ To update the plugin, run this command in a Copilot chat:
     ├── best-practices/                          validate files against best-practice references
     ├── comments/                                sort unanswered comments of a task, draft replies in the chat
     ├── compress/                                delete repeats and propose shorter wording in one markdown file
+    ├── daily-work-digest/                       recall yesterday from the tracker, draft today's plan
     ├── debug-context/                           inspect the initial AI context state
     ├── decision-flow/                           walk through open decisions in short rounds of questions
     ├── design-system/                           create or audit design systems
     ├── engineering-maturity/                    rank missing engineering practices by return on effort
     ├── glossary/                                merge tracker, docs, and code terms into GLOSSARY.md
+    ├── init-context/                            read the current task and its linked docs, summarize them
     ├── migration-skills/                        create skills for codebase migrations
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
     ├── reflect/                                 propose context improvements after a task
     ├── report/                                  write a technical report into notes/ or verify one against the code
     ├── review/                                  review a change against its intent, report only
+    ├── run/                                     execute a plan or a review, then review the result
     ├── tldr/                                    shorten the last answer or markdown file 3 to 5 times
     ├── to-issues/                               convert plans and discussions into tracker issues
     └── tour/                                    explain a codebase: one-page map, then a drill into one area
@@ -79,6 +82,7 @@ flowchart TD
         RR["skill: report"]
         RF["skill: reflect"]
         RV["skill: review"]
+        RN["skill: run"]
     end
 
     subgraph IN["Instructions"]
@@ -90,6 +94,7 @@ flowchart TD
 
     BP --> RR
     RV --> BP
+    RN --> RV
     BP --> PR
     BP --> MD
     CP --> PR
