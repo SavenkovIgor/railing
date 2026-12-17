@@ -189,6 +189,7 @@ class Document:
 - Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
 - Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
 - Group related arguments in a dataclass or a `TypedDict`.
+- Keep one argument order across similar functions.
 
 ```python
 from dataclasses import dataclass
@@ -247,6 +248,7 @@ def move_file(source: Path, destination: Path, *, overwrite: bool = False):
 #### Variable and path naming
 
 - Use `pathlib.Path` for paths.
+- Name a path by its kind: `_dir` for a directory, `_file` for a file, and `_filename` for a bare name.
 - You can use the `_path` suffix in place of `_file`.
 
 ```python
@@ -332,6 +334,8 @@ class UserManager:
 ## Implementation guidelines
 
 ### Consistent return types
+
+Give similar methods of a class one return pattern: the same result type, or exceptions in all of them.
 
 ```python
 # BAD: Inconsistent API patterns within the same class
