@@ -52,6 +52,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── best-practices/                          validate files against best-practice references
     ├── comments/                                sort unanswered comments of a task, draft replies in the chat
     ├── compress/                                delete repeats and propose shorter wording in one markdown file
+    ├── daily-work-digest/                       recall yesterday from the tracker, draft today's plan
     ├── debug-context/                           inspect the initial AI context state
     ├── decision-flow/                           walk through open decisions in short rounds of questions
     ├── design-system/                           create or audit design systems
