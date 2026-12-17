@@ -64,6 +64,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── reflect/                                 propose context improvements after a task
     ├── report/                                  write a technical report into notes/ or verify one against the code
     ├── review/                                  review a change against its intent, report only
+    ├── run/                                     execute a plan or a review, then review the result
     ├── tldr/                                    shorten the last answer or markdown file 3 to 5 times
     ├── to-issues/                               convert plans and discussions into tracker issues
     └── tour/                                    explain a codebase: one-page map, then a drill into one area
@@ -81,6 +82,7 @@ flowchart TD
         RR["skill: report"]
         RF["skill: reflect"]
         RV["skill: review"]
+        RN["skill: run"]
     end
 
     subgraph IN["Instructions"]
@@ -92,6 +94,7 @@ flowchart TD
 
     BP --> RR
     RV --> BP
+    RN --> RV
     BP --> PR
     BP --> MD
     CP --> PR
