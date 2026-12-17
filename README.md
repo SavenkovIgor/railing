@@ -57,6 +57,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── design-system/                           create or audit design systems
     ├── engineering-maturity/                    rank missing engineering practices by return on effort
     ├── glossary/                                merge tracker, docs, and code terms into GLOSSARY.md
+    ├── init-context/                            read the current task and its linked docs, summarize them
     ├── migration-skills/                        create skills for codebase migrations
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
     ├── reflect/                                 propose context improvements after a task
