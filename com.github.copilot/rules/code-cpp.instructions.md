@@ -376,47 +376,6 @@ class Database {
 };
 ```
 
-### Common Tasks
-
-```cpp
-// BAD: Complex setup for simple operations
-class ConfigManager {
-    void initialize(string_view configDir, string_view appName) {
-        // Complex initialization required before use
-    }
-    bool setConfigValue(string_view section, string_view key, string_view value) {
-        if (!isInitialized) return false;
-        // ...
-    }
-    string getConfigValue(string_view section, string_view key) {
-        if (!isInitialized) return "";
-        // ...
-    }
-};
-
-// Usage: Complex and error-prone
-ConfigManager config;
-config.initialize("/etc/myapp", "MyApp");
-config.setConfigValue("ui", "theme", "dark");
-
-// GOOD: Simple interface for common operations
-class ConfigManager {
-public:
-    ConfigManager(string_view configDir = "/etc/myapp", string_view appName = "MyApp") {}
-
-    void setTheme(string_view theme) { /* ... */ }
-    string theme() const { /* ... */ }
-
-    // Explicitly fix sections in the API
-    void setSectionValue(string_view key, string_view value) { /* ... */ }
-    string sectionValue(string_view key) const { /* ... */ }
-};
-
-// Usage: Simple and intuitive
-auto config = ConfigManager();
-config.setTheme("dark");
-```
-
 ## Compile-time constants
 
 Let the compiler deduce the element type and size when the deduced type is the one you need:
