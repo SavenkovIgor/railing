@@ -1,94 +1,5 @@
 # Best Practices: CMake Project Config
 
-This document describes how to distribute config across the layers
-of a CMake project so that the config is readable, extensible, and does not
-collapse into a pile of copy-paste when adding a new compiler or platform.
-
-## Config Layers
-
-A CMake project is configured at several levels. Each layer has its own
-responsibility. Mixing responsibilities is the main source of unreadable
-and unmaintainable build systems.
-
-### CMakeLists.txt - project description
-
-Owner: project developer. In git, changes go through PRs.
-
-What the project is, what targets it has, which C++ standard it uses, what
-policies apply (warnings, optimizations, sanitizers as an option), what
-internal dependencies it has. Code that must work identically for anyone
-who clones the repo.
-
-### CMakePresets.json - shared invocation recipes
-
-Owner: project developer. In git, changes go through PRs.
-
-Composable recipes that make sense for everyone: hidden building-block presets
-(`clang_compiler`, `release_build`), named compositions for standard build
-variants, CI presets. *How* to run the build - which compiler, which generator,
-which build type, where to find dependencies on a specific system.
-
-Presets in this file can reference env vars as a contract with users
-(`$penv{SDK_ROOT}`). That's fine - it means: "you must have this
-variable, see the README". What must not appear here: hard-coded
-personal paths or machine-specific values. See the
-[CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
-
-### CMakeUserPresets.json - personal local overrides
-
-Owner: end user. In `.gitignore`, never committed.
-
-Personal combinations not needed by others:
-
-- SDK paths on a personal machine (if env vars are not being used).
-- Flag experiments not yet ready for the team.
-- Personal IDE configurations.
-- Activating additional options that are disabled in shared presets.
-
-Can inherit from `CMakePresets.json` presets, but not the other way around -
-shared presets must not depend on personal ones.
-
-**Rule:** if something is needed by the team or CI - put it in
-`CMakePresets.json`. If only for you - put it in `CMakeUserPresets.json`.
-If personal paths leak into a shared preset, a new developer won't be
-able to configure the project without editing a git-tracked file. See the
-[CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
-
-### Toolchain file (`*.cmake`, via `CMAKE_TOOLCHAIN_FILE`)
-
-Owner: SDK vendor or package manager (rarely the project itself).
-See the section "Toolchain files: where they live" for details.
-
-A description of a specific toolchain, especially for cross-compilation.
-Target triple, sysroot, paths to compilers, `CMAKE_FIND_ROOT_PATH`,
-`find_package` behavior. Usually provided by a third party
-(e.g. Android NDK, iOS toolchain, or other cross-compilation SDK vendors).
-
-### CMake modules (`cmake/*.cmake`, via `include()`)
-
-Owner: project developer. In git.
-
-Custom functions, config fragments, custom find-modules. This is where
-conditional logic goes, such as "configure warnings for the current
-compiler", utility macros, reusable pieces.
-
-### Environment variables
-
-Owner: end user (on their machine or in CI). The project documents the required
-variables (e.g. in the README), but does not set their values.
-
-The last resort, for things that physically have no place in the repo files.
-SDK paths that depend on the user's machine (e.g. `ANDROID_NDK`, custom SDK roots).
-
-### Dependency manager (Conan profiles)
-
-Owner: project developer for dependency manifest
-(`conanfile.py`/`conanfile.txt`, in git);
-end user for build profile (`~/.conan2/profiles/*`) on their machine or CI.
-
-A separate world that describes dependencies and how to build them. The
-profile for dependencies usually differs from the profile for your code.
-
 ## Rule of thumb: what goes where
 
 | Question                                          | Where                    |
@@ -100,80 +11,6 @@ profile for dependencies usually differs from the profile for your code.
 | Reusable logic, conditional branches              | In-project CMake modules |
 | Where things are installed on the user's machine  | Environment vars         |
 | Which dependencies and how to build them          | Conan profile            |
-
-## The key mental distinction: Policy vs. Plumbing
-
-Most of the confusion in CMake configs comes from mixing two different
-things in one variable:
-
-- Policy (project policy) - a decision like "we are strict with
-  warnings", "we use C++23", "we have RTTI disabled",
-  "we don't use exceptions". Does not depend on who builds or where.
-  This is part of the project itself.
-
-- Plumbing (build wiring) - specific paths, compiler names,
-  output directory locations, cache isolation flags. Depends on the
-  machine, environment, and specific invocation.
-
-Policy → `CMakeLists.txt`.
-Shared plumbing → `CMakePresets.json`.
-Personal plumbing → `CMakeUserPresets.json`.
-
-If it's unclear which category a flag belongs to, ask yourself:
-"Would this decision change if I rebuilt the project tomorrow with the
-same compiler but in a different folder?" If yes - plumbing. If no - policy.
-
-## Reasoning: what should be possible without editing CMakeLists
-
-The goal of a well-structured config is that typical changes to
-"how we build" do not require editing "what we build".
-A good config passes the following scenarios without changes to the
-committed build files (`CMakeLists.txt`, `CMakePresets.json`, and cmake modules):
-
-Without touching the project code, the following should be possible:
-
-- Add a new compiler for the same platform - new compiler-preset in
-  `CMakeUserPresets.json`.
-- Switch Debug ↔ Release - choose a different preset.
-- Add a sanitizer build - a new preset inheriting the existing one
-  and adding the needed flags via infrastructure the project already
-  provides (interface target, option).
-- Adjust SDK paths for a new developer - their personal
-  `CMakeUserPresets.json` with env vars.
-- Add a new CI config - new preset in `CMakePresets.json`.
-- Bump a dependency version - edit `conanfile`, not CMakeLists.
-- Build with a different set of features - preset with different
-  `cacheVariables` for options the project already defines.
-- Try a newer compiler that emits new warnings without failing the
-  build - `cmake --compile-no-warning-as-error`.
-- Enable a compiler cache - `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
-  (see "Compiler cache: a preset setting").
-- Collect build timings - a query and a callback script written by the CI
-  wrapper or by the developer (see "Build time: measure, then optimize").
-- Try another generator or a distributed build - a different `generator`
-  in a preset (see "Scaling beyond one machine").
-
-Requires editing CMakeLists / cmake modules:
-
-- Add a new source file or new target.
-- Add a new dependency (declared in `conanfile` + located via
-  `find_package` in CMake).
-- Change the project's minimum C++ standard.
-- Change the set of warnings (this is policy).
-- Add a new optional feature flag (the option needs to be defined).
-- Change the install structure - what goes where.
-
-If adding a new build config requires touching CMakeLists - that
-is a signal that something is either in the wrong place or not
-parameterized. For example, warning flags hard-coded in CMakeLists for
-a specific compiler without conditional logic are a seam that will
-eventually require code edits when a new toolchain is added.
-
-CMakePresets as a contract. This is not just convenience - it is the
-interface between the project and tooling. IDEs (CLion, VS Code, Visual
-Studio) read `CMakePresets.json` and surface presets in their UI.
-CI scripts reference presets by name. When presets are meaningfully
-composed, the project and its users speak the same language.
 
 ## Examples
 
@@ -263,36 +100,6 @@ this file; without it IDE integration does not work.
 
 ## Toolchain files: where they live and who writes them
 
-A toolchain file is a recipe for "how to use a specific compiler for
-a specific target platform". In most projects you don't need to write
-one by hand - it comes ready-made. Three sources, in descending order
-of frequency:
-
-### 1. SDK / compiler vendor
-
-The most common case. The toolchain is shipped with the SDK and lives
-inside its installation:
-
-- Android NDK:
-  `$ANDROID_NDK/build/cmake/android.toolchain.cmake`
-- iOS via CMake - typically `ios.toolchain.cmake` from a
-  community project or Apple's own.
-- Other cross-compilation SDKs ship a `<sdk>.toolchain.cmake` inside
-  their installation directory.
-
-Owner: SDK vendor. The project only specifies the path.
-
-### 2. Package manager
-
-Conan generates its own toolchain files when installing dependencies:
-
-- Conan 2: `<build-dir>/conan_toolchain.cmake`, generated by
-  `conan install`. Contains `CMAKE_PREFIX_PATH` for deps found by
-  Conan, flags from the profile, build_type selection.
-
-Owner: package manager. The project configures
-the manager (profiles, manifest); it does not write the file itself.
-
 ### Combining toolchain files
 
 CMake accepts only one `CMAKE_TOOLCHAIN_FILE`. If you need to combine
@@ -351,35 +158,6 @@ Why:
 - Diamond resolution: if dependencies A and B both pull in
   different versions of zlib, Conan resolves that. A mix of
   conan+FetchContent does not - you end up with two zlиbs in one binary.
-
-Typical workflow:
-
-```bash
-conan install . --output-folder=build/my_preset --build=missing
-cmake --preset my_preset
-cmake --build --preset my_preset
-```
-
-Conan:
-
-- Resolves `conanfile.txt`/`conanfile.py`.
-- Builds or downloads dependencies.
-- Generates `build/my_preset/conan_toolchain.cmake` and
-  CMake package files.
-
-CMake:
-
-- Uses the Conan toolchain (via `CMAKE_PROJECT_TOP_LEVEL_INCLUDES`
-  or `CMAKE_TOOLCHAIN_FILE`).
-- In its `CMakeLists.txt` writes a normal
-  `find_package(SomeLib REQUIRED)`, which finds the Conan artifacts.
-- Links via
-  `target_link_libraries(my_app PRIVATE SomeLib::SomeLib)`.
-
-From CMakeLists this looks like a standard find_package integration -
-Conan is "invisible" to the project description itself. This is correct:
-the project knows it needs `OpenSSL`, and does not know (and should not
-need to know) whether it came from the system, from Conan, or was built locally.
 
 Exceptions where FetchContent is justified:
 
@@ -1576,16 +1354,3 @@ Dependencies:
 - [ ] `conan_toolchain.cmake` is included via
       `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when stacked on top of a
       vendor toolchain (e.g. Android NDK, iOS, etc.).
-
-## General principle
-
-A preset should be thin and read like a simple sentence:
-"take the project → build it with this compiler → in this config
-→ put the output here". Everything that describes *how the project should
-be structured* lives in the project. Everything that describes *how the
-build is currently invoked* lives in the preset.
-
-When you read someone else's `CMakePresets.json` and see long lists of
-warning flags, sanitizer settings, and project include paths - that means
-project policy has leaked into build invocation. The fix is to move it
-back into CMakeLists.
