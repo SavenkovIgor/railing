@@ -5,12 +5,12 @@ applyTo: "**/*.py"
 
 # Python coding style
 
-## Scripts and Modules
+## Scripts and modules
 
 A script is a standalone file that you run directly from the command line, often with arguments.
 A module is a file that other files import. It runs from the command line only for its own unit tests.
 
-## Core Principles
+## Core principles
 
 Keep the API Pythonic.
 
@@ -53,7 +53,7 @@ class Buffer:
         return self._data.copy()
 ```
 
-### Principle of Least Astonishment
+### Principle of least astonishment
 
 - Use Pythonic operators and patterns (dunder methods, context managers)
 - Follow PEP 8 naming conventions
@@ -94,9 +94,9 @@ class Vector3:
         return f"Vector3({self.x}, {self.y}, {self.z})"
 ```
 
-## Design Standards
+## Design standards
 
-### Error Handling and Return Types
+### Error handling and return types
 
 A module reports an error by an error value by default, such as `T | None`.
 A module that defines an API can raise an exception for an exceptional case. Use a custom exception type for it.
@@ -132,9 +132,9 @@ class ProcessResult:
     data: dict
 ```
 
-### Naming Conventions
+### Naming conventions
 
-#### Function Names
+#### Function names
 
 - Use `snake_case` for functions and variables
 - Write a well-known abbreviation in lowercase like `set_html`, not `set_HTML`
@@ -182,7 +182,7 @@ class Document:
         pass
 ```
 
-#### Function Arguments
+#### Function arguments
 
 - Use type hints for all parameters
 - Use built-in generics (`list[int]`) and `T | None` in type hints; import from `typing` only for constructs built-ins do not cover (`TypedDict`, `ClassVar`), or for projects that target Python older than 3.9 (3.10 for `|`)
@@ -243,7 +243,7 @@ def move_file(source: Path, destination: Path, *, overwrite: bool = False):
     pass
 ```
 
-#### Variable and Path Naming
+#### Variable and path naming
 
 - Always prefer to use `pathlib.Path` for any path handling
 - The `_path` suffix is allowed in place of `_file`
@@ -263,7 +263,7 @@ config_filename = "config.json"
 cache_dir = Path("/tmp/cache")
 ```
 
-### API Completeness
+### API completeness
 
 - Use context managers for resource management
 
@@ -328,9 +328,9 @@ class UserManager:
             self._commit_batch()
 ```
 
-## Implementation Guidelines
+## Implementation guidelines
 
-### Consistent Return Types
+### Consistent return types
 
 ```python
 # BAD: Inconsistent API patterns within the same class
@@ -379,12 +379,12 @@ class FileHandler:
         return self._current_file
 ```
 
-### Testing Requirements
+### Testing requirements
 
 - Use `pytest` for testing with clear test names
 - Test both success and failure cases
 
-### Common Tasks
+### Common tasks
 
 ```python
 # BAD: Complex setup for simple operations
