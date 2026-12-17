@@ -5,15 +5,12 @@ applyTo: '**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts}'
 
 # Coding style
 
-- Readability and maintainability are primary concerns
 - Write a comment in code only for a fact that names, types, assertions, or tests cannot express
   - Treat every comment as code that failed to be concise. A reviewer reads it against its author and first tries to replace it with code
   - ✘ `// increase the retry counter` above `++retries;`, ✔ `// the server drops the first request after a reconnect`
   - Tool directives such as `# noqa` or `// NOLINT` are not comments for this rule
   - Docstrings and doc comments are comments for this rule
-- Prefer small, focused, pure functions. If a function needs a comment to explain what it does, consider a split
-  - A check function verifies one condition on the inputs it owns and nothing outside its scope. Checks then compose into a sequence of validators without repeating each other, for example in the constructor of a validated type
-- Give each class and function a single responsibility
+- A check function verifies one condition on the inputs it owns and nothing outside its scope. Checks then compose into a sequence of validators without repeating each other, for example in the constructor of a validated type
 - Prefer explicit over implicit: make dependencies, side effects, and control flow visible at the call site
 - Prefer deterministic over stochastic code. Use randomness only when the feature requires it, and make it explicit and seedable
   - *Deviate when:* ML/AI training, fuzzing, generative features
@@ -113,8 +110,6 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 
 ### Names
 
-- Name descriptively and concisely
-- Keep names consistent within their context (class, namespace, module)
 - Do not repeat the class name in a method name
 - Do not repeat the type of an argument in its name when the type is obvious
 - Write a well-known abbreviation as an ordinary word, not in capitals
@@ -151,15 +146,7 @@ Why: the error reporting channel is a decision at the project level. A second ch
 
 ## Code organization
 
-- Make code modular. Testability is a good proxy for modularity
-- Give modules clear, intuitive APIs that are hard to misuse
 - Keep modules free of cyclic dependencies
-
-- A component is the smallest unit of code that is cohesive both logically and physically
-- A package is the primary unit of code organization in a repository. It holds
-related, cohesive files and specifies the dependencies between them.
-- A dependency is a relationship between two components in which one cannot
-work or compile without the other.
 
 ## Domain modeling
 
