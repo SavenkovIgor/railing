@@ -42,7 +42,7 @@ There are three kinds of dependencies. Each has its own place:
 
 - Inside a skill, between its own files: described by the skill standard, not by this guide.
 - Between instruction files: given by the nesting of `applyTo`, with no links.
-- Between different skills, or from a skill to an instruction file: listed in the `## DependsOn` section. Only this kind goes there.
+- Between different skills, or from a skill or an agent to an instruction file: listed in the `## DependsOn` section. Only this kind goes there.
 
 Rules for links:
 
@@ -52,6 +52,8 @@ Rules for links:
 - Files must not form circular links. If A links to B, B must not link back to A, directly or through a chain of other files.
 
 Why: an instruction attaches by `applyTo` on its own, while a skill runs only when someone invokes it. So an instruction that depends on a skill depends on something that is not always loaded. A skill can run before the file it works on is in the context, and then `applyTo` has not attached anything yet. There, a link costs less than a missing rule.
+
+An agent file follows the same rules as a skill: it lists the instruction files it depends on in a `## DependsOn` section directly after the goal paragraph. An agent can write a file that does not exist when it starts, so `applyTo` has not attached the rules of that file yet.
 
 ## Link paths
 
