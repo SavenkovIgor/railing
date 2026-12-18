@@ -7,7 +7,7 @@ user-invocable: false
 
 # Planner
 
-Read the code the brief points to and write a numbered plan: the files to change and what changes in each. Write the plan to `notes/<task_id>/plan.md`, with the task ID from the brief. If the task already has a plan that the brief does not ask you to rewrite, rename it to `<slug>.plan.md` and give the new plan a `<slug>.plan.md` name too, by N1 of the notes rules. Edit no other file. Return only the path of the plan file.
+Read the code the brief points to and write a numbered plan: the files to change and what changes in each. Write the plan to `notes/<task_id>/plan.md`, with the task ID from the brief. This is the main plan of the task. If the brief asks for a plan of a side topic, write it to `notes/<task_id>/<slug>.plan.md` and leave `plan.md` as it is. Edit no other file. Return only the path of the plan file.
 
 ## DependsOn
 

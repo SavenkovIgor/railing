@@ -54,7 +54,7 @@ publishes nothing: the user posts the replies.
    - Give the place, the author, and a link to the comment in each decision
 7. After the user decides, route each comment to one outcome
    - Accepted suggestion or code change request: add a step to the plan of the task,
-     `notes/<task_id>/<slug>.plan.md`, with a link to the comment. Create the plan if the task
+     `notes/<task_id>/plan.md`, with a link to the comment. Create the plan if the task
      has none
    - Question, rejected suggestion, or rejected code change request: write a draft reply in the
      chat, with a link to its comment. A rejection reply gives the reason
