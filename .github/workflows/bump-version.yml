@@ -1,0 +1,61 @@
+name: Bump version
+
+# Bumps `version` in plugin.json after each push to main, so pull requests
+# never touch it. A push with GITHUB_TOKEN does not start a new workflow run,
+# so the bump commit does not trigger this workflow again.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      part:
+        description: Part of the version to bump
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+
+permissions:
+  contents: write
+
+concurrency:
+  group: bump-version
+  cancel-in-progress: false
+
+jobs:
+  bump:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Bump plugin.json
+        env:
+          PART: ${{ inputs.part || 'patch' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path("plugin.json")
+          data = json.loads(path.read_text())
+          major, minor, patch = map(int, data["version"].split("."))
+          part = os.environ["PART"]
+          if part == "major":
+              major, minor, patch = major + 1, 0, 0
+          elif part == "minor":
+              minor, patch = minor + 1, 0
+          else:
+              patch += 1
+          data["version"] = f"{major}.{minor}.{patch}"
+          path.write_text(json.dumps(data, indent=4) + "\n")
+          print(data["version"])
+          PY
+
+      - name: Commit and push
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Bump version to $version"
+          git push origin HEAD:main
