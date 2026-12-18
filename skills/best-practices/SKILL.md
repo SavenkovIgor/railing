@@ -75,6 +75,12 @@ The run is done when every selected reference has a returned response and every 
 
 ## Output Format
 
+Rate each finding by who acts on it:
+
+- `blocking`: no local fix exists. The approach needs a redesign, or the change is dropped. The user decides, and `run` does not apply it.
+- `important`: a local fix in the same pull request. `run` applies it.
+- `minor`: the fix can wait. `run` does not apply it.
+
 All sub-agents must return their findings in this structure:
 
 ```text
@@ -85,7 +91,7 @@ One or two sentences: overall verdict for this file against this reference.
 
 ### Findings
 For each issue found:
-- **[severity: blocking | important | style]** - [Rule or principle violated]
+- **[severity: blocking | important | minor]** - [Rule or principle violated]
   - Location: [file:line, or "n/a"]
   - Found: [the problematic fragment or pattern]
   - Fix: [the corrected version or recommended action]
