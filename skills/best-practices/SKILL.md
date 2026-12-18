@@ -68,13 +68,12 @@ Run the sub-agents in parallel. Instruct each sub-agent to:
 
 ### 4. Aggregate and report
 
-Collect all sub-agent responses. The final report keeps the structure of the "Output Format" section (`Verdict`, `Findings`, `Priority Actions`), with one block per target. Instead of a reference name, the block heading names the target.
+Collect all sub-agent responses. The final report keeps the structure of the "Output Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference name, the block heading names the target.
 
-- Findings: list them by severity, blocking first. If several sub-agents report the same finding, merge them into one finding with the highest severity among them. Replace the single reference name with a `References:` line that names every reference that reported the finding.
+- Findings: list them by severity, blocking first. Drop a duplicate and keep the higher severity.
 - Verdict: one or two sentences that cover all checks of the target.
-- Priority Actions: the 2-3 most important changes across all checks.
 
-The run is done when every selected check has a returned response and every finding from those responses is either listed or merged into a listed finding. If a sub-agent returned no response, start it once more. If it again returns none, list its check under `Not checked` at the end of the report.
+The run is done when every selected check has a returned response and every finding from those responses is either listed or dropped as a duplicate of a listed finding. If a sub-agent returned no response, start it once more. If it again returns none, list its check under `Not checked` at the end of the report.
 
 ## Output Format
 
@@ -84,20 +83,18 @@ Rate each finding by who acts on it:
 - `important`: a local fix in the same pull request. `run` applies it.
 - `minor`: the fix can wait. `run` does not apply it.
 
+Write each finding with the reason: the rule it breaks, as the reference file and its heading,
+or as a dependency file and its heading. Give one concrete fix. Drop a finding with no reason.
+
 All sub-agents must return their findings in this structure:
 
 ```text
 ## [Reference Name] Validation
 
-### Verdict
-One or two sentences: overall verdict for this target against this reference.
+Verdict: <one or two sentences: overall verdict for this target against this reference>
 
-### Findings
-For each finding:
-- **[severity: blocking | important | minor]** [path:line, or "n/a"] - [Rule or principle violated]
-  - Found: [the problematic fragment or pattern]
-  - Fix: [the corrected version or recommended action]
-
-### Priority Actions
-Numbered list of the 2-3 most important changes, in order of impact.
+Findings:
+1. [blocking | important | minor] <path>:<line> | n/a - <problem>
+   Reason: <reference file> > <heading>
+   Fix: <proposed change>
 ```
