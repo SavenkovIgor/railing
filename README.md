@@ -24,7 +24,6 @@ To update the plugin, run this command in a Copilot chat:
 ## Contents
 
 ```text
-├── .github/workflows/bump-version.yml           bumps the plugin version after each push to main
 ├── plugin.json                                  plugin name, version, description, Agent Plugins schema
 ├── marketplace.json                             marketplace listing that lets VS Code install the plugin
 ├── com.github.copilot/                          the only directory where VS Code reads rules and agents
