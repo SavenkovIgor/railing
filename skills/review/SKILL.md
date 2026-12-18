@@ -195,6 +195,13 @@ start one.
 - In quick mode, keep only findings on changed lines. Report at most 10, the most severe first,
   and give the number of findings you cut
 
+Rate each finding by who acts on it:
+
+- `blocking`: no local fix exists. The approach needs a redesign, or the change is dropped. The
+  user decides, and `run` does not apply it
+- `important`: a local fix in the same pull request. `run` applies it
+- `minor`: the fix can wait. `run` does not apply it
+
 ## Output Format
 
 ```text
