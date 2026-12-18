@@ -39,14 +39,14 @@ unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each section of [Checks](#checks) whose `Modes` item names the mode
-   - For each section with `Runner: sub-agent`, start one sub-agent, all in one round of
-     parallel calls. Give each sub-agent the target, the intent, its section, the
+3. Run each check of [Checks](#checks) whose `Modes` item names the mode
+   - For each check with `Runner: sub-agent`, start one sub-agent, all in one round of
+     parallel calls. Give each sub-agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
      only
-   - Start the [Gilfoyle](#gilfoyle) section in the same round, as that agent by name
-   - Run each section with `Runner: main agent` yourself
-   - If you cannot start sub-agents, run the sections one by one yourself
+   - Start the [Gilfoyle](#gilfoyle) check in the same round, as that agent by name
+   - Run each check with `Runner: main agent` yourself
+   - If you cannot start sub-agents, run the checks one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
    - Prefix each finding from a local skill with its name
@@ -116,7 +116,7 @@ against these rule files, each as a whole:
 - Every instruction file whose `applyTo` matches a changed file: those of the project, of the
   user, and of this plugin
 - The `best-practices` references that its
-  [selection table](/skills/best-practices/SKILL.md#2-select-relevant-references) picks for the
+  [selection table](/skills/best-practices/SKILL.md#2-select-checks) picks for the
   changed files
 
 Check these criteria on every changed file of code, whether a rule file matches or not:
@@ -167,7 +167,7 @@ write `Tools: none found`.
 - Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: the `Gilfoyle` agent
 
-The hash is a coin toss: the section runs in about a third of reviews on purpose. When it does
+The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
 
 Give the agent the target and the intent. Turn each technical point of its answer into a finding
