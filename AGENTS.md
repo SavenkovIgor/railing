@@ -90,7 +90,7 @@ Why: the agent finds the platform of the project from the context. A named platf
 
 ## Pull request workflow
 
-A pull request does not change `version` in [plugin.json](/plugin.json). A workflow bumps it after each push to `main`.
+A pull request does not change `version` in [plugin.json](/plugin.json). A workflow bumps it after the pull request merges. Add the label `minor` to a pull request that adds a feature, and `major` to one that breaks existing use. Without a label, the workflow bumps the patch part.
 
 Why: when every pull request bumps the version, any two open pull requests conflict on that line.
 

@@ -1,11 +1,13 @@
 name: Bump version
 
-# Bumps `version` in plugin.json after each push to main, so pull requests
-# never touch it. A push with GITHUB_TOKEN does not start a new workflow run,
-# so the bump commit does not trigger this workflow again.
+# Bumps `version` in plugin.json after a pull request merges into main, so
+# pull requests never touch it. A label on the pull request picks the part:
+# `major`, `minor`, or none for patch. A push with GITHUB_TOKEN does not start
+# a new workflow run, so the bump commit does not trigger this workflow again.
 
 on:
-  push:
+  pull_request:
+    types: [closed]
     branches: [main]
   workflow_dispatch:
     inputs:
@@ -24,7 +26,7 @@ concurrency:
 
 jobs:
   bump:
-    if: github.actor != 'github-actions[bot]'
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,7 +35,11 @@ jobs:
 
       - name: Bump plugin.json
         env:
-          PART: ${{ inputs.part || 'patch' }}
+          PART: >-
+            ${{ inputs.part
+            || (contains(github.event.pull_request.labels.*.name, 'major') && 'major')
+            || (contains(github.event.pull_request.labels.*.name, 'minor') && 'minor')
+            || 'patch' }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib
