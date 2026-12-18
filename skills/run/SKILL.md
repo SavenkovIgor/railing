@@ -18,6 +18,8 @@ Execute a plan or a review, then review the result.
 ## Procedure
 
 1. Read the plan file or the review that the user names. If the user names none, ask
-2. Execute each step of the plan or fix each finding of the review, in order
+2. Execute each step of the plan or fix each `important` finding of the review, in order
+   - List each `blocking` finding for the user to decide on. Do not apply it
+   - Skip each `minor` finding
 3. Tick each plan step after you check its result
 4. Run `review` in `quick` mode on the uncommitted changes
