@@ -8,7 +8,8 @@ argument-hint: "File path(s) to validate"
 
 # Best Practices Validation
 
-Validate the given files against best-practice references with parallel sub-agents.
+Validate each target against best-practice references, one check per reference, with parallel
+sub-agents.
 
 ## DependsOn
 
@@ -17,13 +18,14 @@ Validate the given files against best-practice references with parallel sub-agen
 
 ## Procedure
 
-### 1. Inspect the target file
+### 1. Inspect the target
 
-Read each file that the user passes as an argument. Identify its type, purpose, and content domain, so that you know which references apply. Do **not** read the reference files.
+Read each target: a file that the user passes as an argument. Identify its type, purpose, and content domain, so that you know which references apply. Do **not** read the reference files.
 
-### 2. Select relevant references
+### 2. Select checks
 
-Choose only the references that match the file under review:
+Each row of the table is one check: a reference and the targets it applies to. Select only the
+checks that match the target:
 
 | Reference                                                    | When it applies                                                                         |
 |---                                                           |---                                                                                      |
@@ -43,35 +45,36 @@ Choose only the references that match the file under review:
 | [vscode-tasks](references/vscode-tasks.md)                   | `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section                   |
 | [report](/skills/report/SKILL.md)                            | Report files matching `notes/**/*.overview.md`                                          |
 
-A single file can match several references.
+One target can match several checks.
 
-### 3. Spawn one sub-agent per reference
+### 3. Run each check
 
-If step 2 selects only one reference, start no sub-agent. Validate the file yourself as described
-below. A single sub-agent runs nothing in parallel and only adds its start-up time.
+The Runner of each check is a sub-agent. If step 2 selects only one check, the Runner is the main
+agent: start no sub-agent and run the check yourself as described below. A single sub-agent runs
+nothing in parallel and only adds its start-up time.
 
-For each selected reference, launch a sub-agent and pass it exactly four things:
+For each selected check, launch a sub-agent and pass it exactly four things:
 
-1. The target file - full path and content
+1. The target - full path and content
 2. The reference file - full path of the file linked in the table above
 3. The output format - the exact template defined in the "Output Format" section below
 4. The dependency files - full paths of the files in "DependsOn" whose parenthetical names this reference. Pass none if no entry names it
 
 Run the sub-agents in parallel. Instruct each sub-agent to:
 
-1. Read the target file, the reference file, and the dependency files.
-2. Validate the target file against every criterion of the reference and of the dependency files as a whole.
+1. Read the target, the reference file, and the dependency files.
+2. Validate the target against every criterion of the reference and of the dependency files as a whole.
 3. Return the findings in the given output format.
 
 ### 4. Aggregate and report
 
-Collect all sub-agent responses. The final report keeps the structure of the "Output Format" section (`Summary`, `Findings`, `Priority Actions`), with one block per target file. Instead of a reference name, the block heading names the target file.
+Collect all sub-agent responses. The final report keeps the structure of the "Output Format" section (`Verdict`, `Findings`, `Priority Actions`), with one block per target. Instead of a reference name, the block heading names the target.
 
-- Findings: list them by severity, blocking first. If multiple sub-agents flag the same issue, merge it into one entry with the highest severity among them. Replace the single reference name with a `References:` line that names every reference that reported the issue.
-- Summary: one or two sentences that cover all references applied to the file.
-- Priority Actions: the 2-3 most important changes across all references.
+- Findings: list them by severity, blocking first. If several sub-agents report the same finding, merge them into one finding with the highest severity among them. Replace the single reference name with a `References:` line that names every reference that reported the finding.
+- Verdict: one or two sentences that cover all checks of the target.
+- Priority Actions: the 2-3 most important changes across all checks.
 
-The run is done when every selected reference has a returned response and every finding from those responses is either listed or merged into a listed entry. If a sub-agent returned no response, start it once more. If it again returns none, list its reference under `Not checked` at the end of the report.
+The run is done when every selected check has a returned response and every finding from those responses is either listed or merged into a listed finding. If a sub-agent returned no response, start it once more. If it again returns none, list its check under `Not checked` at the end of the report.
 
 ## Output Format
 
@@ -86,13 +89,12 @@ All sub-agents must return their findings in this structure:
 ```text
 ## [Reference Name] Validation
 
-### Summary
-One or two sentences: overall verdict for this file against this reference.
+### Verdict
+One or two sentences: overall verdict for this target against this reference.
 
 ### Findings
-For each issue found:
-- **[severity: blocking | important | minor]** - [Rule or principle violated]
-  - Location: [file:line, or "n/a"]
+For each finding:
+- **[severity: blocking | important | minor]** [path:line, or "n/a"] - [Rule or principle violated]
   - Found: [the problematic fragment or pattern]
   - Fix: [the corrected version or recommended action]
 
