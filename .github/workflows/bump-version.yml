@@ -2,8 +2,10 @@ name: Bump version
 
 # Bumps `version` in plugin.json after a pull request merges into main, so
 # pull requests never touch it. A label on the pull request picks the part:
-# `major`, `minor`, or none for patch. A push with GITHUB_TOKEN does not start
-# a new workflow run, so the bump commit does not trigger this workflow again.
+# `major`, `minor`, or none for patch. The ruleset on main accepts changes only
+# through a pull request, so the workflow opens one for the bump and merges it.
+# Events caused by GITHUB_TOKEN start no workflow runs, so that merge does not
+# trigger this workflow again.
 
 on:
   pull_request:
@@ -19,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: bump-version
@@ -26,7 +29,10 @@ concurrency:
 
 jobs:
   bump:
-    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.merged == true
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event.pull_request.merged == true
+          && !startsWith(github.event.pull_request.head.ref, 'bump-version/'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -58,10 +64,18 @@ jobs:
           print(data["version"])
           PY
 
-      - name: Commit and push
+      - name: Open and merge the bump pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          branch="bump-version/$version"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
           git commit -am "Bump version to $version"
-          git push origin HEAD:main
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" \
+            --title "Bump version to $version" \
+            --body "Automatic version bump by the Bump version workflow."
+          gh pr merge "$branch" --squash --delete-branch
