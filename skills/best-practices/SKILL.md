@@ -71,7 +71,7 @@ Collect all sub-agent responses. The final report keeps the structure of the "Ou
 - Summary: one or two sentences that cover all references applied to the file.
 - Priority Actions: the 2-3 most important changes across all references.
 
-The run is done when every selected reference has a returned response and every finding from those responses is either listed or merged into a listed entry. If a sub-agent returned no response, re-run it before you report.
+The run is done when every selected reference has a returned response and every finding from those responses is either listed or merged into a listed entry. If a sub-agent returned no response, start it once more. If it again returns none, list its reference under `Not checked` at the end of the report.
 
 ## Output Format
 

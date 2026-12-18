@@ -50,7 +50,8 @@ unchanged.
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
    - Prefix each finding from a local skill with its name
-   - If a check fails or returns no response, list it under `Not checked`. Do not retry it
+   - If a sub-agent fails or returns no response, start it once more. If it fails again, list
+     its check under `Not checked`
    - Append the `best-practices` report as a separate section
 5. Post the report
    - Post each finding that has a line as one editor comment with `addComment`, on the range of
