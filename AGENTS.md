@@ -90,9 +90,9 @@ Why: the agent finds the platform of the project from the context. A named platf
 
 ## Pull request workflow
 
-In every pull request to this repository, the first commit contains only the version bump in [plugin.json](/plugin.json). Make all other changes in later commits.
+A pull request does not change `version` in [plugin.json](/plugin.json). A workflow bumps it after the pull request merges. Add the label `minor` to a pull request that adds a feature, and `major` to one that breaks existing use. Without a label, the workflow bumps the patch part.
 
-Why: the bump then does not depend on the rest of the change, and a reviewer sees the new version at once.
+Why: when every pull request bumps the version, any two open pull requests conflict on that line.
 
 When the session fixes one issue, push the branch and open its pull request without asking the user. When it fixes more than one, ask the user before you open a pull request.
 
@@ -104,7 +104,7 @@ Why: the user leaves review comments in the pull request. The subscription bring
 
 ## Size of an issue, a commit, and a pull request
 
-Keep the body of an issue within 50 lines. Plan each commit to change at most 50 lines and each pull request at most 200 lines. Count added plus removed lines in the diff, without the version bump. When a draft issue, a planned pull request, or a pull request in progress goes over a limit, suggest a split to the user. Each part of a split pull request becomes its own issue with its own pull request.
+Keep the body of an issue within 50 lines. Plan each commit to change at most 50 lines and each pull request at most 200 lines. Count added plus removed lines in the diff. When a draft issue, a planned pull request, or a pull request in progress goes over a limit, suggest a split to the user. Each part of a split pull request becomes its own issue with its own pull request.
 
 A commit or a pull request that only moves or deletes text can go over its limit. If you split a move, the rule stays in two places, or in none, between the two merges.
 
