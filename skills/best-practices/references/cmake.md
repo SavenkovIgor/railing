@@ -1,93 +1,99 @@
-# Best Practices: CMake Project Config
+# Best practices: CMake project config
 
-This document describes how to distribute config across the layers
-of a CMake project so that the config is readable, extensible, and does not
-collapse into a pile of copy-paste when adding a new compiler or platform.
+This document describes how to split the config of a CMake project across
+its layers. With this split, the config stays readable and extensible. It
+does not turn into copy-paste when you add a new compiler or platform.
 
-## Config Layers
+## Config layers
 
-A CMake project is configured at several levels. Each layer has its own
-responsibility. Mixing responsibilities is the main source of unreadable
-and unmaintainable build systems.
+A CMake project has several config layers. Each layer has its own
+responsibility. When layers mix responsibilities, the build system becomes
+hard to read and to maintain.
 
 ### CMakeLists.txt - project description
 
-Owner: project developer. In git, changes go through PRs.
+Owner: the project developer. The file is in git, and changes go through
+pull requests.
 
-What the project is, what targets it has, which C++ standard it uses, what
-policies apply (warnings, optimizations, sanitizers as an option), what
-internal dependencies it has. Code that must work identically for anyone
-who clones the repo.
+This layer describes the project: its targets, its C++ standard, its
+policies (warnings, optimizations, and sanitizers as an option), and its
+internal dependencies. Its code must work the same for anyone who clones the
+repository.
 
 ### CMakePresets.json - shared invocation recipes
 
-Owner: project developer. In git, changes go through PRs.
+Owner: the project developer. The file is in git, and changes go through
+pull requests.
 
-Composable recipes that make sense for everyone: hidden building-block presets
-(`clang_compiler`, `release_build`), named compositions for standard build
-variants, CI presets. *How* to run the build - which compiler, which generator,
-which build type, where to find dependencies on a specific system.
+This layer holds composable recipes that apply to everyone: hidden
+building-block presets (`clang_compiler`, `release_build`), named
+compositions for standard build variants, and CI presets. A preset says
+*how* to run the build: the compiler, the generator, the build type, and
+the place of the dependencies on a specific system.
 
-Presets in this file can reference env vars as a contract with users
-(`$penv{SDK_ROOT}`). That's fine - it means: "you must have this
-variable, see the README". What must not appear here: hard-coded
-personal paths or machine-specific values. See the
+A preset in this file can reference an environment variable as a contract
+with users (`$penv{SDK_ROOT}`). Such a reference means "you must set this
+variable, see the README". Hard-coded personal paths and machine-specific
+values must not appear here. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
 ### CMakeUserPresets.json - personal local overrides
 
-Owner: end user. In `.gitignore`, never committed.
+Owner: the end user. The file is in `.gitignore` and is never committed.
 
-Personal combinations not needed by others:
+It holds personal combinations that other developers do not need:
 
-- SDK paths on a personal machine (if env vars are not being used).
-- Flag experiments not yet ready for the team.
+- SDK paths on a personal machine, if you do not use environment variables.
+- Flag experiments that are not ready for the team.
 - Personal IDE configurations.
-- Activating additional options that are disabled in shared presets.
+- Options that the shared presets disable.
 
-Can inherit from `CMakePresets.json` presets, but not the other way around -
-shared presets must not depend on personal ones.
+A user preset can inherit from a preset of `CMakePresets.json`. A shared
+preset must not depend on a personal one.
 
-**Rule:** if something is needed by the team or CI - put it in
-`CMakePresets.json`. If only for you - put it in `CMakeUserPresets.json`.
-If personal paths leak into a shared preset, a new developer won't be
-able to configure the project without editing a git-tracked file. See the
+**Rule:** put what the team or CI needs into `CMakePresets.json`. Put what
+only you need into `CMakeUserPresets.json`. If a personal path gets into a
+shared preset, a new developer cannot configure the project without an edit
+to a file that git tracks. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
-### Toolchain file (`*.cmake`, via `CMAKE_TOOLCHAIN_FILE`)
+### Toolchain file (`*.cmake`, through `CMAKE_TOOLCHAIN_FILE`)
 
-Owner: SDK vendor or package manager (rarely the project itself).
-See the section "Toolchain files: where they live" for details.
+Owner: the SDK vendor or the package manager, rarely the project itself.
+For details, see the section "Toolchain files: where they live".
 
-A description of a specific toolchain, especially for cross-compilation.
-Target triple, sysroot, paths to compilers, `CMAKE_FIND_ROOT_PATH`,
-`find_package` behavior. Usually provided by a third party
-(e.g. Android NDK, iOS toolchain, or other cross-compilation SDK vendors).
+A toolchain file describes a specific toolchain, mostly for
+cross-compilation: the target triple, the sysroot, the paths to the
+compilers, `CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. A
+third party usually provides it, such as the Android NDK, an iOS
+toolchain, or another vendor of a cross-compilation SDK.
 
-### CMake modules (`cmake/*.cmake`, via `include()`)
+### CMake modules (`cmake/*.cmake`, through `include()`)
 
-Owner: project developer. In git.
+Owner: the project developer. The files are in git.
 
-Custom functions, config fragments, custom find-modules. This is where
-conditional logic goes, such as "configure warnings for the current
-compiler", utility macros, reusable pieces.
+Modules hold custom functions, config fragments, and custom find-modules.
+Conditional logic goes here, such as "configure warnings for the current
+compiler", and so do utility macros and other reusable pieces.
 
 ### Environment variables
 
-Owner: end user (on their machine or in CI). The project documents the required
-variables (e.g. in the README), but does not set their values.
+Owner: the end user, on their machine or in CI. The project documents the
+required variables, such as in the README, but does not set their values.
 
-The last resort, for things that physically have no place in the repo files.
-SDK paths that depend on the user's machine (e.g. `ANDROID_NDK`, custom SDK roots).
+Use environment variables as the last resort, for values that have no place
+in the repository files. An example is an SDK path that depends on the
+machine of the user, such as `ANDROID_NDK` or a custom SDK root.
 
 ### Dependency manager (Conan profiles)
 
-Owner: project developer for dependency manifest
-(`conanfile.py`/`conanfile.txt`, in git);
-end user for build profile (`~/.conan2/profiles/*`) on their machine or CI.
+Owner: the project developer for the dependency manifest
+(`conanfile.py` or `conanfile.txt`, in git). The end user for the build
+profile (`~/.conan2/profiles/*`) on their machine or in CI.
 
-A separate world that describes dependencies and how to build them. The
-profile for dependencies usually differs from the profile for your code.
+The dependency manager describes the dependencies and how to build them.
+The profile for the dependencies usually differs from the profile for your
+code.
 
 ## Rule of thumb: what goes where
 
@@ -101,86 +107,83 @@ profile for dependencies usually differs from the profile for your code.
 | Where things are installed on the user's machine  | Environment vars         |
 | Which dependencies and how to build them          | Conan profile            |
 
-## The key mental distinction: Policy vs. Plumbing
+## The key distinction: policy and plumbing
 
-Most of the confusion in CMake configs comes from mixing two different
-things in one variable:
+Most confusion in CMake configs comes from one variable that mixes two
+different things:
 
-- Policy (project policy) - a decision like "we are strict with
-  warnings", "we use C++23", "we have RTTI disabled",
-  "we don't use exceptions". Does not depend on who builds or where.
-  This is part of the project itself.
+- Policy is a decision of the project, such as "we are strict with
+  warnings", "we use C++23", "we disable RTTI", or "we do not use
+  exceptions". It does not depend on who builds the project or where. It
+  is part of the project itself.
+- Plumbing is the wiring of the build: specific paths, compiler names,
+  output directories, and cache isolation flags. It depends on the machine,
+  the environment, and the specific invocation.
 
-- Plumbing (build wiring) - specific paths, compiler names,
-  output directory locations, cache isolation flags. Depends on the
-  machine, environment, and specific invocation.
+Put policy into `CMakeLists.txt`. Put shared plumbing into
+`CMakePresets.json`, and personal plumbing into `CMakeUserPresets.json`.
 
-Policy → `CMakeLists.txt`.
-Shared plumbing → `CMakePresets.json`.
-Personal plumbing → `CMakeUserPresets.json`.
-
-If it's unclear which category a flag belongs to, ask yourself:
-"Would this decision change if I rebuilt the project tomorrow with the
-same compiler but in a different folder?" If yes - plumbing. If no - policy.
+If you cannot tell the category of a flag, ask: "Does this decision change
+if I rebuild the project tomorrow with the same compiler in a different
+folder?" If yes, the flag is plumbing. If no, it is policy.
 
 ## Reasoning: what should be possible without editing CMakeLists
 
-The goal of a well-structured config is that typical changes to
-"how we build" do not require editing "what we build".
-A good config passes the following scenarios without changes to the
-committed build files (`CMakeLists.txt`, `CMakePresets.json`, and cmake modules):
+In a well-structured config, a typical change to "how we build" needs no
+edit to "what we build". The committed build files are `CMakeLists.txt`,
+`CMakePresets.json`, and the CMake modules. A good config handles these
+changes without an edit to them:
 
-Without touching the project code, the following should be possible:
-
-- Add a new compiler for the same platform - new compiler-preset in
+- Add a new compiler for the same platform: a new compiler preset in
   `CMakeUserPresets.json`.
-- Switch Debug ↔ Release - choose a different preset.
-- Add a sanitizer build - a new preset inheriting the existing one
-  and adding the needed flags via infrastructure the project already
-  provides (interface target, option).
-- Adjust SDK paths for a new developer - their personal
-  `CMakeUserPresets.json` with env vars.
-- Add a new CI config - new preset in `CMakePresets.json`.
-- Bump a dependency version - edit `conanfile`, not CMakeLists.
-- Build with a different set of features - preset with different
-  `cacheVariables` for options the project already defines.
-- Try a newer compiler that emits new warnings without failing the
-  build - `cmake --compile-no-warning-as-error`.
-- Enable a compiler cache - `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
+- Switch between Debug and Release: choose a different preset.
+- Add a sanitizer build: a new preset that inherits the existing one and
+  adds the flags through infrastructure that the project already provides
+  (an interface target or an option).
+- Give a new developer their SDK paths: their personal
+  `CMakeUserPresets.json` with environment variables.
+- Add a new CI config: a new preset in `CMakePresets.json`.
+- Bump a dependency version: edit `conanfile`, not CMakeLists.
+- Build with a different set of features: a preset with different
+  `cacheVariables` for options that the project already defines.
+- Try a newer compiler that emits new warnings, and do not fail the build:
+  `cmake --compile-no-warning-as-error`.
+- Enable a compiler cache: `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
   (see "Compiler cache: a preset setting").
-- Collect build timings - a query and a callback script written by the CI
-  wrapper or by the developer (see "Build time: measure, then optimize").
-- Try another generator or a distributed build - a different `generator`
+- Collect build timings: a query and a callback script that the CI wrapper
+  or the developer writes (see "Build time: measure, then optimize").
+- Try another generator or a distributed build: a different `generator`
   in a preset (see "Scaling beyond one machine").
 
-Requires editing CMakeLists / cmake modules:
+These changes require an edit to CMakeLists or the CMake modules:
 
-- Add a new source file or new target.
-- Add a new dependency (declared in `conanfile` + located via
-  `find_package` in CMake).
-- Change the project's minimum C++ standard.
-- Change the set of warnings (this is policy).
-- Add a new optional feature flag (the option needs to be defined).
-- Change the install structure - what goes where.
+- Add a new source file or a new target.
+- Add a new dependency: declare it in `conanfile` and find it with
+  `find_package` in CMake.
+- Change the minimum C++ standard of the project.
+- Change the set of warnings, because it is policy.
+- Add a new optional feature flag, because the project must define the
+  option.
+- Change the install structure: what goes where.
 
-If adding a new build config requires touching CMakeLists - that
-is a signal that something is either in the wrong place or not
-parameterized. For example, warning flags hard-coded in CMakeLists for
-a specific compiler without conditional logic are a seam that will
-eventually require code edits when a new toolchain is added.
+If a new build config requires an edit to CMakeLists, something is in the
+wrong place or has no parameter. For example, warning flags of one compiler,
+hard-coded in CMakeLists without conditional logic, require a code edit when
+the project adds a new toolchain.
 
-CMakePresets as a contract. This is not just convenience - it is the
-interface between the project and tooling. IDEs (CLion, VS Code, Visual
-Studio) read `CMakePresets.json` and surface presets in their UI.
-CI scripts reference presets by name. When presets are meaningfully
-composed, the project and its users speak the same language.
+CMakePresets is a contract between the project and its tools, not only a
+convenience. IDEs (CLion, VS Code, Visual Studio) read `CMakePresets.json`
+and show its presets in their UI. CI scripts reference presets by name.
+When the presets compose well, the project and its users use the same
+names for the same builds.
 
 ## Examples
 
 ### Warning flags
 
-A classic case of "compiler-specific syntax, but project policy". The
-flag names differ (`-Wall` vs `/W4`), but the decision "be strict" is shared.
+The syntax of a warning flag is specific to the compiler, but the warning
+set is project policy. The flag names differ (`-Wall` against `/W4`), but
+the decision "be strict" is the same.
 
 ```cmake
 # cmake/Warnings.cmake
@@ -212,21 +215,22 @@ add_executable(my_app ...)
 target_link_libraries(my_app PRIVATE project_warnings)
 ```
 
-Why not globally via `CMAKE_CXX_FLAGS`:
+Do not set the warnings globally through `CMAKE_CXX_FLAGS`:
 
-- `CMAKE_CXX_FLAGS` applies to everything compiled in the build tree,
-  including third-party code that Conan or `add_subdirectory` may build.
-  `-Werror` on someone else's code is a classic way to get random CI
-  failures after bumping a dependency that added a new deprecation warning.
-- `cacheVariables` in presets **does not compose**: when inheriting,
-  the last one to set a variable wins - no merging happens. Spreading
-  warnings across compiler-presets leads to them drifting apart quickly.
-- An INTERFACE target gives explicit opt-in: tests or experimental targets
-  can avoid linking to it if you need to temporarily relax warnings.
+- `CMAKE_CXX_FLAGS` applies to everything that the build tree compiles.
+  This includes third-party code that Conan or `add_subdirectory` builds.
+  With `-Werror` on third-party code, CI fails at random after a dependency
+  update adds a new deprecation warning.
+- `cacheVariables` in presets **do not compose**. When a preset inherits
+  another, the last preset that sets a variable wins, and no merge happens.
+  Warnings spread across compiler presets soon differ from each other.
+- An INTERFACE target makes the opt-in explicit. A test or an experimental
+  target can skip the link to it when you must relax the warnings for a
+  time.
 
 ### Warnings as errors
 
-Instead of hand-written `-Werror` / `/WX`, set
+Do not write `-Werror` or `/WX` by hand. Set
 [`CMAKE_COMPILE_WARNING_AS_ERROR`](https://cmake.org/cmake/help/latest/variable/CMAKE_COMPILE_WARNING_AS_ERROR.html)
 (CMake 3.24+) in `CMakeLists.txt`:
 
@@ -234,76 +238,76 @@ Instead of hand-written `-Werror` / `/WX`, set
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
 ```
 
-CMake picks the right flag per compiler, and anyone can relax it for one
-run with `cmake --compile-no-warning-as-error` - no edits to git-tracked
-files.
+CMake picks the right flag for each compiler. Anyone can relax it for one
+run with `cmake --compile-no-warning-as-error`, without an edit to a file
+that git tracks.
 
-- It is not an `INTERFACE_*` property, so linking `project_warnings`
-  does not propagate it. Set the variable; keep the warning list in the
+- It is not an `INTERFACE_*` property, so a link to `project_warnings`
+  does not propagate it. Set the variable, and keep the warning list in the
   INTERFACE target.
-- Like other `CMAKE_*` defaults it leaks into `add_subdirectory` /
-  `FetchContent` deps - set it after them or wrap them in `block()`.
+- Like other `CMAKE_*` defaults, it leaks into `add_subdirectory` and
+  `FetchContent` dependencies. Set it after them, or wrap them in
+  `block()`.
 
 ### Language standard
 
 Set `CMAKE_CXX_STANDARD`, `CMAKE_CXX_STANDARD_REQUIRED ON`, and
-`CMAKE_CXX_EXTENSIONS OFF` in `CMakeLists.txt`. This is a project decision,
-not a per-run decision - everyone who builds the project should get the same
-language version regardless of the preset.
+`CMAKE_CXX_EXTENSIONS OFF` in `CMakeLists.txt`. The standard is a decision
+of the project, not of one run. Everyone who builds the project gets the
+same language version with any preset.
 
 A library that other projects consume through `find_package` also needs
-`target_compile_features(<lib> PUBLIC cxx_std_NN)`: `CMAKE_CXX_STANDARD`
+`target_compile_features(<lib> PUBLIC cxx_std_NN)`. `CMAKE_CXX_STANDARD`
 does not reach the exported package (see "Target-based alternative").
 
 ### `compile_commands.json` for clangd
 
 Set [`CMAKE_EXPORT_COMPILE_COMMANDS`](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html)
-to `ON` in `CMakeLists.txt` - needed always, not per-preset. clangd expects
-this file; without it IDE integration does not work.
+to `ON` in `CMakeLists.txt`, not per preset, because every build needs it.
+clangd reads this file. Without it, the IDE integration does not work.
 
 ## Toolchain files: where they live and who writes them
 
-A toolchain file is a recipe for "how to use a specific compiler for
-a specific target platform". In most projects you don't need to write
-one by hand - it comes ready-made. Three sources, in descending order
-of frequency:
+A toolchain file is a recipe for one compiler and one target platform. Most
+projects do not write one by hand, because it comes ready-made. There are
+three sources, from the most common to the least:
 
-### 1. SDK / compiler vendor
+### 1. SDK or compiler vendor
 
-The most common case. The toolchain is shipped with the SDK and lives
-inside its installation:
+This is the most common case. The SDK ships the toolchain file inside its
+installation:
 
 - Android NDK:
   `$ANDROID_NDK/build/cmake/android.toolchain.cmake`
-- iOS via CMake - typically `ios.toolchain.cmake` from a
-  community project or Apple's own.
+- iOS through CMake: usually `ios.toolchain.cmake` from a community
+  project or from Apple.
 - Other cross-compilation SDKs ship a `<sdk>.toolchain.cmake` inside
   their installation directory.
 
-Owner: SDK vendor. The project only specifies the path.
+Owner: the SDK vendor. The project only gives the path.
 
 ### 2. Package manager
 
-Conan generates its own toolchain files when installing dependencies:
+Conan generates its own toolchain files when it installs dependencies:
 
 - Conan 2: `<build-dir>/conan_toolchain.cmake`, generated by
-  `conan install`. Contains `CMAKE_PREFIX_PATH` for deps found by
-  Conan, flags from the profile, build_type selection.
+  `conan install`. It contains `CMAKE_PREFIX_PATH` for the dependencies
+  that Conan found, the flags from the profile, and the build type.
 
-Owner: package manager. The project configures
-the manager (profiles, manifest); it does not write the file itself.
+Owner: the package manager. The project configures the manager (profiles
+and manifest) and does not write the file itself.
 
 ### Combining toolchain files
 
-CMake accepts only one `CMAKE_TOOLCHAIN_FILE`. If you need to combine
-several (e.g. vendor toolchain + Conan toolchain), options include:
+CMake accepts only one `CMAKE_TOOLCHAIN_FILE`. To combine several, such as
+a vendor toolchain and the Conan toolchain, use one of these options:
 
-- `tools.cmake.cmaketoolchain:user_toolchain` - the recommended
-  Conan 2 approach ([documentation](https://docs.conan.io/2/reference/tools/cmake/cmaketoolchain.html#using-a-custom-toolchain-file)).
-  A list of external toolchain files that Conan includes via `include()`
-  as the first block inside its `conan_toolchain.cmake`.
-  `CMAKE_TOOLCHAIN_FILE` points to `conan_toolchain.cmake`; the vendor
-  toolchain is pulled in via Conan config:
+- `tools.cmake.cmaketoolchain:user_toolchain` is the recommended Conan 2
+  approach ([documentation](https://docs.conan.io/2/reference/tools/cmake/cmaketoolchain.html#using-a-custom-toolchain-file)).
+  It is a list of external toolchain files. Conan includes them with
+  `include()` as the first block of its `conan_toolchain.cmake`.
+  `CMAKE_TOOLCHAIN_FILE` points to `conan_toolchain.cmake`, and the Conan
+  config pulls in the vendor toolchain:
 
   ```ini
   # Conan profile or global.conf
@@ -311,46 +315,46 @@ several (e.g. vendor toolchain + Conan toolchain), options include:
   tools.cmake.cmaketoolchain:user_toolchain=["/path/to/vendor/toolchain.cmake"]
   ```
 
-- `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` (CMake 3.24+) - a CMake-native
-  mechanism for additional files included after the toolchain. Not
-  Conan-specific.
-- Chain via `include()` in your own toolchain wrapper - a thin
-  custom wrapper that includes the needed toolchains in sequence.
+- `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` (CMake 3.24+) is a CMake mechanism
+  for additional files that CMake includes after the toolchain. It does not
+  depend on Conan.
+- A thin toolchain wrapper of your own includes the needed toolchains in
+  sequence with `include()`.
 
-In a typical setup (vendor toolchain + Conan), the canonical approach is
-to set the vendor toolchain via
-`tools.cmake.cmaketoolchain:user_toolchain` in the Conan profile, with
-`CMAKE_TOOLCHAIN_FILE` pointing to `conan_toolchain.cmake`, which in turn
-includes the vendor toolchain.
+For the usual setup of a vendor toolchain and Conan, set the vendor
+toolchain through `tools.cmake.cmaketoolchain:user_toolchain` in the Conan
+profile. `CMAKE_TOOLCHAIN_FILE` then points to `conan_toolchain.cmake`,
+which includes the vendor toolchain.
 
 ## Conan: separating profiles and who initiates what
 
-When a project has a package manager and third-party dependencies,
-there are two possible ways to build them:
+A project with a package manager and third-party dependencies can build
+them in two ways:
 
-1. Via the package manager - Conan resolves and builds
-   deps before CMake even runs.
-2. Via CMake itself - `FetchContent_MakeAvailable()`,
+1. Through the package manager: Conan resolves and builds the dependencies
+   before CMake runs.
+2. Through CMake itself: `FetchContent_MakeAvailable()`,
    `ExternalProject_Add()`, `add_subdirectory(third_party/...)`.
 
-If Conan is already in the project - all external dependencies go through it.
-No exceptions in normal cases.
+If the project already uses Conan, all external dependencies go through
+Conan, apart from the exceptions listed below.
 
 Why:
 
-- Binary cache: Conan caches built dependencies between builds and
-  between machines (via remote). CMake's FetchContent rebuilds from scratch.
-- Separate profile for deps: dependencies can be built in Release
-  even when your project is in Debug, without `-Werror`, with a different
-  C++ standard. With `add_subdirectory`, all of that inherits from the
-  parent CMakeLists (see the section on `CMAKE_*` leaks).
-- Cross-compilation: Conan correctly knows that a cross-compiled build needs
-  target dependencies and a host build needs host ones. CMake
-  FetchContent requires manual logic for each dependency.
-- Versioning: Conan has a lockfile; builds are reproducible.
-- Diamond resolution: if dependencies A and B both pull in
-  different versions of zlib, Conan resolves that. A mix of
-  conan+FetchContent does not - you end up with two zlиbs in one binary.
+- Binary cache: Conan caches built dependencies between builds and between
+  machines through a remote. CMake `FetchContent` rebuilds from scratch.
+- Separate profile for dependencies: Conan can build the dependencies in
+  Release while your project is in Debug, without `-Werror`, and with a
+  different C++ standard. With `add_subdirectory`, the dependencies inherit
+  all of that from the parent CMakeLists (see "`CMAKE_*` leaks into
+  dependencies").
+- Cross-compilation: Conan gives target dependencies to a cross-compiled
+  build and host dependencies to a host build. CMake `FetchContent` needs
+  manual logic for each dependency.
+- Versioning: Conan has a lockfile, so builds are reproducible.
+- Diamond resolution: dependencies A and B can pull in different versions
+  of zlib. Conan resolves the conflict. A mix of Conan and `FetchContent`
+  does not, and the binary gets two copies of zlib.
 
 Typical workflow:
 
@@ -362,88 +366,88 @@ cmake --build --preset my_preset
 
 Conan:
 
-- Resolves `conanfile.txt`/`conanfile.py`.
-- Builds or downloads dependencies.
-- Generates `build/my_preset/conan_toolchain.cmake` and
-  CMake package files.
+- Resolves `conanfile.txt` or `conanfile.py`.
+- Builds or downloads the dependencies.
+- Generates `build/my_preset/conan_toolchain.cmake` and the CMake package
+  files.
 
 CMake:
 
-- Uses the Conan toolchain (via `CMAKE_PROJECT_TOP_LEVEL_INCLUDES`
-  or `CMAKE_TOOLCHAIN_FILE`).
-- In its `CMakeLists.txt` writes a normal
-  `find_package(SomeLib REQUIRED)`, which finds the Conan artifacts.
-- Links via
+- Uses the Conan toolchain through `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` or
+  `CMAKE_TOOLCHAIN_FILE`.
+- Calls a normal `find_package(SomeLib REQUIRED)` in its `CMakeLists.txt`,
+  which finds the Conan artifacts.
+- Links through
   `target_link_libraries(my_app PRIVATE SomeLib::SomeLib)`.
 
-From CMakeLists this looks like a standard find_package integration -
-Conan is "invisible" to the project description itself. This is correct:
-the project knows it needs `OpenSSL`, and does not know (and should not
-need to know) whether it came from the system, from Conan, or was built locally.
+In CMakeLists, this is a standard `find_package` integration, and the
+project description does not see Conan. This is correct: the project knows
+that it needs `OpenSSL`. It does not know, and does not need to know,
+whether `OpenSSL` came from the system, from Conan, or from a local build.
 
-Exceptions where FetchContent is justified:
+`FetchContent` is justified in these cases:
 
-- A header-only utility not available in Conan, where adding it there
-  for a single use is overkill.
-- Build-time tools (code generators, formatters) that are not linked
-  into your binary. Though `tool_requires` in Conan 2 handles this too.
-- The project has no package manager at all.
+- A header-only utility that Conan does not have, when one use does not
+  justify adding it to Conan.
+- Build-time tools, such as code generators and formatters, that do not
+  link into your binary. `tool_requires` in Conan 2 also handles them.
+- The project has no package manager.
 
-Conan profiles for deps vs. your code:
+Conan profiles for the dependencies and for your code:
 
-The build profile for dependencies is not the profile for your code.
-Dependencies are typically built:
+The build profile for the dependencies is not the profile for your code.
+Conan usually builds the dependencies:
 
-- Without `-Werror` (third-party code, third-party deprecation warnings).
-- Often in Release, even when your project is in Debug (faster, and
-  you usually don't debug dependencies).
+- Without `-Werror`, because third-party code has its own deprecation
+  warnings.
+- Often in Release, even when your project is in Debug. The build is faster,
+  and you rarely debug dependencies.
 - With their own warning settings, not yours.
 
-Conan by default uses one profile (`host`) for everything, but you can
-explicitly split it via `--profile:host` and `--profile:build` or via
-custom settings in the profile. For most projects the default behavior
-is sufficient; what matters is not poisoning it with global flags from CMake.
+By default, Conan uses one profile (`host`) for everything. You can split
+it explicitly with `--profile:host` and `--profile:build`, or with custom
+settings in the profile. The default behavior is enough for most projects.
+Do not add global flags from CMake to it.
 
-In presets the integration looks like this:
+In presets, the integration looks like this:
 
 ```json
 "CMAKE_PREFIX_PATH":
   "${sourceDir}/build/${presetName}/conan-dependencies"
 ```
 
-Dependencies live in the build directory, built by Conan, found via
-`find_package` in CMake.
+The dependencies live in the build directory. Conan builds them, and
+`find_package` in CMake finds them.
 
 ## `CMAKE_*` leaks into dependencies
 
-A sharp edge that is easy to miss. The `CMAKE_*` prefix does not mean
-"private CMake system variable". Most `CMAKE_*` variables are
-directory-scoped defaults that are inherited by nested CMakeLists.
+This problem is easy to miss. The `CMAKE_*` prefix does not mean "private
+CMake system variable". Most `CMAKE_*` variables are directory-scoped
+defaults, and nested CMakeLists inherit them.
 
 `set(CMAKE_CXX_STANDARD 23)` in the root CMakeLists leaks into:
 
-- `add_subdirectory(third_party/foo)` → yes, it leaks. If `foo`
-  was written for C++17 and uses something removed or broken in C++23 -
-  it will break.
-- `FetchContent_MakeAvailable(...)` → same, uses `add_subdirectory`
-  internally.
-- `find_package(...)` for already-built libs → no leak; the library
+- `add_subdirectory(third_party/foo)`: yes, it leaks. If `foo` targets
+  C++17 and uses something that C++23 removed or broke, its build fails.
+- `FetchContent_MakeAvailable(...)`: yes, because it calls
+  `add_subdirectory` internally.
+- `find_package(...)` for already-built libraries: no, because the library
   is already compiled.
-- `ExternalProject_Add(...)` → no leak; launches CMake as a
-  subprocess with a clean environment.
-- Conan-built deps → no leak; Conan builds them separately with its
-  own profile, before your CMake runs.
+- `ExternalProject_Add(...)`: no, because it runs CMake as a subprocess
+  with a clean environment.
+- Dependencies that Conan builds: no, because Conan builds them separately
+  with its own profile before your CMake runs.
 
-So leaks are real for in-tree source deps. This is one more argument for
-"dependencies via Conan, not via `add_subdirectory`".
+So the leaks are real for in-tree source dependencies. This is one more
+reason to get dependencies through Conan, not through `add_subdirectory`.
 
-Also leaks in the same way: `CMAKE_CXX_FLAGS`, `CMAKE_CXX_EXTENSIONS`,
-`CMAKE_POSITION_INDEPENDENT_CODE`,
+These variables leak in the same way: `CMAKE_CXX_FLAGS`,
+`CMAKE_CXX_EXTENSIONS`, `CMAKE_POSITION_INDEPENDENT_CODE`,
 `CMAKE_INTERPROCEDURAL_OPTIMIZATION`, and most compiler defaults.
 
-### Local protection via `block()`
+### Local protection through `block()`
 
-CMake 3.25+ lets you create a variable scope:
+CMake 3.25+ can create a variable scope:
 
 ```cmake
 block()
@@ -453,66 +457,68 @@ block()
 endblock()
 ```
 
-After exiting `block()`, `CMAKE_CXX_STANDARD` reverts to your value.
+After `block()` ends, `CMAKE_CXX_STANDARD` returns to your value.
 
 ### Target-based alternative
 
-Modern CMake suggests: don't set `CMAKE_CXX_STANDARD` globally at all;
-instead declare the requirement at the target level:
+Modern CMake recommends this: do not set `CMAKE_CXX_STANDARD` globally.
+Declare the requirement on the target instead:
 
 ```cmake
 add_library(my_lib ...)
 target_compile_features(my_lib PUBLIC cxx_std_23)
 ```
 
-`cxx_std_23` is a minimum requirement, not a forced value. Consumers
-via PUBLIC get "I need a compiler with at least C++23", but the specific
-standard can be raised higher.
+`cxx_std_23` is a minimum requirement, not a fixed value. A `PUBLIC`
+consumer gets the requirement "a compiler with at least C++23", and can
+build with a higher standard.
 
 It also works on INTERFACE libraries:
 `target_compile_features(my_iface INTERFACE cxx_std_23)`.
 
-`CMAKE_CXX_STANDARD` only initializes the `CXX_STANDARD` property of
-targets in this build. It is not a usage requirement, so
-`install(EXPORT)` does not record it. A consumer of the installed package
-compiles with its own default standard: with GCC 13 that is C++17, and a
-public header that uses C++20 fails to compile there. A requirement set
-with `target_compile_features(... PUBLIC ...)` is exported as
-`INTERFACE_COMPILE_FEATURES` and reaches every consumer.
+`CMAKE_CXX_STANDARD` only initializes the `CXX_STANDARD` property of the
+targets in this build. It is not a usage requirement, so `install(EXPORT)`
+does not record it. A consumer of the installed package compiles with its
+own default standard. With GCC 13 that is C++17, and a public header that
+uses C++20 fails to compile there. `install(EXPORT)` exports a requirement
+of `target_compile_features(... PUBLIC ...)` as
+`INTERFACE_COMPILE_FEATURES`, so it reaches every consumer.
 
-Pragmatic compromise:
+Practical compromise:
 
-- `set(CMAKE_CXX_STANDARD 23)` globally as a default for your own code -
-  convenient and readable.
-- `target_compile_features(<lib> PUBLIC cxx_std_23)` on every library
-  that is installed or exported, in addition to the global default.
-- `block()` for cases where a dep needs something different and
-  `add_subdirectory` can't be avoided.
-- First priority - **don't use `add_subdirectory` for third-party**,
-  so the question of leaks doesn't arise at all. Conan covers this
-  for most cases.
+- `set(CMAKE_CXX_STANDARD 23)` globally, as the default for your own code.
+  It is short and readable.
+- `target_compile_features(<lib> PUBLIC cxx_std_23)` on every library that
+  the project installs or exports, in addition to the global default.
+- `block()` where a dependency needs a different value and you cannot
+  avoid `add_subdirectory`.
+- First priority: **do not use `add_subdirectory` for third-party code**,
+  and the leaks do not happen. Conan covers most cases.
 
 ## Source tree mirrors the target graph
 
-Targets are the logical structure of the project; directories are the
-physical one. They must describe the same thing. A reader should be able
-to predict the list of targets from `tree`, and find any target's code
-without reading CMake. When the two diverge, every basic question -
-"which target is this file part of", "what rebuilds if I change it",
-"who is allowed to include this header" - requires reverse-engineering
-`CMakeLists.txt`.
+Targets are the logical structure of the project, and directories are the
+physical one. Both must describe the same thing. A reader must be able to
+predict the list of targets from `tree`, and find the code of any target
+without reading CMake. When the two differ, the reader must reverse-engineer
+`CMakeLists.txt` to answer each basic question:
+
+- Which target owns this file?
+- What rebuilds if I change it?
+- Who can include this header?
 
 Rules:
 
-- One target - one directory. Each library or executable is defined
-  in its own directory's `CMakeLists.txt`, pulled in via
-  `add_subdirectory`. The directory name matches the target name
-  (modulo a namespace prefix like `myproj_`).
+- One target has one directory. Define each library or executable in the
+  `CMakeLists.txt` of its own directory, and pull it in through
+  `add_subdirectory`. The directory name matches the target name, apart
+  from a namespace prefix such as `myproj_`.
 - A target's sources live under its directory. No `../` paths in
   `add_library` / `add_executable` / `target_sources`, and no sources
   from other directories listed in the root `CMakeLists.txt`.
 - A file belongs to exactly one target. If two targets need the same
-  source, it is a third target - link it, don't compile it twice.
+  source, that source is a third target. Link it, and do not compile it
+  twice.
 - Headers are reached through linking, not through paths. Public
   headers live in `<target_dir>/include/<target_name>/`, private ones
   next to the sources. Declare the public ones as a header file set
@@ -548,8 +554,8 @@ apps/
 tests/                  # tests spanning several targets
 ```
 
-Legitimate exceptions - the rule relaxes to "a directory holds one
-*kind* of target", created by a loop or a helper function:
+In these exceptions, the rule relaxes to "a directory holds one *kind* of
+target", which a loop or a helper function creates:
 
 - `examples/`, `tools/` with many small homogeneous executables.
 - Top-level `tests/` with tests that span several targets (see
@@ -574,9 +580,9 @@ Why colocation is the default:
 
 - Access to internals without breaking encapsulation. A test in the
   component's directory includes its private headers directly. A test
-  in a separate tree needs `target_include_directories` into another
-  target's sources - the hidden dependency described in "Source tree
-  mirrors the target graph".
+  in a separate tree needs `target_include_directories` into the sources
+  of another target. This is the hidden dependency that "Source tree
+  mirrors the target graph" describes.
 - A missing test is visible. `parser.cpp` without
   `parser_test.cpp` next to it stands out in a listing and in review.
 - No drift. A mirrored `tests/` tree goes stale: a source file is
@@ -587,9 +593,9 @@ Why colocation is the default:
 
 ### Where a test goes
 
-The granularity is the subject of the test - what it makes
-assertions about - not every class it touches. A unit test may use
-collaborators; that does not make it an integration test.
+The subject of the test sets its place: the code that its assertions are
+about, not every class that it touches. A unit test can use collaborators,
+and it is still a unit test.
 
 | Subject of the test                   | Location                                 | List                         |
 | ------------------------------------- | ---------------------------------------- | ---------------------------- |
@@ -618,11 +624,11 @@ tests/
 
 ### Two lists per component, runners chosen by the consumer
 
-Each component exposes its tests as two `OBJECT` libraries with no
-`main()` - one per kind. The list of test files lives in the
-component's own `CMakeLists.txt`: adding a test touches only the
-component, which matters when the component is a git submodule - the
-parent repository only moves the submodule commit.
+Each component exposes its tests as two `OBJECT` libraries without
+`main()`, one for each kind. The list of test files lives in the
+`CMakeLists.txt` of the component, so a new test changes only the
+component. This matters when the component is a git submodule: the parent
+repository only moves the submodule commit.
 
 ```cmake
 # libs/core/CMakeLists.txt
@@ -662,22 +668,22 @@ target_link_libraries(integration_tests PRIVATE
 gtest_discover_tests(integration_tests PROPERTIES LABELS integration)
 ```
 
-`ctest -L unit` then runs only unit tests. One runner per kind (or per
-component) keeps the number of link steps low; one executable per test
-file means dozens of slow C++ links.
+`ctest -L unit` then runs only unit tests. One runner per kind, or per
+component, keeps the number of link steps low. One executable per test file
+means dozens of slow C++ links.
 
 ### Pitfall: tests that silently disappear
 
-Test frameworks register tests through static initializers in files
-nothing else references. Both of the following build without errors
-and produce a runner with zero tests:
+Test frameworks register tests through static initializers in files that
+no other code references. Both of these cases build without errors and
+produce a runner with zero tests:
 
-- `STATIC` test library. The linker pulls an object file out of a
-  static archive only to resolve a referenced symbol; test files have
-  none, so they are dropped. Use `OBJECT`, or link the archive with
+- `STATIC` test library. The linker takes an object file from a static
+  archive only to resolve a referenced symbol. Test files have no such
+  symbol, so the linker drops them. Use `OBJECT`, or link the archive with
   `$<LINK_LIBRARY:WHOLE_ARCHIVE,core_unit_tests>` (CMake 3.24+).
-- `OBJECT` library linked transitively. Its objects are added only
-  to the target that links it directly. Collecting test libraries in an
+- `OBJECT` library linked transitively. CMake adds its objects only to
+  the target that links it directly. Collecting test libraries in an
   `INTERFACE` aggregator and linking that to the runner loses them all.
   Link the test libraries to the runner directly, or use the helper
   below.
@@ -700,9 +706,9 @@ function(source_set name)
 endfunction()
 ```
 
-With `source_set(core_unit_tests ...)`, test sets can be collected
-through an `INTERFACE` aggregator or a chain of other test sets, and a
-set reachable by two paths is linked once.
+With `source_set(core_unit_tests ...)`, you can collect test sets
+through an `INTERFACE` aggregator or a chain of other test sets. A set that
+two paths reach is linked once.
 
 Use `source_set()` only for targets that nothing links except a final
 binary: the `<target>_unit_tests` and `<target>_integration_tests`
@@ -719,10 +725,10 @@ helpers (fixtures, mocks) `STATIC` libraries instead.
 Do not let the component add its tests to the parent's runner itself
 (`target_sources(unit_tests ...)` from the submodule, or a global
 property registry). It works, but the component then depends on the
-name of its consumer's target and cannot be reused elsewhere. One
+target name of its consumer, and no other project can reuse it. One
 `target_link_libraries` line per component in the parent is the right
-price: adding a component touches the parent anyway (`add_subdirectory`),
-adding a test does not.
+price. A new component changes the parent anyway (`add_subdirectory`), and
+a new test does not.
 
 ## Installable libraries
 
@@ -762,15 +768,15 @@ target_link_libraries(viewer PRIVATE Imaging::image)
 ```
 
 - Header file set over `target_include_directories`. A plain include
-  path into the source tree makes `install(EXPORT)` fail; the
+  path into the source tree makes `install(EXPORT)` fail. The
   workaround is a pair of `$<BUILD_INTERFACE:...>` and
   `$<INSTALL_INTERFACE:...>` expressions plus a separate
   `install(DIRECTORY)`. A `FILE_SET HEADERS` gives the right path in
   both trees and installs exactly the declared headers.
-- Namespace and `ALIAS`. The installed target is `Imaging::image`;
+- Namespace and `ALIAS`. The installed target is `Imaging::image`.
   `add_library(Imaging::image ALIAS image)` gives in-tree consumers the
-  same name, so moving a consumer between the build tree and an installed
-  package changes no `target_link_libraries` line. A name with `::`
+  same name. A consumer then moves between the build tree and an installed
+  package without a change to a `target_link_libraries` line. A name with `::`
   that does not resolve to a target is an error at generate time, while
   a plain name silently turns into a `-limage` linker flag.
 - `CONFIG` mode in `find_package` for packages that ship a CMake config.
@@ -783,8 +789,8 @@ target_link_libraries(viewer PRIVATE Imaging::image)
   dependency.
 - CPS (Common Package Specification) metadata is an addition, not a
   replacement. `install(PACKAGE_INFO <name> EXPORT <export>)` (CMake
-  4.3+) writes a JSON description that tools other than CMake can read;
-  keep the CMake config files for consumers that do not read CPS yet.
+  4.3+) writes a JSON description that tools other than CMake can read.
+  Keep the CMake config files for consumers that do not read CPS yet.
   See "CPS" below.
 
 ### CPS
@@ -802,14 +808,15 @@ export(PACKAGE_INFO zwrap EXPORT zwrap)    # build tree
 
 If `zwrap` links `zlib-ng::zlib`, the CPS file records `zlib-ng` in a
 `requires` entry. A consumer calls `find_package(zwrap REQUIRED)` and links
-`zwrap::zwrap`; it does not mention `zlib-ng`, and CMake still finds it.
+`zwrap::zwrap`. The consumer does not mention `zlib-ng`, and CMake still
+finds it.
 
 - `find_package()` (4.3+) searches for and imports CPS packages the same
   way as CMake configs. The consumer's `CMakeLists.txt` does not change.
 - `export(PACKAGE_INFO <name> EXPORT <export>)` writes the CPS file into
   the `cps/<name>` subdirectory of the build tree, for consumers that use
   your build directory without installing. `install(PACKAGE_INFO ...)`
-  writes the install-tree file; the two files can differ.
+  writes the install-tree file. The two files can differ.
 - Header file sets are exported to CPS (4.5+), and `find_package()` imports
   CPS executable components.
 - Package metadata can come from `project()`: its `COMPAT_VERSION` and
@@ -832,7 +839,7 @@ If `zwrap` links `zlib-ng::zlib`, the CPS file records `zlib-ng` in a
 A software bill of materials lists what a binary is built from: packages,
 versions, relationships. `install(SBOM <name> EXPORTS <export>...)` (CMake
 4.5+) generates it at install time from the target graph, next to the
-installed exports; `export(SBOM)` does the same for the build tree. The
+installed exports. `export(SBOM)` does the same for the build tree. The
 default format is SPDX 3.0.1 in JSON-LD (`FORMAT`).
 
 A packager can switch SBOM generation on without editing the project:
@@ -900,19 +907,19 @@ Header units are not supported.
   internal partition, which must be in the `CXX_MODULES` file set.
 - Installing: `install(TARGETS)` needs an explicit `DESTINATION` for the
   `CXX_MODULES` file set, and `install(EXPORT)` needs
-  `CXX_MODULES_DIRECTORY`; without it, consumers cannot import the
+  `CXX_MODULES_DIRECTORY`. Without it, consumers cannot import the
   modules. The Visual Studio generators do not support exporting modules.
 - The toolchain must provide the module scanner. GCC and MSVC scan through
-  an option of the compiler itself; Clang uses a separate `clang-scan-deps`
+  an option of the compiler itself. Clang uses a separate `clang-scan-deps`
   program. Some packagings place it where CMake does not find it, and
   scanning then fails. Check that `clang-scan-deps` of the same LLVM
   installation is available next to the compiler.
-- Modules turn compilation into a scheduling problem: a module interface
-  must be built before every unit that imports it, so a module with many
-  importers becomes the long pole of the build. Keep interfaces small, move
+- Modules turn compilation into a scheduling problem. A module interface
+  must be built before every unit that imports it. So a module with many
+  importers becomes the longest chain of the build. Keep interfaces small, move
   definitions into implementation units, and check the trace (see "Build
   time: measure, then optimize") for modules that block the build.
-- Macros still need `#include`; header units are not supported, so a
+- Macros still need `#include`. CMake does not support header units, so a
   project that moves to `import` keeps a thin macro header.
 - A C++20 project that does not use modules yet: put
   `set(CMAKE_CXX_SCAN_FOR_MODULES 0)` near the top of the top-level
@@ -936,18 +943,18 @@ target, and C++23.
 
 ## Preprocessor definitions: scope and volatility
 
-A `-D` flag is part of the compile command of every translation unit
-that sees it. Change its value and every such TU is recompiled, and
-every compiler cache (ccache, sccache, remote caches) misses. A global
-define that changes on every commit - git hash, build number, build
-date - turns every build into a full rebuild and drops the CI cache hit
-rate to zero.
+A `-D` flag is part of the compile command of every translation unit (TU)
+that sees it. When its value changes, every such TU recompiles, and every
+compiler cache (ccache, sccache, remote caches) misses. Some global
+defines change on every commit: the git hash, the build number, the build
+date. Such a define turns every build into a full rebuild and drops the CI
+cache hit rate to zero.
 
-The same applies to a header: moving the value from `-D` into
-`inline constexpr auto git_hash = "..."` in a header replaces a
-preprocessor macro with a language construct, but every includer still
-recompiles on every commit. What protects the cache is not the syntax
-but how many TUs depend on the value.
+The same applies to a header. You can move the value from `-D` into
+`inline constexpr auto git_hash = "..."` in a header. This replaces a
+preprocessor macro with a language construct, but every file that includes
+the header still recompiles on every commit. The number of TUs that depend
+on the value protects the cache, not the syntax.
 
 Classify each definition by how often it changes and what it affects:
 
@@ -959,8 +966,9 @@ Classify each definition by how often it changes and what it affects:
 
 ### Volatile metadata: compilation firewall
 
-Declaration in a stable header, value in exactly one generated source.
-A new commit recompiles one file and relinks; nothing else changes.
+Put the declaration in a stable header, and the value in exactly one
+generated source. A new commit then recompiles one file and relinks, and
+nothing else changes.
 
 ```cpp
 // libs/buildinfo/include/buildinfo/buildinfo.hpp - never changes
@@ -986,33 +994,33 @@ add_dependencies(buildinfo buildinfo_gen)
 target_include_directories(buildinfo PUBLIC include)
 ```
 
-`GenBuildInfo.cmake` gets the hash via `execute_process(git rev-parse)`
-and writes the file via `configure_file`, which leaves the output
-untouched when the content is the same - no spurious rebuilds. Running
-at build time (not configure time) keeps the hash from going stale
-after a commit without re-running CMake.
+`GenBuildInfo.cmake` gets the hash through `execute_process(git rev-parse)`
+and writes the file through `configure_file`. `configure_file` does not
+touch the output when the content is the same, so no extra rebuild happens.
+The script runs at build time, not at configure time. So the hash stays
+current after a commit even when CMake does not run again.
 
-Avoid `__DATE__` / `__TIME__`: they make every build unique, which
-breaks both caching and reproducible builds. If a timestamp is needed,
-take it from `SOURCE_DATE_EPOCH` in the same generated source.
+Do not use `__DATE__` or `__TIME__`. They make every build unique, which
+breaks both caching and reproducible builds. If you need a timestamp, take
+it from `SOURCE_DATE_EPOCH` in the same generated source.
 
 ### Stable flags: target scope, language over preprocessor
 
 - Scope to the target that needs the flag, with explicit visibility:
   `PRIVATE` unless the flag changes the target's public headers.
 - Prefer a generated config header of the owning target with
-  `inline constexpr bool with_tls = ...;` and `if constexpr` over
-  `#ifdef`: both branches are type-checked, typos are compile errors,
-  and the flag is a named, scoped symbol instead of a global token.
+  `inline constexpr bool with_tls = ...;` and `if constexpr` to `#ifdef`.
+  The compiler type-checks both branches, a typo is a compile error, and
+  the flag is a named, scoped symbol instead of a global token.
 - Keep `#if` only where the disabled branch cannot compile at all
   (missing platform headers or APIs).
 
 ### Not per source file
 
 `set_source_files_properties(... COMPILE_DEFINITIONS ...)` looks like
-the tightest possible scope, but it is an ODR hazard: two TUs of one
-target that include the same header with an `inline` function or a
-class definition see different code under the same name. The linker
+the narrowest scope, but it can break the one definition rule (ODR). Two
+TUs of one target can include the same header with an `inline` function or
+a class definition. Then they see different code under the same name. The linker
 silently picks one. The smallest safe scope for a definition that can
 reach a header is the target.
 
@@ -1028,7 +1036,7 @@ hurt caching.
 
 ### Compiler cache: a preset setting
 
-The rules above keep compile commands stable; a compiler cache turns that
+The rules above keep compile commands stable. A compiler cache turns that
 into reused results. Which cache to use, and whether to use one at all,
 depends on the machine and the CI, so it is plumbing: set it in a preset,
 not in `CMakeLists.txt`.
@@ -1087,8 +1095,8 @@ Visual Studio generators.
   `postCMakeWorkflow`, `postCTest`. A hook fires only for the matching
   entry point, so run the build through `cmake --build`, the tests through
   `ctest`, and the install through `cmake --install`. The `postBuild` hook
-  runs its callback in the background, so the callback's console output is
-  lost; for a summary printed at the end of a developer's build use
+  runs its callback in the background, so the console output of the
+  callback is lost. For a summary at the end of a developer build, use
   `postCMakeBuild`.
 - Indexing writes an index file that lists the snippets created since the
   previous indexing, runs every callback with the index path appended as the
@@ -1128,11 +1136,12 @@ depends on the machine and the CI, so it is plumbing.
 - Do not make a project-level callback upload anything. A callback declared
   in `CMakeLists.txt` runs arbitrary commands on every build of every
   developer. Let it at most write a local summary into the build directory.
-- Collecting from developer machines (for example to find out whether five
-  minute links are everyone's problem or one laptop) needs the team's
-  agreement. Tag each record with the preset, the compiler, the linker, the
-  compiler cache state (`CUSTOM_CONTENT`), and the host (`staticSystemInformation`);
-  without tags, laptop and CI numbers mix into noise.
+- Get the agreement of the team before you collect data from developer
+  machines, for example to find whether five-minute links slow everyone or
+  one laptop. Tag each record with the preset, the compiler, the linker,
+  the compiler cache state (`CUSTOM_CONTENT`), and the host
+  (`staticSystemInformation`). Without tags, laptop and CI numbers mix into
+  noise.
 
 ### Wiring it into CI
 
@@ -1181,13 +1190,13 @@ timings and compare only builds with a similar rate.
 | What the data shows                           | Lever                                                                                                      |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Idle cores in the trace while work is waiting | Unneeded build-order edges, see "Waiting for work that is not needed yet"                                  |
-| One target is a long pole, others wait for it | Get it prebuilt from the package manager                                                                   |
+| One target is the longest chain, others wait  | Get it prebuilt from the package manager                                                                   |
 | `install` takes minutes                       | Stripping and RPATH rewriting run at install time: parallel install, see below                              |
-| Tests run one after another                   | `ctest --parallel` (or `CTEST_PARALLEL_LEVEL`, or `jobs` in a test preset); `RESOURCE_LOCK` only for real conflicts |
+| Tests run one after another                   | `ctest --parallel` (or `CTEST_PARALLEL_LEVEL`, or `jobs` in a test preset), and `RESOURCE_LOCK` only for real conflicts |
 | A few translation units dominate compile time | `compileTrace` (Clang, 4.4+): the per-file trace shows the headers and templates behind the time           |
 | CI builds everything to run one test          | `test_prep/<test-name>` and `install_prep/<component>` (on by default in 4.5+) build only what that step needs |
 | The same tests rerun though nothing changed   | `ctest --out-of-date` (4.5+), see below                                                                    |
-| Link time dominates                           | A faster linker (lld, mold) as preset plumbing; compare two presets in one trace                           |
+| Link time dominates                           | A faster linker (lld, mold) as preset plumbing. Compare two presets in one trace                           |
 | Compile time dominates, cache misses          | A volatile compile command, see "Preprocessor definitions: scope and volatility"                           |
 | Configure time dominates                      | See "Configure time"                                                                                       |
 
@@ -1237,23 +1246,24 @@ with the same `--parallel` value.
 `ctest --out-of-date` (4.5+) runs only the tests whose recorded build
 dependencies are newer than the last run of the test. The dependencies are
 the executables and targets in the `COMMAND`, plus the targets and files
-given in `BUILD_DEPENDS` of `add_test()` or `discover_tests()`;
-`gtest_discover_tests()` records the test executable itself. A test without
-known build dependencies is excluded whenever the option is given, so add
-`BUILD_DEPENDS` for tests that run scripts or read generated files.
-Combine it with `test_prep/all` so that only the needed targets are built.
+given in `BUILD_DEPENDS` of `add_test()` or `discover_tests()`.
+`gtest_discover_tests()` records the test executable itself. With the
+option, CTest skips every test without known build dependencies. So add
+`BUILD_DEPENDS` to the tests that run scripts or read generated files.
+Combine the option with `test_prep/all` so that the build makes only the
+needed targets.
 
 ### Parallel install
 
 A parallel install needs two steps. Enable the global property
 `INSTALL_PARALLEL` (3.30+) in the project, then run
-`cmake --install <build> --parallel <jobs>` (3.31+); the environment
+`cmake --install <build> --parallel <jobs>` (3.31+). The environment
 variable `CMAKE_INSTALL_PARALLEL_LEVEL` sets a default. Install rules of
 different directories then run in no fixed order. Do not enable it if an
 `install(CODE)` or `install(SCRIPT)` depends on files or variables from an
 earlier `install()` in another directory. Before 4.5, `cmake --install`
-reported success for a parallel install even when an install script failed;
-on older versions, check the installed files instead of the exit code.
+reported success for a parallel install even when an install script failed.
+On older versions, check the installed files instead of the exit code.
 
 ## Configure time
 
@@ -1269,10 +1279,10 @@ and repeatable.
   and open the file in Perfetto.
 - Put expensive probing behind a cache variable: `execute_process` that
   inspects the machine, `try_compile`, SDK discovery. CMake already caches
-  `try_compile` and platform checks; custom code does not get this for free.
-- Keep the network out of configure. A toolchain file or provider that
-  queries a package manager on every run (some do) costs time on every
-  edit; report it upstream and ask for the result to be cached.
+  `try_compile` and platform checks. Custom code does not get this for free.
+- Keep the network out of configure. Some toolchain files and providers
+  query a package manager on every run, which costs time on every edit.
+  Report such a file upstream and ask the authors to cache the result.
 - Keep the build tree between CI runs on a dedicated agent. A clean tree
   repeats compiler detection and feature checks every time. A reused tree
   can go stale when the image changes: set the environment variable
@@ -1290,8 +1300,8 @@ and repeatable.
   client can set breakpoints, step through CMake code, and inspect
   variables. A failed configure in a supporting IDE offers the call stack.
 - `cmake_language(PRINT_VARIABLES)`, `PRINT_TARGETS`, and `PRINT_PROPERTIES`
-  (4.5+) print variables, existing targets, and properties in readable form;
-  they replace `cmake_print_variables()` and `cmake_print_properties()`.
+  (4.5+) print variables, existing targets, and properties in readable form.
+  They replace `cmake_print_variables()` and `cmake_print_properties()`.
 - `--trace-expand` on a big project writes gigabytes. Narrow it with
   `--trace-source=<file>`, or use the debugger.
 - Never expose the debug port to a network: the debugger runs any CMake
@@ -1308,12 +1318,12 @@ The generator is plumbing, so choose it in a preset, never in
 `CMakeLists.txt`.
 
 - Ninja is the default for local and CI builds. Module scanning works with
-  the Ninja generators and Visual Studio 2022+; `import std` only with
-  Ninja.
+  the Ninja generators and Visual Studio 2022+. `import std` works only
+  with Ninja.
 - The FASTBuild generator (4.2+) adds parallel and distributed builds with
   caching and little setup: set `CMAKE_FASTBUILD_CACHE_PATH` (or the
   `FASTBUILD_CACHE_PATH` environment variable) and build with
-  `cmake --build <dir> -- -cache`; FASTBuild's own `-dist` flag turns on
+  `cmake --build <dir> -- -cache`. The `-dist` flag of FASTBuild turns on
   distribution, and the target properties `FASTBUILD_CACHING` and
   `FASTBUILD_DISTRIBUTION` opt a single target out. It is not in the list
   of generators that scan C++ modules, so a project that uses modules stays
@@ -1341,8 +1351,8 @@ add_subdirectory(libs/core)
 add_subdirectory(libs/net)   # target_link_libraries(net PUBLIC core)
 ```
 
-The `net` → `core` dependency in the bad version is invisible:
-it exists only as an include path and a compiled-twice file.
+In the bad version, the dependency of `net` on `core` is hidden. It exists
+only as an include path and as a file that two targets compile.
 
 ### `CMAKE_CXX_FLAGS` in presets with everything in it
 
@@ -1350,10 +1360,10 @@ it exists only as an include path and a compiled-twice file.
 "CMAKE_CXX_FLAGS": "-Werror -Wall -Wextra ... -fsanitize=address ..."
 ```
 
-- Applies globally, catches warnings from third-party code.
-- Does not compose - if another preset also touches `CMAKE_CXX_FLAGS`,
-  they overwrite each other.
-- Hides project policy in build configs where it is hard to find.
+- It applies globally and catches warnings from third-party code.
+- It does not compose. If another preset also sets `CMAKE_CXX_FLAGS`, the
+  two presets overwrite each other.
+- It hides project policy in build configs, where it is hard to find.
 
 ### Hard-coded paths
 
@@ -1361,21 +1371,21 @@ it exists only as an include path and a compiled-twice file.
 "CMAKE_PREFIX_PATH": "/home/user/my-sdk/1.0/linux"
 ```
 
-Only works for the author. Better:
+This path works only for the author. Use an environment variable instead:
 
 ```json
 "CMAKE_PREFIX_PATH": "$env{MY_SDK_ROOT}/linux"
 ```
 
-With explicit documentation of which env vars the user must set, or
-with a reasonable fallback via `$penv{X}`.
+Document which environment variables the user must set, or give a
+reasonable fallback through `$penv{X}`.
 
 ### Duplicating flags across presets
 
 If the same `-Werror` lives in `clang_native_dev`,
-`clang_native_release`, `gcc_dev`, `gcc_release` - sooner or later
-they will drift apart. Single source of truth: `CMAKE_COMPILE_WARNING_AS_ERROR`
-in CMakeLists (see "Warnings as errors").
+`clang_native_release`, `gcc_dev`, and `gcc_release`, the presets drift
+apart over time. Keep one source: `CMAKE_COMPILE_WARNING_AS_ERROR` in
+CMakeLists (see "Warnings as errors").
 
 ### Old-style directory commands instead of targets
 
@@ -1389,7 +1399,8 @@ target_include_directories(my_lib PUBLIC include)
 target_compile_definitions(my_lib PRIVATE FEATURE_X=1)
 ```
 
-With explicit visibility (`PRIVATE`/`PUBLIC`/`INTERFACE`).
+Each target command takes an explicit visibility: `PRIVATE`, `PUBLIC`, or
+`INTERFACE`.
 
 CMake 4.5 reports these commands with the `CMD_NON_TARGET_DIRECTIVE`
 diagnostic: `-Wnon-target-directive` on the command line, or
@@ -1422,8 +1433,7 @@ endblock()
 
 This works in simple cases but skips important platform variables:
 `CMAKE_SYSTEM_NAME`, sysroot, `CMAKE_FIND_ROOT_PATH`, `find_package`
-behavior. For cross-compilation it is better to specify the toolchain
-file explicitly:
+behavior. For cross-compilation, give the toolchain file explicitly:
 
 ```json
 "CMAKE_TOOLCHAIN_FILE":
@@ -1459,34 +1469,35 @@ run through a workflow.
 
 Project level (`CMakeLists.txt`):
 
-- [ ] `cmake_minimum_required` is set; the version is not ancient.
-- [ ] C++ standard is set in CMakeLists, not via flags.
+- [ ] `cmake_minimum_required` is set to a recent version.
+- [ ] The C++ standard is set in CMakeLists, not through flags.
 - [ ] Every installed or exported library declares
       `target_compile_features(<lib> PUBLIC cxx_std_NN)`.
 - [ ] Warnings are extracted into an INTERFACE target and applied explicitly.
-- [ ] Warnings-as-errors via `CMAKE_COMPILE_WARNING_AS_ERROR`, not a
-      hand-written `-Werror` / `/WX`.
-- [ ] `CMAKE_EXPORT_COMPILE_COMMANDS ON`.
-- [ ] Dependencies via `target_link_libraries` with explicit visibility.
-- [ ] Public headers via `FILE_SET HEADERS`; other include paths via
-      `target_include_directories`, never directory-wide.
-- [ ] LTO/sanitizers - per-target and conditional, not via a global flag.
-- [ ] If `add_subdirectory` is used for in-tree source deps - wrapped
-      in `block()` to protect against `CMAKE_*` leaks.
+- [ ] Warnings as errors come from `CMAKE_COMPILE_WARNING_AS_ERROR`, not
+      from a hand-written `-Werror` or `/WX`.
+- [ ] `CMAKE_EXPORT_COMPILE_COMMANDS` is `ON`.
+- [ ] Dependencies go through `target_link_libraries` with explicit visibility.
+- [ ] Public headers are in `FILE_SET HEADERS`. Other include paths go
+      through `target_include_directories`, never directory-wide.
+- [ ] LTO and sanitizers are per target and conditional, not a global flag.
+- [ ] Each `add_subdirectory` of an in-tree source dependency is wrapped
+      in `block()` against `CMAKE_*` leaks.
 
 Source layout:
 
-- [ ] Each library/executable target is defined in its own directory,
-      named after the target (exceptions: `examples/`, `tools/`, top-level `tests/`).
+- [ ] Each library or executable target is defined in its own directory,
+      named after the target. Exceptions: `examples/`, `tools/`, top-level
+      `tests/`.
 - [ ] No `../` paths or foreign-directory sources in target definitions.
 - [ ] No source file is compiled into more than one target.
-- [ ] Public headers in `<target>/include/<target>/`; no
-      `target_include_directories` pointing into another target's tree.
+- [ ] Public headers are in `<target>/include/<target>/`. No
+      `target_include_directories` points into the tree of another target.
 
 Tests:
 
-- [ ] Unit tests are `<stem>_test.cpp` next to `<stem>.cpp`; tests of
-      several classes are in `<target_dir>/tests/`; cross-target tests
+- [ ] Unit tests are `<stem>_test.cpp` next to `<stem>.cpp`. Tests of
+      several classes are in `<target_dir>/tests/`, and cross-target tests
       in top-level `tests/`. No mirrored test tree.
 - [ ] Each component exposes `<target>_unit_tests` and
       `<target>_integration_tests` as `OBJECT` libraries without `main()`,
@@ -1494,18 +1505,18 @@ Tests:
 - [ ] Test libraries reach runners directly or through `source_set()`
       (no `STATIC` without `WHOLE_ARCHIVE`, no plain `OBJECT` behind an
       `INTERFACE` aggregator).
-- [ ] `source_set()` only for test sets; shared test helpers are `STATIC`.
-- [ ] One runner per component or per kind, not per test file; tests
-      carry `unit` / `integration` labels.
+- [ ] `source_set()` is only for test sets. Shared test helpers are `STATIC`.
+- [ ] One runner per component or per kind, not per test file. Tests
+      carry `unit` or `integration` labels.
 - [ ] CI fails on a runner that reports zero tests.
 
 Preprocessor definitions:
 
-- [ ] No `add_definitions` / `add_compile_definitions` / `-D` in
+- [ ] No `add_definitions`, `add_compile_definitions`, or `-D` in
       `CMAKE_CXX_FLAGS` for project-specific values.
-- [ ] Git hash, build number, version string are not passed via `-D` or
-      a widely included header; they live in one generated `.cpp`.
-- [ ] No `__DATE__` / `__TIME__`.
+- [ ] The git hash, build number, and version string live in one
+      generated `.cpp`, not in `-D` or a widely included header.
+- [ ] No `__DATE__` or `__TIME__`.
 - [ ] No per-source-file `COMPILE_DEFINITIONS`.
 - [ ] ABI-affecting definitions are identical across the project and
       its dependencies (toolchain file or Conan profile).
@@ -1526,66 +1537,65 @@ Build and configure time:
 - [ ] The CI job records instrumentation data (index, snippets, trace) as
       an artifact, copied by the callback before CMake deletes it, and
       tagged with the preset and the compiler cache hit rate.
-- [ ] A project-level instrumentation callback does not upload anything;
-      uploads happen only in CI or by a developer's own choice.
+- [ ] A project-level instrumentation callback does not upload anything.
+      Uploads happen only in CI or by the choice of a developer.
 - [ ] Regressions are checked against the last main-branch run as a
       percentage, not against a fixed number.
-- [ ] Tests run with `ctest --parallel`; when install shows up in the
+- [ ] Tests run with `ctest --parallel`. When install shows up in the
       trace, `INSTALL_PARALLEL` is enabled and `cmake --install --parallel`
-      is used.
+      runs the install.
 - [ ] Idle jobs in the trace are explained: generated headers are in a
       private or public file set (CMP0154 NEW), and
       `OPTIMIZE_DEPENDENCIES` is enabled for chains of static libraries.
 - [ ] Expensive configure-time probing is behind cache variables, and
       configure does not use the network.
-- [ ] Configure and build are separate commands in every script and task;
+- [ ] Configure and build are separate commands in every script and task.
       `cmake --workflow` appears only in CI.
 
 C++20 modules:
 
-- [ ] Module interface units are in a `CXX_MODULES` file set; `PRIVATE`
+- [ ] Module interface units are in a `CXX_MODULES` file set. `PRIVATE`
       modules are imported only from implementation units.
 - [ ] A C++20 project without modules sets
       `CMAKE_CXX_SCAN_FOR_MODULES 0` in the top-level `CMakeLists.txt`.
 - [ ] A Clang toolchain has `clang-scan-deps` of the same installation next
       to the compiler.
-- [ ] Generator is chosen in a preset; a project with modules uses Ninja.
+- [ ] The generator is chosen in a preset. A project with modules uses Ninja.
 
 Invocation level (`CMakePresets.json`):
 
 - [ ] `CMakeUserPresets.json` is in `.gitignore`.
-- [ ] `CMAKE_CXX_FLAGS` in presets - only thin toolchain-specific
-      wiring (e.g. module cache path).
-- [ ] Dependency paths via env vars with documentation.
-- [ ] Cross-compilation via `CMAKE_TOOLCHAIN_FILE`, not by manually
-      specifying compilers.
-- [ ] Composition via `inherits`, no copy-paste between presets.
+- [ ] `CMAKE_CXX_FLAGS` in presets holds only thin toolchain-specific
+      wiring, such as the module cache path.
+- [ ] Dependency paths come from documented environment variables.
+- [ ] Cross-compilation uses `CMAKE_TOOLCHAIN_FILE`, not compilers set by
+      hand.
+- [ ] Presets compose through `inherits`, without copy-paste.
 - [ ] `binaryDir` is unique per preset.
 - [ ] Compiler cache via `CMAKE_<LANG>_COMPILER_LAUNCHER` in a preset,
       not in `CMakeLists.txt`.
-- [ ] No personal paths in shared presets; everything via env vars
-      or UserPresets.
+- [ ] No personal paths in shared presets. They come from environment
+      variables or `CMakeUserPresets.json`.
 
 Dependencies:
 
-- [ ] All third-party goes through a package manager (Conan),
-      not via `add_subdirectory`/`FetchContent`.
-- [ ] Conan profile is separate from the project profile.
+- [ ] All third-party code goes through a package manager (Conan),
+      not through `add_subdirectory` or `FetchContent`.
+- [ ] The Conan profile is separate from the project profile.
 - [ ] Third-party does not inherit `-Werror` and other strict policies.
-- [ ] Dependency versions are pinned in a lock file / manifest.
-- [ ] `conan_toolchain.cmake` is included via
-      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when stacked on top of a
-      vendor toolchain (e.g. Android NDK, iOS, etc.).
+- [ ] Dependency versions are pinned in a lockfile or manifest.
+- [ ] `conan_toolchain.cmake` is included through
+      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when it stacks on top of a
+      vendor toolchain, such as the Android NDK or iOS.
 
 ## General principle
 
-A preset should be thin and read like a simple sentence:
-"take the project → build it with this compiler → in this config
-→ put the output here". Everything that describes *how the project should
-be structured* lives in the project. Everything that describes *how the
-build is currently invoked* lives in the preset.
+Keep a preset thin. It reads like a simple sentence: "take the project,
+build it with this compiler in this config, and put the output here".
+Everything that describes *how the project is structured* lives in the
+project. Everything that describes *how the build is invoked now* lives in
+the preset.
 
-When you read someone else's `CMakePresets.json` and see long lists of
-warning flags, sanitizer settings, and project include paths - that means
-project policy has leaked into build invocation. The fix is to move it
-back into CMakeLists.
+Long lists of warning flags, sanitizer settings, and project include paths
+in a `CMakePresets.json` mean that project policy leaked into the build
+invocation. Move them back into CMakeLists.
