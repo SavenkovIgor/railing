@@ -39,7 +39,7 @@ unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each check of [Checks](#checks) whose `Modes` item names the mode
+3. Run each check of [Checks](#checks) whose `When` item holds
    - For each check with `Runner: sub-agent`, start one sub-agent, all in one round of
      parallel calls. Give each sub-agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
@@ -63,56 +63,65 @@ unchanged.
 
 ## Checks
 
+Each check is one subsection with three items:
+
+- `When`: the conditions under which the check runs. List the modes, then any other condition:
+  the target kind, the changed file types, or an explicit request of the user. A condition the
+  item does not name holds for every target. A mode that needs its own settings gets a nested
+  item under `When`
+- `Runner`: who runs the check
+- `Check`: the reference file of the check
+
 ### Scope
 
-- Modes: full
+- When: full
 - Runner: main agent
-- Check: [references/scope.md](references/scope.md)
+- Check: [scope.md](references/scope.md)
 
 ### Correctness and tests
 
-- Modes: quick, full
+- When: quick, full
 - Runner: sub-agent
-- Check: [references/correctness-and-tests.md](references/correctness-and-tests.md)
+- Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
-- Modes: full
+- When: full
 - Runner: sub-agent
-- Check: [references/security-and-safety.md](references/security-and-safety.md)
+- Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
-- Modes: quick, full
+- When: quick, full
 - Runner: sub-agent
-- Check: [references/design.md](references/design.md)
+- Check: [design.md](references/design.md)
 
 ### Tools
 
-- Modes: quick, full
+- When: quick, full
 - Runner: main agent
-- Check: [references/tools.md](references/tools.md)
+- Check: [tools.md](references/tools.md)
 
 ### Local review skills
 
-- Modes: full
+- When: full
 - Runner: sub-agent, one per skill
-- Check: [references/local-review-skills.md](references/local-review-skills.md)
+- Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
-- Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
+- When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: the `Gilfoyle` agent
-- Check: [references/gilfoyle.md](references/gilfoyle.md)
+- Check: [gilfoyle.md](references/gilfoyle.md)
 
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
 
 ### Standards
 
-- Modes: full, only when the user asks for a standards check
+- When: full; the user asks for a standards check
 - Runner: main agent
-- Check: [references/standards.md](references/standards.md)
+- Check: [standards.md](references/standards.md)
 
 ## Findings
 
