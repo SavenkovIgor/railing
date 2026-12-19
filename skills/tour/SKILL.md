@@ -75,7 +75,8 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
    the area
 2. `Structure`: a diagram of the area
 3. `How it works`: the mechanisms, contracts, and state, with the non-obvious logic. Cover each
-   class or module that `Role` names
+   class or module that `Role` names. Name the known pattern a class follows, such as a service, a
+   repository, or a factory, and its observers, listeners, and event subscriptions
 4. `Flow`: numbered steps, each naming the source, the target, what is passed, and a code link
 5. `Lifecycle and ownership`: who creates, owns, and destroys long-lived objects, and which
    threads or processes are involved. Omit the section if none apply
