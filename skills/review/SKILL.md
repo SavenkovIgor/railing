@@ -69,7 +69,10 @@ Each check is one subsection with three items:
   the target kind, the changed file types, or an explicit request of the user. A condition the
   item does not name holds for every target. A mode that needs its own settings gets a nested
   item under `When`
-- `Runner`: who runs the check
+- `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
+  check needs. `Researcher` reads only, `Reviewer` can also run commands such as a build or the
+  tests, and `Gilfoyle` reviews in its own voice. At most one check has `Runner: Reviewer`, so
+  that no two builds run in parallel in one working tree
 - `Check`: the reference file of the check
 
 ### Scope
@@ -81,25 +84,25 @@ Each check is one subsection with three items:
 ### Correctness and tests
 
 - When: quick, full
-- Runner: sub-agent
+- Runner: Reviewer
 - Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
 - When: full
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
 - When: quick, full
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [design.md](references/design.md)
 
 ### API completeness
 
 - Modes: full
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [references/api-completeness.md](references/api-completeness.md)
 
 ### Tools
@@ -111,13 +114,13 @@ Each check is one subsection with three items:
 ### Local review skills
 
 - When: full
-- Runner: sub-agent, one per skill
+- Runner: Researcher, one per skill
 - Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
 - When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
-- Runner: the `Gilfoyle` agent
+- Runner: Gilfoyle
 - Check: [gilfoyle.md](references/gilfoyle.md)
 
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
