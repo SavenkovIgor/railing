@@ -1469,34 +1469,35 @@ run through a workflow.
 
 Project level (`CMakeLists.txt`):
 
-- [ ] `cmake_minimum_required` is set; the version is not ancient.
-- [ ] C++ standard is set in CMakeLists, not via flags.
+- [ ] `cmake_minimum_required` is set to a recent version.
+- [ ] The C++ standard is set in CMakeLists, not through flags.
 - [ ] Every installed or exported library declares
       `target_compile_features(<lib> PUBLIC cxx_std_NN)`.
 - [ ] Warnings are extracted into an INTERFACE target and applied explicitly.
-- [ ] Warnings-as-errors via `CMAKE_COMPILE_WARNING_AS_ERROR`, not a
-      hand-written `-Werror` / `/WX`.
-- [ ] `CMAKE_EXPORT_COMPILE_COMMANDS ON`.
-- [ ] Dependencies via `target_link_libraries` with explicit visibility.
-- [ ] Public headers via `FILE_SET HEADERS`; other include paths via
-      `target_include_directories`, never directory-wide.
-- [ ] LTO/sanitizers - per-target and conditional, not via a global flag.
-- [ ] If `add_subdirectory` is used for in-tree source deps - wrapped
-      in `block()` to protect against `CMAKE_*` leaks.
+- [ ] Warnings as errors come from `CMAKE_COMPILE_WARNING_AS_ERROR`, not
+      from a hand-written `-Werror` or `/WX`.
+- [ ] `CMAKE_EXPORT_COMPILE_COMMANDS` is `ON`.
+- [ ] Dependencies go through `target_link_libraries` with explicit visibility.
+- [ ] Public headers are in `FILE_SET HEADERS`. Other include paths go
+      through `target_include_directories`, never directory-wide.
+- [ ] LTO and sanitizers are per target and conditional, not a global flag.
+- [ ] Each `add_subdirectory` of an in-tree source dependency is wrapped
+      in `block()` against `CMAKE_*` leaks.
 
 Source layout:
 
-- [ ] Each library/executable target is defined in its own directory,
-      named after the target (exceptions: `examples/`, `tools/`, top-level `tests/`).
+- [ ] Each library or executable target is defined in its own directory,
+      named after the target. Exceptions: `examples/`, `tools/`, top-level
+      `tests/`.
 - [ ] No `../` paths or foreign-directory sources in target definitions.
 - [ ] No source file is compiled into more than one target.
-- [ ] Public headers in `<target>/include/<target>/`; no
-      `target_include_directories` pointing into another target's tree.
+- [ ] Public headers are in `<target>/include/<target>/`. No
+      `target_include_directories` points into the tree of another target.
 
 Tests:
 
-- [ ] Unit tests are `<stem>_test.cpp` next to `<stem>.cpp`; tests of
-      several classes are in `<target_dir>/tests/`; cross-target tests
+- [ ] Unit tests are `<stem>_test.cpp` next to `<stem>.cpp`. Tests of
+      several classes are in `<target_dir>/tests/`, and cross-target tests
       in top-level `tests/`. No mirrored test tree.
 - [ ] Each component exposes `<target>_unit_tests` and
       `<target>_integration_tests` as `OBJECT` libraries without `main()`,
@@ -1504,18 +1505,18 @@ Tests:
 - [ ] Test libraries reach runners directly or through `source_set()`
       (no `STATIC` without `WHOLE_ARCHIVE`, no plain `OBJECT` behind an
       `INTERFACE` aggregator).
-- [ ] `source_set()` only for test sets; shared test helpers are `STATIC`.
-- [ ] One runner per component or per kind, not per test file; tests
-      carry `unit` / `integration` labels.
+- [ ] `source_set()` is only for test sets. Shared test helpers are `STATIC`.
+- [ ] One runner per component or per kind, not per test file. Tests
+      carry `unit` or `integration` labels.
 - [ ] CI fails on a runner that reports zero tests.
 
 Preprocessor definitions:
 
-- [ ] No `add_definitions` / `add_compile_definitions` / `-D` in
+- [ ] No `add_definitions`, `add_compile_definitions`, or `-D` in
       `CMAKE_CXX_FLAGS` for project-specific values.
-- [ ] Git hash, build number, version string are not passed via `-D` or
-      a widely included header; they live in one generated `.cpp`.
-- [ ] No `__DATE__` / `__TIME__`.
+- [ ] The git hash, build number, and version string live in one
+      generated `.cpp`, not in `-D` or a widely included header.
+- [ ] No `__DATE__` or `__TIME__`.
 - [ ] No per-source-file `COMPILE_DEFINITIONS`.
 - [ ] ABI-affecting definitions are identical across the project and
       its dependencies (toolchain file or Conan profile).
@@ -1536,66 +1537,65 @@ Build and configure time:
 - [ ] The CI job records instrumentation data (index, snippets, trace) as
       an artifact, copied by the callback before CMake deletes it, and
       tagged with the preset and the compiler cache hit rate.
-- [ ] A project-level instrumentation callback does not upload anything;
-      uploads happen only in CI or by a developer's own choice.
+- [ ] A project-level instrumentation callback does not upload anything.
+      Uploads happen only in CI or by the choice of a developer.
 - [ ] Regressions are checked against the last main-branch run as a
       percentage, not against a fixed number.
-- [ ] Tests run with `ctest --parallel`; when install shows up in the
+- [ ] Tests run with `ctest --parallel`. When install shows up in the
       trace, `INSTALL_PARALLEL` is enabled and `cmake --install --parallel`
-      is used.
+      runs the install.
 - [ ] Idle jobs in the trace are explained: generated headers are in a
       private or public file set (CMP0154 NEW), and
       `OPTIMIZE_DEPENDENCIES` is enabled for chains of static libraries.
 - [ ] Expensive configure-time probing is behind cache variables, and
       configure does not use the network.
-- [ ] Configure and build are separate commands in every script and task;
+- [ ] Configure and build are separate commands in every script and task.
       `cmake --workflow` appears only in CI.
 
 C++20 modules:
 
-- [ ] Module interface units are in a `CXX_MODULES` file set; `PRIVATE`
+- [ ] Module interface units are in a `CXX_MODULES` file set. `PRIVATE`
       modules are imported only from implementation units.
 - [ ] A C++20 project without modules sets
       `CMAKE_CXX_SCAN_FOR_MODULES 0` in the top-level `CMakeLists.txt`.
 - [ ] A Clang toolchain has `clang-scan-deps` of the same installation next
       to the compiler.
-- [ ] Generator is chosen in a preset; a project with modules uses Ninja.
+- [ ] The generator is chosen in a preset. A project with modules uses Ninja.
 
 Invocation level (`CMakePresets.json`):
 
 - [ ] `CMakeUserPresets.json` is in `.gitignore`.
-- [ ] `CMAKE_CXX_FLAGS` in presets - only thin toolchain-specific
-      wiring (e.g. module cache path).
-- [ ] Dependency paths via env vars with documentation.
-- [ ] Cross-compilation via `CMAKE_TOOLCHAIN_FILE`, not by manually
-      specifying compilers.
-- [ ] Composition via `inherits`, no copy-paste between presets.
+- [ ] `CMAKE_CXX_FLAGS` in presets holds only thin toolchain-specific
+      wiring, such as the module cache path.
+- [ ] Dependency paths come from documented environment variables.
+- [ ] Cross-compilation uses `CMAKE_TOOLCHAIN_FILE`, not compilers set by
+      hand.
+- [ ] Presets compose through `inherits`, without copy-paste.
 - [ ] `binaryDir` is unique per preset.
 - [ ] Compiler cache via `CMAKE_<LANG>_COMPILER_LAUNCHER` in a preset,
       not in `CMakeLists.txt`.
-- [ ] No personal paths in shared presets; everything via env vars
-      or UserPresets.
+- [ ] No personal paths in shared presets. They come from environment
+      variables or `CMakeUserPresets.json`.
 
 Dependencies:
 
-- [ ] All third-party goes through a package manager (Conan),
-      not via `add_subdirectory`/`FetchContent`.
-- [ ] Conan profile is separate from the project profile.
+- [ ] All third-party code goes through a package manager (Conan),
+      not through `add_subdirectory` or `FetchContent`.
+- [ ] The Conan profile is separate from the project profile.
 - [ ] Third-party does not inherit `-Werror` and other strict policies.
-- [ ] Dependency versions are pinned in a lock file / manifest.
-- [ ] `conan_toolchain.cmake` is included via
-      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when stacked on top of a
-      vendor toolchain (e.g. Android NDK, iOS, etc.).
+- [ ] Dependency versions are pinned in a lockfile or manifest.
+- [ ] `conan_toolchain.cmake` is included through
+      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when it stacks on top of a
+      vendor toolchain, such as the Android NDK or iOS.
 
 ## General principle
 
-A preset should be thin and read like a simple sentence:
-"take the project → build it with this compiler → in this config
-→ put the output here". Everything that describes *how the project should
-be structured* lives in the project. Everything that describes *how the
-build is currently invoked* lives in the preset.
+Keep a preset thin. It reads like a simple sentence: "take the project,
+build it with this compiler in this config, and put the output here".
+Everything that describes *how the project is structured* lives in the
+project. Everything that describes *how the build is invoked now* lives in
+the preset.
 
-When you read someone else's `CMakePresets.json` and see long lists of
-warning flags, sanitizer settings, and project include paths - that means
-project policy has leaked into build invocation. The fix is to move it
-back into CMakeLists.
+Long lists of warning flags, sanitizer settings, and project include paths
+in a `CMakePresets.json` mean that project policy leaked into the build
+invocation. Move them back into CMakeLists.
