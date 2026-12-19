@@ -1,93 +1,99 @@
-# Best Practices: CMake Project Config
+# Best practices: CMake project config
 
-This document describes how to distribute config across the layers
-of a CMake project so that the config is readable, extensible, and does not
-collapse into a pile of copy-paste when adding a new compiler or platform.
+This document assigns each part of a CMake project config to one layer.
+Then the config stays readable and extensible. A new compiler or platform
+does not turn it into copy-paste.
 
-## Config Layers
+## Config layers
 
-A CMake project is configured at several levels. Each layer has its own
-responsibility. Mixing responsibilities is the main source of unreadable
-and unmaintainable build systems.
+A CMake project has several config layers. Each layer has its own
+responsibility. When layers mix responsibilities, the build system becomes
+hard to read and to maintain.
 
 ### CMakeLists.txt - project description
 
-Owner: project developer. In git, changes go through PRs.
+Owner: the project developer. The file is in git, and changes go through
+pull requests.
 
-What the project is, what targets it has, which C++ standard it uses, what
-policies apply (warnings, optimizations, sanitizers as an option), what
-internal dependencies it has. Code that must work identically for anyone
-who clones the repo.
+This layer describes the project: its targets, its C++ standard, its
+policies (warnings, optimizations, and sanitizers as an option), and its
+internal dependencies. Its code must work the same for anyone who clones the
+repository.
 
 ### CMakePresets.json - shared invocation recipes
 
-Owner: project developer. In git, changes go through PRs.
+Owner: the project developer. The file is in git, and changes go through
+pull requests.
 
-Composable recipes that make sense for everyone: hidden building-block presets
-(`clang_compiler`, `release_build`), named compositions for standard build
-variants, CI presets. *How* to run the build - which compiler, which generator,
-which build type, where to find dependencies on a specific system.
+This layer holds composable recipes that apply to everyone: hidden
+building-block presets (`clang_compiler`, `release_build`), named
+compositions for standard build variants, and CI presets. A preset says
+*how* to run the build: the compiler, the generator, the build type, and
+the place of the dependencies on a specific system.
 
-Presets in this file can reference env vars as a contract with users
-(`$penv{SDK_ROOT}`). That's fine - it means: "you must have this
-variable, see the README". What must not appear here: hard-coded
-personal paths or machine-specific values. See the
+A preset in this file can reference an environment variable as a contract
+with users (`$penv{SDK_ROOT}`). Such a reference means "you must set this
+variable, see the README". Hard-coded personal paths and machine-specific
+values must not appear here. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
 ### CMakeUserPresets.json - personal local overrides
 
-Owner: end user. In `.gitignore`, never committed.
+Owner: the end user. The file is in `.gitignore` and is never committed.
 
-Personal combinations not needed by others:
+It holds personal combinations that other developers do not need:
 
-- SDK paths on a personal machine (if env vars are not being used).
-- Flag experiments not yet ready for the team.
+- SDK paths on a personal machine, if you do not use environment variables.
+- Flag experiments that are not ready for the team.
 - Personal IDE configurations.
-- Activating additional options that are disabled in shared presets.
+- Options that the shared presets disable.
 
-Can inherit from `CMakePresets.json` presets, but not the other way around -
-shared presets must not depend on personal ones.
+A user preset can inherit from a preset of `CMakePresets.json`. A shared
+preset must not depend on a personal one.
 
-**Rule:** if something is needed by the team or CI - put it in
-`CMakePresets.json`. If only for you - put it in `CMakeUserPresets.json`.
-If personal paths leak into a shared preset, a new developer won't be
-able to configure the project without editing a git-tracked file. See the
+**Rule:** put what the team or CI needs into `CMakePresets.json`. Put what
+only you need into `CMakeUserPresets.json`. If a personal path gets into a
+shared preset, a new developer cannot configure the project without an edit
+to a file that git tracks. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
-### Toolchain file (`*.cmake`, via `CMAKE_TOOLCHAIN_FILE`)
+### Toolchain file (`*.cmake`, through `CMAKE_TOOLCHAIN_FILE`)
 
-Owner: SDK vendor or package manager (rarely the project itself).
-See the section "Toolchain files: where they live" for details.
+Owner: the SDK vendor or the package manager, rarely the project itself.
+For details, see the section "Toolchain files: where they live".
 
-A description of a specific toolchain, especially for cross-compilation.
-Target triple, sysroot, paths to compilers, `CMAKE_FIND_ROOT_PATH`,
-`find_package` behavior. Usually provided by a third party
-(e.g. Android NDK, iOS toolchain, or other cross-compilation SDK vendors).
+A toolchain file describes a specific toolchain, mostly for
+cross-compilation: the target triple, the sysroot, the paths to the
+compilers, `CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. A
+third party usually provides it, such as the Android NDK, an iOS
+toolchain, or another vendor of a cross-compilation SDK.
 
-### CMake modules (`cmake/*.cmake`, via `include()`)
+### CMake modules (`cmake/*.cmake`, through `include()`)
 
-Owner: project developer. In git.
+Owner: the project developer. The files are in git.
 
-Custom functions, config fragments, custom find-modules. This is where
-conditional logic goes, such as "configure warnings for the current
-compiler", utility macros, reusable pieces.
+Modules hold custom functions, config fragments, and custom find-modules.
+Conditional logic goes here, such as "configure warnings for the current
+compiler", and so do utility macros and other reusable pieces.
 
 ### Environment variables
 
-Owner: end user (on their machine or in CI). The project documents the required
-variables (e.g. in the README), but does not set their values.
+Owner: the end user, on their machine or in CI. The project documents the
+required variables, such as in the README, but does not set their values.
 
-The last resort, for things that physically have no place in the repo files.
-SDK paths that depend on the user's machine (e.g. `ANDROID_NDK`, custom SDK roots).
+Use environment variables as the last resort, for values that have no place
+in the repository files. An example is an SDK path that depends on the
+machine of the user, such as `ANDROID_NDK` or a custom SDK root.
 
 ### Dependency manager (Conan profiles)
 
-Owner: project developer for dependency manifest
-(`conanfile.py`/`conanfile.txt`, in git);
-end user for build profile (`~/.conan2/profiles/*`) on their machine or CI.
+Owner: the project developer for the dependency manifest
+(`conanfile.py` or `conanfile.txt`, in git). The end user for the build
+profile (`~/.conan2/profiles/*`) on their machine or in CI.
 
-A separate world that describes dependencies and how to build them. The
-profile for dependencies usually differs from the profile for your code.
+The dependency manager describes the dependencies and how to build them.
+The profile for the dependencies usually differs from the profile for your
+code.
 
 ## Rule of thumb: what goes where
 
@@ -101,27 +107,25 @@ profile for dependencies usually differs from the profile for your code.
 | Where things are installed on the user's machine  | Environment vars         |
 | Which dependencies and how to build them          | Conan profile            |
 
-## The key mental distinction: Policy vs. Plumbing
+## The key distinction: policy and plumbing
 
-Most of the confusion in CMake configs comes from mixing two different
-things in one variable:
+Most confusion in CMake configs comes from one variable that mixes two
+different things:
 
-- Policy (project policy) - a decision like "we are strict with
-  warnings", "we use C++23", "we have RTTI disabled",
-  "we don't use exceptions". Does not depend on who builds or where.
-  This is part of the project itself.
+- Policy is a decision of the project, such as "we are strict with
+  warnings", "we use C++23", "we disable RTTI", or "we do not use
+  exceptions". It does not depend on who builds the project or where. It
+  is part of the project itself.
+- Plumbing is the wiring of the build: specific paths, compiler names,
+  output directories, and cache isolation flags. It depends on the machine,
+  the environment, and the specific invocation.
 
-- Plumbing (build wiring) - specific paths, compiler names,
-  output directory locations, cache isolation flags. Depends on the
-  machine, environment, and specific invocation.
+Put policy into `CMakeLists.txt`. Put shared plumbing into
+`CMakePresets.json`, and personal plumbing into `CMakeUserPresets.json`.
 
-Policy → `CMakeLists.txt`.
-Shared plumbing → `CMakePresets.json`.
-Personal plumbing → `CMakeUserPresets.json`.
-
-If it's unclear which category a flag belongs to, ask yourself:
-"Would this decision change if I rebuilt the project tomorrow with the
-same compiler but in a different folder?" If yes - plumbing. If no - policy.
+If you cannot tell the category of a flag, ask: "Does this decision change
+if I rebuild the project tomorrow with the same compiler in a different
+folder?" If yes, the flag is plumbing. If no, it is policy.
 
 ## Reasoning: what should be possible without editing CMakeLists
 
