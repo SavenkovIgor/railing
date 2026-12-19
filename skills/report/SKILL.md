@@ -44,11 +44,3 @@ To review: if the suffix of the report is not `.overview.md`, apply only the con
 
 Limit your own check of the claims to their links.
 
-## Review
-
-### 1. Fix the form: edit in place
-
-- Fix every formatting, language, and filler violation of the rules of the kind directly in the file
-- Do not change facts, link targets, or code. If a fix needs a fact change, report it as a
-  finding instead
-
