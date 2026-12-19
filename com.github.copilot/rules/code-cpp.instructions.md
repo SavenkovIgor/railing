@@ -5,7 +5,7 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 # C++ coding style
 
-## Core Principles
+## Core principles
 
 ```cpp
 // BAD: Easy to use incorrectly
@@ -50,7 +50,7 @@ public:
 };
 ```
 
-### Principle of Least Astonishment
+### Principle of least astonishment
 
 - Use expected operators and patterns for each programming language
 
@@ -101,14 +101,14 @@ public:
 };
 ```
 
-## Design Standards
+## Design standards
 
-### Naming Conventions
+### Naming conventions
 
-#### Function Names
+#### Function names
 
 - Write a well-known abbreviation in camelCase like `setHtml`, not capitalized like `setHTML`
-- Reserve the `get` prefix for explicit owning copies of non-trivial members (e.g., `getTitle()`), as defined in Member Accessor Naming
+- Reserve the `get` prefix for explicit owning copies of non-trivial members (e.g., `getTitle()`), as defined in Member accessor naming
 
 ```cpp
 // BAD: Non-descriptive and inconsistent naming
@@ -130,7 +130,7 @@ class Document {
 };
 ```
 
-#### Function Arguments
+#### Function arguments
 
 - Group arguments with type aliases or structs
 - Prefer `std::string_view` over `const std::string&` for read-only string arguments - it accepts `std::string`, string literals, and substrings without allocation
@@ -170,7 +170,7 @@ void copyFile(string_view source, string_view destination, bool overwrite = fals
 void moveFile(string_view source, string_view destination, bool overwrite = false);
 ```
 
-#### Member Accessor Naming
+#### Member accessor naming
 
 A view is a zero-cost, read-only handle that does not own the data. Pick the first view that fits the type of the member:
 
@@ -224,7 +224,7 @@ public:
 };
 ```
 
-#### Variable and Path Naming
+#### Variable and path naming
 
 - If variable content is not obvious, use `path` suffix
 
@@ -245,9 +245,9 @@ fs::path cachePath = "/tmp/cache/";
 
 Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int>`, so that the IDs of different entities do not mix.
 
-## Implementation Guidelines
+## Implementation guidelines
 
-### Consistent Return Types
+### Consistent return types
 
 ```cpp
 // BAD: Inconsistent API patterns within the same class
@@ -272,7 +272,7 @@ class FileHandler {
 };
 ```
 
-### Error Handling
+### Error handling
 
 When the project has not chosen an error reporting channel, avoid exceptions in APIs.
 First because they break the flow of the program and make it harder to reason about.
