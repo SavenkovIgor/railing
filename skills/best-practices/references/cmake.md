@@ -1095,8 +1095,8 @@ Visual Studio generators.
   `postCMakeWorkflow`, `postCTest`. A hook fires only for the matching
   entry point, so run the build through `cmake --build`, the tests through
   `ctest`, and the install through `cmake --install`. The `postBuild` hook
-  runs its callback in the background, so the callback's console output is
-  lost; for a summary printed at the end of a developer's build use
+  runs its callback in the background, so the console output of the
+  callback is lost. For a summary at the end of a developer build, use
   `postCMakeBuild`.
 - Indexing writes an index file that lists the snippets created since the
   previous indexing, runs every callback with the index path appended as the
@@ -1136,11 +1136,12 @@ depends on the machine and the CI, so it is plumbing.
 - Do not make a project-level callback upload anything. A callback declared
   in `CMakeLists.txt` runs arbitrary commands on every build of every
   developer. Let it at most write a local summary into the build directory.
-- Collecting from developer machines (for example to find out whether five
-  minute links are everyone's problem or one laptop) needs the team's
-  agreement. Tag each record with the preset, the compiler, the linker, the
-  compiler cache state (`CUSTOM_CONTENT`), and the host (`staticSystemInformation`);
-  without tags, laptop and CI numbers mix into noise.
+- Get the agreement of the team before you collect data from developer
+  machines, for example to find whether five-minute links slow everyone or
+  one laptop. Tag each record with the preset, the compiler, the linker,
+  the compiler cache state (`CUSTOM_CONTENT`), and the host
+  (`staticSystemInformation`). Without tags, laptop and CI numbers mix into
+  noise.
 
 ### Wiring it into CI
 
@@ -1189,13 +1190,13 @@ timings and compare only builds with a similar rate.
 | What the data shows                           | Lever                                                                                                      |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | Idle cores in the trace while work is waiting | Unneeded build-order edges, see "Waiting for work that is not needed yet"                                  |
-| One target is a long pole, others wait for it | Get it prebuilt from the package manager                                                                   |
+| One target is the longest chain, others wait  | Get it prebuilt from the package manager                                                                   |
 | `install` takes minutes                       | Stripping and RPATH rewriting run at install time: parallel install, see below                              |
-| Tests run one after another                   | `ctest --parallel` (or `CTEST_PARALLEL_LEVEL`, or `jobs` in a test preset); `RESOURCE_LOCK` only for real conflicts |
+| Tests run one after another                   | `ctest --parallel` (or `CTEST_PARALLEL_LEVEL`, or `jobs` in a test preset), and `RESOURCE_LOCK` only for real conflicts |
 | A few translation units dominate compile time | `compileTrace` (Clang, 4.4+): the per-file trace shows the headers and templates behind the time           |
 | CI builds everything to run one test          | `test_prep/<test-name>` and `install_prep/<component>` (on by default in 4.5+) build only what that step needs |
 | The same tests rerun though nothing changed   | `ctest --out-of-date` (4.5+), see below                                                                    |
-| Link time dominates                           | A faster linker (lld, mold) as preset plumbing; compare two presets in one trace                           |
+| Link time dominates                           | A faster linker (lld, mold) as preset plumbing. Compare two presets in one trace                           |
 | Compile time dominates, cache misses          | A volatile compile command, see "Preprocessor definitions: scope and volatility"                           |
 | Configure time dominates                      | See "Configure time"                                                                                       |
 
@@ -1245,23 +1246,24 @@ with the same `--parallel` value.
 `ctest --out-of-date` (4.5+) runs only the tests whose recorded build
 dependencies are newer than the last run of the test. The dependencies are
 the executables and targets in the `COMMAND`, plus the targets and files
-given in `BUILD_DEPENDS` of `add_test()` or `discover_tests()`;
-`gtest_discover_tests()` records the test executable itself. A test without
-known build dependencies is excluded whenever the option is given, so add
-`BUILD_DEPENDS` for tests that run scripts or read generated files.
-Combine it with `test_prep/all` so that only the needed targets are built.
+given in `BUILD_DEPENDS` of `add_test()` or `discover_tests()`.
+`gtest_discover_tests()` records the test executable itself. With the
+option, CTest skips every test without known build dependencies. So add
+`BUILD_DEPENDS` to the tests that run scripts or read generated files.
+Combine the option with `test_prep/all` so that the build makes only the
+needed targets.
 
 ### Parallel install
 
 A parallel install needs two steps. Enable the global property
 `INSTALL_PARALLEL` (3.30+) in the project, then run
-`cmake --install <build> --parallel <jobs>` (3.31+); the environment
+`cmake --install <build> --parallel <jobs>` (3.31+). The environment
 variable `CMAKE_INSTALL_PARALLEL_LEVEL` sets a default. Install rules of
 different directories then run in no fixed order. Do not enable it if an
 `install(CODE)` or `install(SCRIPT)` depends on files or variables from an
 earlier `install()` in another directory. Before 4.5, `cmake --install`
-reported success for a parallel install even when an install script failed;
-on older versions, check the installed files instead of the exit code.
+reported success for a parallel install even when an install script failed.
+On older versions, check the installed files instead of the exit code.
 
 ## Configure time
 
@@ -1277,10 +1279,10 @@ and repeatable.
   and open the file in Perfetto.
 - Put expensive probing behind a cache variable: `execute_process` that
   inspects the machine, `try_compile`, SDK discovery. CMake already caches
-  `try_compile` and platform checks; custom code does not get this for free.
-- Keep the network out of configure. A toolchain file or provider that
-  queries a package manager on every run (some do) costs time on every
-  edit; report it upstream and ask for the result to be cached.
+  `try_compile` and platform checks. Custom code does not get this for free.
+- Keep the network out of configure. Some toolchain files and providers
+  query a package manager on every run, which costs time on every edit.
+  Report such a file upstream and ask the authors to cache the result.
 - Keep the build tree between CI runs on a dedicated agent. A clean tree
   repeats compiler detection and feature checks every time. A reused tree
   can go stale when the image changes: set the environment variable
@@ -1298,8 +1300,8 @@ and repeatable.
   client can set breakpoints, step through CMake code, and inspect
   variables. A failed configure in a supporting IDE offers the call stack.
 - `cmake_language(PRINT_VARIABLES)`, `PRINT_TARGETS`, and `PRINT_PROPERTIES`
-  (4.5+) print variables, existing targets, and properties in readable form;
-  they replace `cmake_print_variables()` and `cmake_print_properties()`.
+  (4.5+) print variables, existing targets, and properties in readable form.
+  They replace `cmake_print_variables()` and `cmake_print_properties()`.
 - `--trace-expand` on a big project writes gigabytes. Narrow it with
   `--trace-source=<file>`, or use the debugger.
 - Never expose the debug port to a network: the debugger runs any CMake
@@ -1316,12 +1318,12 @@ The generator is plumbing, so choose it in a preset, never in
 `CMakeLists.txt`.
 
 - Ninja is the default for local and CI builds. Module scanning works with
-  the Ninja generators and Visual Studio 2022+; `import std` only with
-  Ninja.
+  the Ninja generators and Visual Studio 2022+. `import std` works only
+  with Ninja.
 - The FASTBuild generator (4.2+) adds parallel and distributed builds with
   caching and little setup: set `CMAKE_FASTBUILD_CACHE_PATH` (or the
   `FASTBUILD_CACHE_PATH` environment variable) and build with
-  `cmake --build <dir> -- -cache`; FASTBuild's own `-dist` flag turns on
+  `cmake --build <dir> -- -cache`. The `-dist` flag of FASTBuild turns on
   distribution, and the target properties `FASTBUILD_CACHING` and
   `FASTBUILD_DISTRIBUTION` opt a single target out. It is not in the list
   of generators that scan C++ modules, so a project that uses modules stays
