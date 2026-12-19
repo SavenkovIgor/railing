@@ -17,7 +17,7 @@ Every rule is a pass/fail check. Reviews cite rules by ID.
   issue ID as written in the tracker. Take it from the request or the branch
   name. If neither gives one, ask
 - N3 `<slug>` is lowercase kebab-case, 2-5 words naming the content of the file
-- N4 `<kind>` is `overview` or `plan`. Each kind has its own rules
+- N4 `<kind>` is `plan`. Each kind has its own rules
 
 ## Language
 

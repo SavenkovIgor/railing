@@ -4,7 +4,9 @@ description: >-
     You should use this skill when:
     asked to explain, map, or onboard onto an unfamiliar codebase or repository,
     asked how a project is structured or where to change something in it,
-    asked to drill into one area of a codebase after a first overview
+    asked to drill into one area of a codebase after a first overview,
+    asked for an architecture overview of classes, modules, or a subsystem,
+    asked to explain data flow, ownership, or lifecycle before working on a feature
 argument-hint: Optional area to drill into
 ---
 
@@ -43,6 +45,15 @@ Drill:
 1. Run map steps 1-2 without output if the repository is not yet read
 2. Read every file of the area fully, its tests, and the call sites at its boundary
 3. Write the drill
+4. Check the claims of the drill in a clean context. Start a subagent and pass it only the drill
+   text and the instructions below. Without this conversation, the subagent does not share your
+   assumptions. If no subagent tool is available, re-read the code for every claim yourself.
+   - Check every code link: the file exists and the line is inside the named symbol
+   - Pick the key claims: ownership, lifecycle, threading, call order, data flow, error handling.
+     Verify each one by reading the code
+   - Return each claim as: claim, verdict (`confirmed`, `wrong`, `unverifiable`), evidence link
+5. Fix each `wrong` claim. Remove each `unverifiable` claim or prefix it with `Assumption:`.
+   Then answer
 
 ## Output Format
 
@@ -56,20 +67,27 @@ The map has these `##` sections in this order, in at most 100 lines excluding di
 5. `Terminology`
 6. `Where to change`: a table of the change, the files to edit, and the tests that cover them
 7. `Watch out`: non-obvious contracts, conventions, generated or vendored code, and hidden
-   coupling that a reviewer needs to know. State facts, not judgments
+   coupling that a reviewer needs to know. State facts, not judgments. The one exception: prefix
+   an obvious design flaw that can block or reshape a planned change with `Flaw:`, with a code
+   link. Give no other critique or recommendations
 8. `Not read`: the directories and files you skipped
 9. `Drill next`: 3-5 areas worth a drill, one line each saying why
 
 The drill has these `##` sections in this order, in at most 150 lines excluding diagrams:
 
-1. `Role`: where the area sits, who calls it, and what it calls
+1. `Role`: where the area sits, who calls it, and what it calls. Name every class or module of
+   the area
 2. `Structure`: a diagram of the area
-3. `How it works`: the mechanisms, contracts, and state, with the non-obvious logic
+3. `How it works`: the mechanisms, contracts, and state, with the non-obvious logic. Cover each
+   class or module that `Role` names. Name the known pattern a class follows, such as a service, a
+   repository, or a factory, and its observers, listeners, and event subscriptions
 4. `Flow`: numbered steps, each naming the source, the target, what is passed, and a code link
 5. `Lifecycle and ownership`: who creates, owns, and destroys long-lived objects, and which
    threads or processes are involved. Omit the section if none apply
 6. `Tests`: what covers the area and what does not
 7. `Watch out`: as in the map, scoped to the area
+8. `Terminology`: the terms of the area that the map does not define. Omit the section if there
+   are none
 
 ## Content
 
