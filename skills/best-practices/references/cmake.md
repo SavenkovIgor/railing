@@ -768,15 +768,15 @@ target_link_libraries(viewer PRIVATE Imaging::image)
 ```
 
 - Header file set over `target_include_directories`. A plain include
-  path into the source tree makes `install(EXPORT)` fail; the
+  path into the source tree makes `install(EXPORT)` fail. The
   workaround is a pair of `$<BUILD_INTERFACE:...>` and
   `$<INSTALL_INTERFACE:...>` expressions plus a separate
   `install(DIRECTORY)`. A `FILE_SET HEADERS` gives the right path in
   both trees and installs exactly the declared headers.
-- Namespace and `ALIAS`. The installed target is `Imaging::image`;
+- Namespace and `ALIAS`. The installed target is `Imaging::image`.
   `add_library(Imaging::image ALIAS image)` gives in-tree consumers the
-  same name, so moving a consumer between the build tree and an installed
-  package changes no `target_link_libraries` line. A name with `::`
+  same name. A consumer then moves between the build tree and an installed
+  package without a change to a `target_link_libraries` line. A name with `::`
   that does not resolve to a target is an error at generate time, while
   a plain name silently turns into a `-limage` linker flag.
 - `CONFIG` mode in `find_package` for packages that ship a CMake config.
@@ -789,8 +789,8 @@ target_link_libraries(viewer PRIVATE Imaging::image)
   dependency.
 - CPS (Common Package Specification) metadata is an addition, not a
   replacement. `install(PACKAGE_INFO <name> EXPORT <export>)` (CMake
-  4.3+) writes a JSON description that tools other than CMake can read;
-  keep the CMake config files for consumers that do not read CPS yet.
+  4.3+) writes a JSON description that tools other than CMake can read.
+  Keep the CMake config files for consumers that do not read CPS yet.
   See "CPS" below.
 
 ### CPS
@@ -808,14 +808,15 @@ export(PACKAGE_INFO zwrap EXPORT zwrap)    # build tree
 
 If `zwrap` links `zlib-ng::zlib`, the CPS file records `zlib-ng` in a
 `requires` entry. A consumer calls `find_package(zwrap REQUIRED)` and links
-`zwrap::zwrap`; it does not mention `zlib-ng`, and CMake still finds it.
+`zwrap::zwrap`. The consumer does not mention `zlib-ng`, and CMake still
+finds it.
 
 - `find_package()` (4.3+) searches for and imports CPS packages the same
   way as CMake configs. The consumer's `CMakeLists.txt` does not change.
 - `export(PACKAGE_INFO <name> EXPORT <export>)` writes the CPS file into
   the `cps/<name>` subdirectory of the build tree, for consumers that use
   your build directory without installing. `install(PACKAGE_INFO ...)`
-  writes the install-tree file; the two files can differ.
+  writes the install-tree file. The two files can differ.
 - Header file sets are exported to CPS (4.5+), and `find_package()` imports
   CPS executable components.
 - Package metadata can come from `project()`: its `COMPAT_VERSION` and
@@ -838,7 +839,7 @@ If `zwrap` links `zlib-ng::zlib`, the CPS file records `zlib-ng` in a
 A software bill of materials lists what a binary is built from: packages,
 versions, relationships. `install(SBOM <name> EXPORTS <export>...)` (CMake
 4.5+) generates it at install time from the target graph, next to the
-installed exports; `export(SBOM)` does the same for the build tree. The
+installed exports. `export(SBOM)` does the same for the build tree. The
 default format is SPDX 3.0.1 in JSON-LD (`FORMAT`).
 
 A packager can switch SBOM generation on without editing the project:
@@ -906,19 +907,19 @@ Header units are not supported.
   internal partition, which must be in the `CXX_MODULES` file set.
 - Installing: `install(TARGETS)` needs an explicit `DESTINATION` for the
   `CXX_MODULES` file set, and `install(EXPORT)` needs
-  `CXX_MODULES_DIRECTORY`; without it, consumers cannot import the
+  `CXX_MODULES_DIRECTORY`. Without it, consumers cannot import the
   modules. The Visual Studio generators do not support exporting modules.
 - The toolchain must provide the module scanner. GCC and MSVC scan through
-  an option of the compiler itself; Clang uses a separate `clang-scan-deps`
+  an option of the compiler itself. Clang uses a separate `clang-scan-deps`
   program. Some packagings place it where CMake does not find it, and
   scanning then fails. Check that `clang-scan-deps` of the same LLVM
   installation is available next to the compiler.
-- Modules turn compilation into a scheduling problem: a module interface
-  must be built before every unit that imports it, so a module with many
-  importers becomes the long pole of the build. Keep interfaces small, move
+- Modules turn compilation into a scheduling problem. A module interface
+  must be built before every unit that imports it. So a module with many
+  importers becomes the longest chain of the build. Keep interfaces small, move
   definitions into implementation units, and check the trace (see "Build
   time: measure, then optimize") for modules that block the build.
-- Macros still need `#include`; header units are not supported, so a
+- Macros still need `#include`. CMake does not support header units, so a
   project that moves to `import` keeps a thin macro header.
 - A C++20 project that does not use modules yet: put
   `set(CMAKE_CXX_SCAN_FOR_MODULES 0)` near the top of the top-level
@@ -942,18 +943,18 @@ target, and C++23.
 
 ## Preprocessor definitions: scope and volatility
 
-A `-D` flag is part of the compile command of every translation unit
-that sees it. Change its value and every such TU is recompiled, and
-every compiler cache (ccache, sccache, remote caches) misses. A global
-define that changes on every commit - git hash, build number, build
-date - turns every build into a full rebuild and drops the CI cache hit
-rate to zero.
+A `-D` flag is part of the compile command of every translation unit (TU)
+that sees it. When its value changes, every such TU recompiles, and every
+compiler cache (ccache, sccache, remote caches) misses. Some global
+defines change on every commit: the git hash, the build number, the build
+date. Such a define turns every build into a full rebuild and drops the CI
+cache hit rate to zero.
 
-The same applies to a header: moving the value from `-D` into
-`inline constexpr auto git_hash = "..."` in a header replaces a
-preprocessor macro with a language construct, but every includer still
-recompiles on every commit. What protects the cache is not the syntax
-but how many TUs depend on the value.
+The same applies to a header. You can move the value from `-D` into
+`inline constexpr auto git_hash = "..."` in a header. This replaces a
+preprocessor macro with a language construct, but every file that includes
+the header still recompiles on every commit. The number of TUs that depend
+on the value protects the cache, not the syntax.
 
 Classify each definition by how often it changes and what it affects:
 
@@ -965,8 +966,9 @@ Classify each definition by how often it changes and what it affects:
 
 ### Volatile metadata: compilation firewall
 
-Declaration in a stable header, value in exactly one generated source.
-A new commit recompiles one file and relinks; nothing else changes.
+Put the declaration in a stable header, and the value in exactly one
+generated source. A new commit then recompiles one file and relinks, and
+nothing else changes.
 
 ```cpp
 // libs/buildinfo/include/buildinfo/buildinfo.hpp - never changes
@@ -992,33 +994,33 @@ add_dependencies(buildinfo buildinfo_gen)
 target_include_directories(buildinfo PUBLIC include)
 ```
 
-`GenBuildInfo.cmake` gets the hash via `execute_process(git rev-parse)`
-and writes the file via `configure_file`, which leaves the output
-untouched when the content is the same - no spurious rebuilds. Running
-at build time (not configure time) keeps the hash from going stale
-after a commit without re-running CMake.
+`GenBuildInfo.cmake` gets the hash through `execute_process(git rev-parse)`
+and writes the file through `configure_file`. `configure_file` does not
+touch the output when the content is the same, so no extra rebuild happens.
+The script runs at build time, not at configure time. So the hash stays
+current after a commit even when CMake does not run again.
 
-Avoid `__DATE__` / `__TIME__`: they make every build unique, which
-breaks both caching and reproducible builds. If a timestamp is needed,
-take it from `SOURCE_DATE_EPOCH` in the same generated source.
+Do not use `__DATE__` or `__TIME__`. They make every build unique, which
+breaks both caching and reproducible builds. If you need a timestamp, take
+it from `SOURCE_DATE_EPOCH` in the same generated source.
 
 ### Stable flags: target scope, language over preprocessor
 
 - Scope to the target that needs the flag, with explicit visibility:
   `PRIVATE` unless the flag changes the target's public headers.
 - Prefer a generated config header of the owning target with
-  `inline constexpr bool with_tls = ...;` and `if constexpr` over
-  `#ifdef`: both branches are type-checked, typos are compile errors,
-  and the flag is a named, scoped symbol instead of a global token.
+  `inline constexpr bool with_tls = ...;` and `if constexpr` to `#ifdef`.
+  The compiler type-checks both branches, a typo is a compile error, and
+  the flag is a named, scoped symbol instead of a global token.
 - Keep `#if` only where the disabled branch cannot compile at all
   (missing platform headers or APIs).
 
 ### Not per source file
 
 `set_source_files_properties(... COMPILE_DEFINITIONS ...)` looks like
-the tightest possible scope, but it is an ODR hazard: two TUs of one
-target that include the same header with an `inline` function or a
-class definition see different code under the same name. The linker
+the narrowest scope, but it can break the one definition rule (ODR). Two
+TUs of one target can include the same header with an `inline` function or
+a class definition. Then they see different code under the same name. The linker
 silently picks one. The smallest safe scope for a definition that can
 reach a header is the target.
 
@@ -1034,7 +1036,7 @@ hurt caching.
 
 ### Compiler cache: a preset setting
 
-The rules above keep compile commands stable; a compiler cache turns that
+The rules above keep compile commands stable. A compiler cache turns that
 into reused results. Which cache to use, and whether to use one at all,
 depends on the machine and the CI, so it is plumbing: set it in a preset,
 not in `CMakeLists.txt`.
