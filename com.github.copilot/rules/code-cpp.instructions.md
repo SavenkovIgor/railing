@@ -344,6 +344,12 @@ When the needed type differs from the deduced one, such as `uint8_t` from intege
 
 ## Language usage
 
+### Standard library before third-party libraries
+
+Use a feature of the latest C++ standard that the project builds with, not a third-party equivalent. After a project moves to C++17, write new code with `std::optional`, not `boost::optional`. "The project already uses it" is not a reason to keep the third-party feature.
+
+Why: the standard library adds no dependency. A dependency that the project does not need is always worse than none: it can break the build, block an upgrade, and keep the project on old practices.
+
 ### `struct` or `class`
 
 Pick the keyword by the invariant:
