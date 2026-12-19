@@ -150,12 +150,6 @@ Each check is one subsection with three items:
 - Runner: sub-agent
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
-### report
-
-- When: Report files matching `notes/**/*.overview.md`
-- Runner: sub-agent
-- Check: [report](/skills/report/SKILL.md)
-
 ## Output Format
 
 Rate each finding by who acts on it:
