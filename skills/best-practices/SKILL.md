@@ -11,11 +11,6 @@ argument-hint: "File path(s) to validate"
 Validate each target against best-practice references, one check per reference, with parallel
 sub-agents.
 
-## DependsOn
-
-- [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
-- [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
-
 ## Procedure
 
 ### 1. Inspect the target
