@@ -421,34 +421,33 @@ The dependencies live in the build directory. Conan builds them, and
 
 ## `CMAKE_*` leaks into dependencies
 
-A sharp edge that is easy to miss. The `CMAKE_*` prefix does not mean
-"private CMake system variable". Most `CMAKE_*` variables are
-directory-scoped defaults that are inherited by nested CMakeLists.
+This problem is easy to miss. The `CMAKE_*` prefix does not mean "private
+CMake system variable". Most `CMAKE_*` variables are directory-scoped
+defaults, and nested CMakeLists inherit them.
 
 `set(CMAKE_CXX_STANDARD 23)` in the root CMakeLists leaks into:
 
-- `add_subdirectory(third_party/foo)` → yes, it leaks. If `foo`
-  was written for C++17 and uses something removed or broken in C++23 -
-  it will break.
-- `FetchContent_MakeAvailable(...)` → same, uses `add_subdirectory`
-  internally.
-- `find_package(...)` for already-built libs → no leak; the library
+- `add_subdirectory(third_party/foo)`: yes, it leaks. If `foo` targets
+  C++17 and uses something that C++23 removed or broke, its build fails.
+- `FetchContent_MakeAvailable(...)`: yes, because it calls
+  `add_subdirectory` internally.
+- `find_package(...)` for already-built libraries: no, because the library
   is already compiled.
-- `ExternalProject_Add(...)` → no leak; launches CMake as a
-  subprocess with a clean environment.
-- Conan-built deps → no leak; Conan builds them separately with its
-  own profile, before your CMake runs.
+- `ExternalProject_Add(...)`: no, because it runs CMake as a subprocess
+  with a clean environment.
+- Dependencies that Conan builds: no, because Conan builds them separately
+  with its own profile before your CMake runs.
 
-So leaks are real for in-tree source deps. This is one more argument for
-"dependencies via Conan, not via `add_subdirectory`".
+So the leaks are real for in-tree source dependencies. This is one more
+reason to get dependencies through Conan, not through `add_subdirectory`.
 
-Also leaks in the same way: `CMAKE_CXX_FLAGS`, `CMAKE_CXX_EXTENSIONS`,
-`CMAKE_POSITION_INDEPENDENT_CODE`,
+These variables leak in the same way: `CMAKE_CXX_FLAGS`,
+`CMAKE_CXX_EXTENSIONS`, `CMAKE_POSITION_INDEPENDENT_CODE`,
 `CMAKE_INTERPROCEDURAL_OPTIMIZATION`, and most compiler defaults.
 
-### Local protection via `block()`
+### Local protection through `block()`
 
-CMake 3.25+ lets you create a variable scope:
+CMake 3.25+ can create a variable scope:
 
 ```cmake
 block()
@@ -458,44 +457,43 @@ block()
 endblock()
 ```
 
-After exiting `block()`, `CMAKE_CXX_STANDARD` reverts to your value.
+After `block()` ends, `CMAKE_CXX_STANDARD` returns to your value.
 
 ### Target-based alternative
 
-Modern CMake suggests: don't set `CMAKE_CXX_STANDARD` globally at all;
-instead declare the requirement at the target level:
+Modern CMake recommends this: do not set `CMAKE_CXX_STANDARD` globally.
+Declare the requirement on the target instead:
 
 ```cmake
 add_library(my_lib ...)
 target_compile_features(my_lib PUBLIC cxx_std_23)
 ```
 
-`cxx_std_23` is a minimum requirement, not a forced value. Consumers
-via PUBLIC get "I need a compiler with at least C++23", but the specific
-standard can be raised higher.
+`cxx_std_23` is a minimum requirement, not a fixed value. A `PUBLIC`
+consumer gets the requirement "a compiler with at least C++23", and can
+build with a higher standard.
 
 It also works on INTERFACE libraries:
 `target_compile_features(my_iface INTERFACE cxx_std_23)`.
 
-`CMAKE_CXX_STANDARD` only initializes the `CXX_STANDARD` property of
-targets in this build. It is not a usage requirement, so
-`install(EXPORT)` does not record it. A consumer of the installed package
-compiles with its own default standard: with GCC 13 that is C++17, and a
-public header that uses C++20 fails to compile there. A requirement set
-with `target_compile_features(... PUBLIC ...)` is exported as
-`INTERFACE_COMPILE_FEATURES` and reaches every consumer.
+`CMAKE_CXX_STANDARD` only initializes the `CXX_STANDARD` property of the
+targets in this build. It is not a usage requirement, so `install(EXPORT)`
+does not record it. A consumer of the installed package compiles with its
+own default standard. With GCC 13 that is C++17, and a public header that
+uses C++20 fails to compile there. `install(EXPORT)` exports a requirement
+of `target_compile_features(... PUBLIC ...)` as
+`INTERFACE_COMPILE_FEATURES`, so it reaches every consumer.
 
-Pragmatic compromise:
+Practical compromise:
 
-- `set(CMAKE_CXX_STANDARD 23)` globally as a default for your own code -
-  convenient and readable.
-- `target_compile_features(<lib> PUBLIC cxx_std_23)` on every library
-  that is installed or exported, in addition to the global default.
-- `block()` for cases where a dep needs something different and
-  `add_subdirectory` can't be avoided.
-- First priority - **don't use `add_subdirectory` for third-party**,
-  so the question of leaks doesn't arise at all. Conan covers this
-  for most cases.
+- `set(CMAKE_CXX_STANDARD 23)` globally, as the default for your own code.
+  It is short and readable.
+- `target_compile_features(<lib> PUBLIC cxx_std_23)` on every library that
+  the project installs or exports, in addition to the global default.
+- `block()` where a dependency needs a different value and you cannot
+  avoid `add_subdirectory`.
+- First priority: **do not use `add_subdirectory` for third-party code**,
+  and the leaks do not happen. Conan covers most cases.
 
 ## Source tree mirrors the target graph
 
