@@ -11,11 +11,6 @@ argument-hint: "File path(s) to validate"
 Validate each target against best-practice references, one check per reference, with parallel
 sub-agents.
 
-## DependsOn
-
-- [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) (docs.md)
-- [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md) (docs.md)
-
 ## Procedure
 
 ### 1. Inspect the target
@@ -35,16 +30,15 @@ whatever its `Runner`: start no sub-agent and run the check as described below. 
 sub-agent runs nothing in parallel and only adds its start-up time.
 
 For each selected check, start the agent that its `Runner` names, by name, and pass it exactly
-four things:
+three things:
 
 1. The target - full path and content
 2. The reference file - full path of the file linked in its `Check` item
 3. The output format - the exact template defined in the "Output Format" section below
-4. The dependency files - full paths of the files in "DependsOn" whose parenthetical names this reference. Pass none if no entry names it
 
 Run the sub-agents in parallel. Instruct each sub-agent to:
 
-1. Read the target, the reference file, and the dependency files.
+1. Read the target, the reference file, and the dependency files that the reference names.
 2. Validate the target against every criterion of the reference and of the dependency files as a whole.
 3. Return the findings in the given output format.
 
