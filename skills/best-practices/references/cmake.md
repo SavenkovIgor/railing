@@ -1,8 +1,8 @@
 # Best practices: CMake project config
 
-This document assigns each part of a CMake project config to one layer.
-Then the config stays readable and extensible. A new compiler or platform
-does not turn it into copy-paste.
+This document describes how to split the config of a CMake project across
+its layers. With this split, the config stays readable and extensible. It
+does not turn into copy-paste when you add a new compiler or platform.
 
 ## Config layers
 
