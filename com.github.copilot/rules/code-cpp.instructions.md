@@ -425,24 +425,30 @@ void wait(std::chrono::milliseconds timeout);
 
 ### The `std::` prefix
 
-The `std::` prefix makes every line longer and harder to read. Drop it wherever the code stays correct:
+The `std::` prefix makes every line longer and harder to read. Drop it only in these cases:
 
-- Write the fixed-width integer types and `size_t` without `std::`: `uint8_t`, `int64_t`, `size_t`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
+- Write the fixed-width integer types, `size_t`, `ptrdiff_t`, `intptr_t`, and `uintptr_t` without `std::`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
 - Write `char8_t` without `std::`. It is a keyword, and `std::char8_t` does not exist.
-- Shorten `std::filesystem` to `fs::` and `std::ranges` to `rng::` with a namespace alias. In a header, declare the alias inside the project namespace, so it does not reach the files that include the header.
+- Shorten `std::filesystem` to `fs::`, `std::ranges` to `rng::`, and `std::chrono` to `chr::` with a namespace alias. In a header, declare the alias inside the project namespace, so it does not reach the files that include the header.
 - In a module unit, write `using namespace std;` after the imports. A module cannot export this directive, so it does not reach the files that import the module.
+- Write the literals of `std::chrono`, such as `100ms`, after `using namespace std::chrono_literals;`. When a file has three or more `std::string_view` constants, you can also write the `sv` literals after `using namespace std::string_view_literals;`. In a header, put these directives inside a function, so they do not reach the files that include the header.
+
+Outside a module unit, do not write `using namespace std;`. In a unity build, the directive reaches the other `.cpp` files of the batch. Each new standard adds names to `std`, and they can conflict with the names of the project.
 
 ```cpp
 // BAD
 std::vector<std::uint8_t> readFile(const std::filesystem::path& file);
 std::ranges::sort(names);
+std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
 // GOOD
 namespace fs = std::filesystem;
 namespace rng = std::ranges;
+using namespace std::chrono_literals;
 
 std::vector<uint8_t> readFile(const fs::path& file);
 rng::sort(names);
+std::this_thread::sleep_for(100ms);
 ```
 
 ### Assertions in tests
