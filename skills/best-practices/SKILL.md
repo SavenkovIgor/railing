@@ -30,11 +30,12 @@ One target can match several checks.
 
 ### 3. Run each check
 
-The `Runner` item names who runs each check. If step 2 selects only one check, the Runner is the
-main agent: start no sub-agent and run the check yourself as described below. A single sub-agent runs
-nothing in parallel and only adds its start-up time.
+The `Runner` item names who runs each check. If step 2 selects only one check, run it yourself
+whatever its `Runner`: start no sub-agent and run the check as described below. A single
+sub-agent runs nothing in parallel and only adds its start-up time.
 
-For each selected check, launch a sub-agent and pass it exactly four things:
+For each selected check, start the agent that its `Runner` names, by name, and pass it exactly
+four things:
 
 1. The target - full path and content
 2. The reference file - full path of the file linked in its `Check` item
