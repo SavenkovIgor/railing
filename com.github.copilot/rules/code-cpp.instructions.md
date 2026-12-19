@@ -437,7 +437,6 @@ void wait(std::chrono::milliseconds timeout);
 The `std::` prefix makes every line longer and harder to read. Drop it only in these cases:
 
 - Write the fixed-width integer types, `size_t`, `ptrdiff_t`, `intptr_t`, and `uintptr_t` without `std::`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
-- Write `char8_t` without `std::`. It is a keyword, and `std::char8_t` does not exist.
 - Shorten `std::filesystem` to `fs::`, `std::ranges` to `rng::`, and `std::chrono` to `chr::` with a namespace alias. In a header, declare the alias inside the project namespace, so it does not reach the files that include the header.
 - In a module unit, write `using namespace std;` after the imports. A module cannot export this directive, so it does not reach the files that import the module.
 - Write the literals of `std::chrono`, such as `100ms`, after `using namespace std::chrono_literals;`. When a file has three or more `std::string_view` constants, you can also write the `sv` literals after `using namespace std::string_view_literals;`. In a header, put these directives inside a function, so they do not reach the files that include the header.
