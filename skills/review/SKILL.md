@@ -76,43 +76,43 @@ Each check is one subsection with three items:
 
 - When: full
 - Runner: main agent
-- Check: [references/scope.md](references/scope.md)
+- Check: [scope.md](references/scope.md)
 
 ### Correctness and tests
 
 - When: quick, full
 - Runner: sub-agent
-- Check: [references/correctness-and-tests.md](references/correctness-and-tests.md)
+- Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
 - When: full
 - Runner: sub-agent
-- Check: [references/security-and-safety.md](references/security-and-safety.md)
+- Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
 - When: quick, full
 - Runner: sub-agent
-- Check: [references/design.md](references/design.md)
+- Check: [design.md](references/design.md)
 
 ### Tools
 
 - When: quick, full
 - Runner: main agent
-- Check: [references/tools.md](references/tools.md)
+- Check: [tools.md](references/tools.md)
 
 ### Local review skills
 
 - When: full
 - Runner: sub-agent, one per skill
-- Check: [references/local-review-skills.md](references/local-review-skills.md)
+- Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
 - When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: the `Gilfoyle` agent
-- Check: [references/gilfoyle.md](references/gilfoyle.md)
+- Check: [gilfoyle.md](references/gilfoyle.md)
 
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
@@ -121,7 +121,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 - When: full; the user asks for a standards check
 - Runner: main agent
-- Check: [references/standards.md](references/standards.md)
+- Check: [standards.md](references/standards.md)
 
 ## Findings
 
