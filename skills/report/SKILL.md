@@ -90,10 +90,6 @@ An overview report explains how a group of existing classes or modules works to 
 will change them. Every rule is a pass/fail check.
 
 
-### Input
-
-- The classes, files, or modules named in the request
-
 ### Structure
 
 Use these `##` sections in this order:
