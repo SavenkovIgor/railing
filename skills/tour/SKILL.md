@@ -67,7 +67,9 @@ The map has these `##` sections in this order, in at most 100 lines excluding di
 5. `Terminology`
 6. `Where to change`: a table of the change, the files to edit, and the tests that cover them
 7. `Watch out`: non-obvious contracts, conventions, generated or vendored code, and hidden
-   coupling that a reviewer needs to know. State facts, not judgments
+   coupling that a reviewer needs to know. State facts, not judgments. The one exception: prefix
+   an obvious design flaw that can block or reshape a planned change with `Flaw:`, with a code
+   link. Give no other critique or recommendations
 8. `Not read`: the directories and files you skipped
 9. `Drill next`: 3-5 areas worth a drill, one line each saying why
 
