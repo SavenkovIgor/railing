@@ -193,10 +193,10 @@ Rules for an optional member (`std::optional<T>`), which can be absent:
 | Method                             | Semantics                                                    |
 |------------------------------------|--------------------------------------------------------------|
 | `hasObj() -> bool`                 | `true` if the value is present                               |
-| `obj() -> const std::optional<T>&` | View of the optional; caller decides how to handle absence   |
+| `obj() -> const std::optional<T>&` | View of the optional. The caller handles absence             |
 | `getObj() -> T`                    | Explicit owning copy - signals allocation cost               |
 | `setObj(view)`                     | Sets or replaces the value                                   |
-| `takeObj() -> T`                   | Moves out ownership; after the call `hasObj() == false`      |
+| `takeObj() -> T`                   | Moves the value out. After the call, `hasObj() == false`     |
 | `isFoo() -> bool`                  | `true` if present **and** the value satisfies property *Foo* |
 
 Give a member a setter `setObj(view)` only when no argument value can break the class invariant. This covers a direct break and a break through a pointer or a reference that the member keeps. Change the members of an invariant with one operation that keeps it.
