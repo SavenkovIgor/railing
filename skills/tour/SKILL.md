@@ -82,6 +82,8 @@ The drill has these `##` sections in this order, in at most 150 lines excluding 
    threads or processes are involved. Omit the section if none apply
 6. `Tests`: what covers the area and what does not
 7. `Watch out`: as in the map, scoped to the area
+8. `Terminology`: the terms of the area that the map does not define. Omit the section if there
+   are none
 
 ## Content
 
