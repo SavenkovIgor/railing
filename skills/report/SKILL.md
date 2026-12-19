@@ -90,27 +90,6 @@ An overview report explains how a group of existing classes or modules works to 
 will change them. Every rule is a pass/fail check.
 
 
-### Structure
-
-Use these `##` sections in this order:
-
-1. `Terminology`: domain terms used in the report
-2. `Roles and goals`: the shared goal and the role of each class in it
-3. `Internal mechanisms`: how each class does its job, with the non-obvious
-   logic, state, and contracts. This is the most detailed section
-4. `Data flow`: numbered steps of how data moves between classes,
-   each step with a code link
-5. `Relationships`: inheritance, composition, dependencies
-6. `Lifecycle and ownership`: which objects are long-lived and which are
-   short-lived, and who creates, owns, and destroys each
-7. `Framework patterns`: for each class, check whether it:
-   - follows a known pattern, such as a service, a repository, or a factory
-   - works across threads or processes, or uses IPC
-   - has observers, listeners, or event subscriptions
-   - has non-obvious build or dependency constraints
-
-   If none apply, omit the section
-
 ### Checks
 
 - O1 Every input class or module appears in `Roles and goals`
