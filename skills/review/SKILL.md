@@ -40,12 +40,13 @@ unchanged.
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
 3. Run each check of [Checks](#checks) whose `When` item holds
-   - For each check with `Runner: sub-agent`, start one sub-agent, all in one round of
-     parallel calls. Give each sub-agent the target, the intent, its check, the
+   - For each check whose `Runner` names an agent, start that agent by name, all in one round
+     of parallel calls. Give each agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
      only
-   - Start the [Gilfoyle](#gilfoyle) check in the same round, as that agent by name
    - Run each check with `Runner: main agent` yourself
+   - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
+     parallel and only adds its start-up time
    - If you cannot start sub-agents, run the checks one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
