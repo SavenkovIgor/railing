@@ -2,6 +2,12 @@
 
 Check that each documentation file meets the principles below and matches the current state of the code.
 
+Also check each file against every rule of these dependency files, and cite a finding against
+one by the file and its heading:
+
+- [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
+- [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
+
 ## Evaluation Framework
 
 ### Key Documentation Principles
