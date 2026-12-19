@@ -129,62 +129,61 @@ folder?" If yes, the flag is plumbing. If no, it is policy.
 
 ## Reasoning: what should be possible without editing CMakeLists
 
-The goal of a well-structured config is that typical changes to
-"how we build" do not require editing "what we build".
-A good config passes the following scenarios without changes to the
-committed build files (`CMakeLists.txt`, `CMakePresets.json`, and cmake modules):
+In a well-structured config, a typical change to "how we build" needs no
+edit to "what we build". The committed build files are `CMakeLists.txt`,
+`CMakePresets.json`, and the CMake modules. A good config handles these
+changes without an edit to them:
 
-Without touching the project code, the following should be possible:
-
-- Add a new compiler for the same platform - new compiler-preset in
+- Add a new compiler for the same platform: a new compiler preset in
   `CMakeUserPresets.json`.
-- Switch Debug ↔ Release - choose a different preset.
-- Add a sanitizer build - a new preset inheriting the existing one
-  and adding the needed flags via infrastructure the project already
-  provides (interface target, option).
-- Adjust SDK paths for a new developer - their personal
-  `CMakeUserPresets.json` with env vars.
-- Add a new CI config - new preset in `CMakePresets.json`.
-- Bump a dependency version - edit `conanfile`, not CMakeLists.
-- Build with a different set of features - preset with different
-  `cacheVariables` for options the project already defines.
-- Try a newer compiler that emits new warnings without failing the
-  build - `cmake --compile-no-warning-as-error`.
-- Enable a compiler cache - `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
+- Switch between Debug and Release: choose a different preset.
+- Add a sanitizer build: a new preset that inherits the existing one and
+  adds the flags through infrastructure that the project already provides
+  (an interface target or an option).
+- Give a new developer their SDK paths: their personal
+  `CMakeUserPresets.json` with environment variables.
+- Add a new CI config: a new preset in `CMakePresets.json`.
+- Bump a dependency version: edit `conanfile`, not CMakeLists.
+- Build with a different set of features: a preset with different
+  `cacheVariables` for options that the project already defines.
+- Try a newer compiler that emits new warnings, and do not fail the build:
+  `cmake --compile-no-warning-as-error`.
+- Enable a compiler cache: `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
   (see "Compiler cache: a preset setting").
-- Collect build timings - a query and a callback script written by the CI
-  wrapper or by the developer (see "Build time: measure, then optimize").
-- Try another generator or a distributed build - a different `generator`
+- Collect build timings: a query and a callback script that the CI wrapper
+  or the developer writes (see "Build time: measure, then optimize").
+- Try another generator or a distributed build: a different `generator`
   in a preset (see "Scaling beyond one machine").
 
-Requires editing CMakeLists / cmake modules:
+These changes require an edit to CMakeLists or the CMake modules:
 
-- Add a new source file or new target.
-- Add a new dependency (declared in `conanfile` + located via
-  `find_package` in CMake).
-- Change the project's minimum C++ standard.
-- Change the set of warnings (this is policy).
-- Add a new optional feature flag (the option needs to be defined).
-- Change the install structure - what goes where.
+- Add a new source file or a new target.
+- Add a new dependency: declare it in `conanfile` and find it with
+  `find_package` in CMake.
+- Change the minimum C++ standard of the project.
+- Change the set of warnings, because it is policy.
+- Add a new optional feature flag, because the project must define the
+  option.
+- Change the install structure: what goes where.
 
-If adding a new build config requires touching CMakeLists - that
-is a signal that something is either in the wrong place or not
-parameterized. For example, warning flags hard-coded in CMakeLists for
-a specific compiler without conditional logic are a seam that will
-eventually require code edits when a new toolchain is added.
+If a new build config requires an edit to CMakeLists, something is in the
+wrong place or has no parameter. For example, warning flags of one compiler,
+hard-coded in CMakeLists without conditional logic, require a code edit when
+the project adds a new toolchain.
 
-CMakePresets as a contract. This is not just convenience - it is the
-interface between the project and tooling. IDEs (CLion, VS Code, Visual
-Studio) read `CMakePresets.json` and surface presets in their UI.
-CI scripts reference presets by name. When presets are meaningfully
-composed, the project and its users speak the same language.
+CMakePresets is a contract between the project and its tools, not only a
+convenience. IDEs (CLion, VS Code, Visual Studio) read `CMakePresets.json`
+and show its presets in their UI. CI scripts reference presets by name.
+When the presets compose well, the project and its users use the same
+names for the same builds.
 
 ## Examples
 
 ### Warning flags
 
-A classic case of "compiler-specific syntax, but project policy". The
-flag names differ (`-Wall` vs `/W4`), but the decision "be strict" is shared.
+The syntax of a warning flag is specific to the compiler, but the warning
+set is project policy. The flag names differ (`-Wall` against `/W4`), but
+the decision "be strict" is the same.
 
 ```cmake
 # cmake/Warnings.cmake
@@ -216,21 +215,22 @@ add_executable(my_app ...)
 target_link_libraries(my_app PRIVATE project_warnings)
 ```
 
-Why not globally via `CMAKE_CXX_FLAGS`:
+Do not set the warnings globally through `CMAKE_CXX_FLAGS`:
 
-- `CMAKE_CXX_FLAGS` applies to everything compiled in the build tree,
-  including third-party code that Conan or `add_subdirectory` may build.
-  `-Werror` on someone else's code is a classic way to get random CI
-  failures after bumping a dependency that added a new deprecation warning.
-- `cacheVariables` in presets **does not compose**: when inheriting,
-  the last one to set a variable wins - no merging happens. Spreading
-  warnings across compiler-presets leads to them drifting apart quickly.
-- An INTERFACE target gives explicit opt-in: tests or experimental targets
-  can avoid linking to it if you need to temporarily relax warnings.
+- `CMAKE_CXX_FLAGS` applies to everything that the build tree compiles.
+  This includes third-party code that Conan or `add_subdirectory` builds.
+  With `-Werror` on third-party code, CI fails at random after a dependency
+  update adds a new deprecation warning.
+- `cacheVariables` in presets **do not compose**. When a preset inherits
+  another, the last preset that sets a variable wins, and no merge happens.
+  Warnings spread across compiler presets soon differ from each other.
+- An INTERFACE target makes the opt-in explicit. A test or an experimental
+  target can skip the link to it when you must relax the warnings for a
+  time.
 
 ### Warnings as errors
 
-Instead of hand-written `-Werror` / `/WX`, set
+Do not write `-Werror` or `/WX` by hand. Set
 [`CMAKE_COMPILE_WARNING_AS_ERROR`](https://cmake.org/cmake/help/latest/variable/CMAKE_COMPILE_WARNING_AS_ERROR.html)
 (CMake 3.24+) in `CMakeLists.txt`:
 
@@ -238,32 +238,33 @@ Instead of hand-written `-Werror` / `/WX`, set
 set(CMAKE_COMPILE_WARNING_AS_ERROR ON)
 ```
 
-CMake picks the right flag per compiler, and anyone can relax it for one
-run with `cmake --compile-no-warning-as-error` - no edits to git-tracked
-files.
+CMake picks the right flag for each compiler. Anyone can relax it for one
+run with `cmake --compile-no-warning-as-error`, without an edit to a file
+that git tracks.
 
-- It is not an `INTERFACE_*` property, so linking `project_warnings`
-  does not propagate it. Set the variable; keep the warning list in the
+- It is not an `INTERFACE_*` property, so a link to `project_warnings`
+  does not propagate it. Set the variable, and keep the warning list in the
   INTERFACE target.
-- Like other `CMAKE_*` defaults it leaks into `add_subdirectory` /
-  `FetchContent` deps - set it after them or wrap them in `block()`.
+- Like other `CMAKE_*` defaults, it leaks into `add_subdirectory` and
+  `FetchContent` dependencies. Set it after them, or wrap them in
+  `block()`.
 
 ### Language standard
 
 Set `CMAKE_CXX_STANDARD`, `CMAKE_CXX_STANDARD_REQUIRED ON`, and
-`CMAKE_CXX_EXTENSIONS OFF` in `CMakeLists.txt`. This is a project decision,
-not a per-run decision - everyone who builds the project should get the same
-language version regardless of the preset.
+`CMAKE_CXX_EXTENSIONS OFF` in `CMakeLists.txt`. The standard is a decision
+of the project, not of one run. Everyone who builds the project gets the
+same language version with any preset.
 
 A library that other projects consume through `find_package` also needs
-`target_compile_features(<lib> PUBLIC cxx_std_NN)`: `CMAKE_CXX_STANDARD`
+`target_compile_features(<lib> PUBLIC cxx_std_NN)`. `CMAKE_CXX_STANDARD`
 does not reach the exported package (see "Target-based alternative").
 
 ### `compile_commands.json` for clangd
 
 Set [`CMAKE_EXPORT_COMPILE_COMMANDS`](https://cmake.org/cmake/help/latest/variable/CMAKE_EXPORT_COMPILE_COMMANDS.html)
-to `ON` in `CMakeLists.txt` - needed always, not per-preset. clangd expects
-this file; without it IDE integration does not work.
+to `ON` in `CMakeLists.txt`, not per preset, because every build needs it.
+clangd reads this file. Without it, the IDE integration does not work.
 
 ## Toolchain files: where they live and who writes them
 
