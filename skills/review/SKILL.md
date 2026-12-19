@@ -87,6 +87,12 @@ unchanged.
 - Runner: sub-agent
 - Check: [references/design.md](references/design.md)
 
+### API completeness
+
+- Modes: full
+- Runner: sub-agent
+- Check: [references/api-completeness.md](references/api-completeness.md)
+
 ### Tools
 
 - Modes: quick, full
