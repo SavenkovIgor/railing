@@ -42,6 +42,7 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── tools.instructions.md                how the agent calls tools in the Copilot harness
 │       ├── issues.instructions.md               scope of one issue in any tracker
 │       ├── system-layout.instructions.md        default places of skills, instructions, and plugins
+│       ├── naming.instructions.md               default names of OS, architecture, build type, and environment
 │       ├── code.instructions.md                 shared coding principles for C++, Python, JavaScript, TypeScript
 │       ├── code-cpp.instructions.md             C++ coding style
 │       ├── code-py.instructions.md              Python coding style
