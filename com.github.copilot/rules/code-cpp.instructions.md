@@ -350,6 +350,15 @@ Use a feature of the latest C++ standard that the project builds with, not a thi
 
 Why: the standard library adds no dependency. A dependency that the project does not need is always worse than none: it can break the build, block an upgrade, and keep the project on old practices.
 
+### Integer types
+
+In new code, write a fixed-width integer type, such as `int32_t` or `uint32_t`, instead of `int`, `long`, or `unsigned`. There are two exceptions:
+
+- A size or an index is `size_t`. A difference of two indices is `ptrdiff_t`.
+- A value that an API takes or returns as `int` stays `int`.
+
+Why: the standard guarantees only 16 bits for `int` and 32 bits for `long`, so their range depends on the platform.
+
 ### `struct` or `class`
 
 Pick the keyword by the invariant:
