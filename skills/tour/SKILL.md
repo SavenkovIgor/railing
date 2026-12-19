@@ -4,7 +4,9 @@ description: >-
     You should use this skill when:
     asked to explain, map, or onboard onto an unfamiliar codebase or repository,
     asked how a project is structured or where to change something in it,
-    asked to drill into one area of a codebase after a first overview
+    asked to drill into one area of a codebase after a first overview,
+    asked for an architecture overview of classes, modules, or a subsystem,
+    asked to explain data flow, ownership, or lifecycle before working on a feature
 argument-hint: Optional area to drill into
 ---
 
