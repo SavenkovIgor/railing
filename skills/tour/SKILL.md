@@ -43,6 +43,15 @@ Drill:
 1. Run map steps 1-2 without output if the repository is not yet read
 2. Read every file of the area fully, its tests, and the call sites at its boundary
 3. Write the drill
+4. Check the claims of the drill in a clean context. Start a subagent and pass it only the drill
+   text and the instructions below. Without this conversation, the subagent does not share your
+   assumptions. If no subagent tool is available, re-read the code for every claim yourself.
+   - Check every code link: the file exists and the line is inside the named symbol
+   - Pick the key claims: ownership, lifecycle, threading, call order, data flow, error handling.
+     Verify each one by reading the code
+   - Return each claim as: claim, verdict (`confirmed`, `wrong`, `unverifiable`), evidence link
+5. Fix each `wrong` claim. Remove each `unverifiable` claim or prefix it with `Assumption:`.
+   Then answer
 
 ## Output Format
 
