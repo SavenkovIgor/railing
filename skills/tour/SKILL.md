@@ -71,9 +71,11 @@ The map has these `##` sections in this order, in at most 100 lines excluding di
 
 The drill has these `##` sections in this order, in at most 150 lines excluding diagrams:
 
-1. `Role`: where the area sits, who calls it, and what it calls
+1. `Role`: where the area sits, who calls it, and what it calls. Name every class or module of
+   the area
 2. `Structure`: a diagram of the area
-3. `How it works`: the mechanisms, contracts, and state, with the non-obvious logic
+3. `How it works`: the mechanisms, contracts, and state, with the non-obvious logic. Cover each
+   class or module that `Role` names
 4. `Flow`: numbered steps, each naming the source, the target, what is passed, and a code link
 5. `Lifecycle and ownership`: who creates, owns, and destroys long-lived objects, and which
    threads or processes are involved. Omit the section if none apply
