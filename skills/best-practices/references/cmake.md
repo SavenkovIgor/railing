@@ -497,25 +497,28 @@ Practical compromise:
 
 ## Source tree mirrors the target graph
 
-Targets are the logical structure of the project; directories are the
-physical one. They must describe the same thing. A reader should be able
-to predict the list of targets from `tree`, and find any target's code
-without reading CMake. When the two diverge, every basic question -
-"which target is this file part of", "what rebuilds if I change it",
-"who is allowed to include this header" - requires reverse-engineering
-`CMakeLists.txt`.
+Targets are the logical structure of the project, and directories are the
+physical one. Both must describe the same thing. A reader must be able to
+predict the list of targets from `tree`, and find the code of any target
+without reading CMake. When the two differ, the reader must reverse-engineer
+`CMakeLists.txt` to answer each basic question:
+
+- Which target owns this file?
+- What rebuilds if I change it?
+- Who can include this header?
 
 Rules:
 
-- One target - one directory. Each library or executable is defined
-  in its own directory's `CMakeLists.txt`, pulled in via
-  `add_subdirectory`. The directory name matches the target name
-  (modulo a namespace prefix like `myproj_`).
+- One target has one directory. Define each library or executable in the
+  `CMakeLists.txt` of its own directory, and pull it in through
+  `add_subdirectory`. The directory name matches the target name, apart
+  from a namespace prefix such as `myproj_`.
 - A target's sources live under its directory. No `../` paths in
   `add_library` / `add_executable` / `target_sources`, and no sources
   from other directories listed in the root `CMakeLists.txt`.
 - A file belongs to exactly one target. If two targets need the same
-  source, it is a third target - link it, don't compile it twice.
+  source, that source is a third target. Link it, and do not compile it
+  twice.
 - Headers are reached through linking, not through paths. Public
   headers live in `<target_dir>/include/<target_name>/`, private ones
   next to the sources. Declare the public ones as a header file set
@@ -551,8 +554,8 @@ apps/
 tests/                  # tests spanning several targets
 ```
 
-Legitimate exceptions - the rule relaxes to "a directory holds one
-*kind* of target", created by a loop or a helper function:
+In these exceptions, the rule relaxes to "a directory holds one *kind* of
+target", which a loop or a helper function creates:
 
 - `examples/`, `tools/` with many small homogeneous executables.
 - Top-level `tests/` with tests that span several targets (see
@@ -577,9 +580,9 @@ Why colocation is the default:
 
 - Access to internals without breaking encapsulation. A test in the
   component's directory includes its private headers directly. A test
-  in a separate tree needs `target_include_directories` into another
-  target's sources - the hidden dependency described in "Source tree
-  mirrors the target graph".
+  in a separate tree needs `target_include_directories` into the sources
+  of another target. This is the hidden dependency that "Source tree
+  mirrors the target graph" describes.
 - A missing test is visible. `parser.cpp` without
   `parser_test.cpp` next to it stands out in a listing and in review.
 - No drift. A mirrored `tests/` tree goes stale: a source file is
@@ -590,9 +593,9 @@ Why colocation is the default:
 
 ### Where a test goes
 
-The granularity is the subject of the test - what it makes
-assertions about - not every class it touches. A unit test may use
-collaborators; that does not make it an integration test.
+The subject of the test sets its place: the code that its assertions are
+about, not every class that it touches. A unit test can use collaborators,
+and it is still a unit test.
 
 | Subject of the test                   | Location                                 | List                         |
 | ------------------------------------- | ---------------------------------------- | ---------------------------- |
@@ -621,11 +624,11 @@ tests/
 
 ### Two lists per component, runners chosen by the consumer
 
-Each component exposes its tests as two `OBJECT` libraries with no
-`main()` - one per kind. The list of test files lives in the
-component's own `CMakeLists.txt`: adding a test touches only the
-component, which matters when the component is a git submodule - the
-parent repository only moves the submodule commit.
+Each component exposes its tests as two `OBJECT` libraries without
+`main()`, one for each kind. The list of test files lives in the
+`CMakeLists.txt` of the component, so a new test changes only the
+component. This matters when the component is a git submodule: the parent
+repository only moves the submodule commit.
 
 ```cmake
 # libs/core/CMakeLists.txt
@@ -665,22 +668,22 @@ target_link_libraries(integration_tests PRIVATE
 gtest_discover_tests(integration_tests PROPERTIES LABELS integration)
 ```
 
-`ctest -L unit` then runs only unit tests. One runner per kind (or per
-component) keeps the number of link steps low; one executable per test
-file means dozens of slow C++ links.
+`ctest -L unit` then runs only unit tests. One runner per kind, or per
+component, keeps the number of link steps low. One executable per test file
+means dozens of slow C++ links.
 
 ### Pitfall: tests that silently disappear
 
-Test frameworks register tests through static initializers in files
-nothing else references. Both of the following build without errors
-and produce a runner with zero tests:
+Test frameworks register tests through static initializers in files that
+no other code references. Both of these cases build without errors and
+produce a runner with zero tests:
 
-- `STATIC` test library. The linker pulls an object file out of a
-  static archive only to resolve a referenced symbol; test files have
-  none, so they are dropped. Use `OBJECT`, or link the archive with
+- `STATIC` test library. The linker takes an object file from a static
+  archive only to resolve a referenced symbol. Test files have no such
+  symbol, so the linker drops them. Use `OBJECT`, or link the archive with
   `$<LINK_LIBRARY:WHOLE_ARCHIVE,core_unit_tests>` (CMake 3.24+).
-- `OBJECT` library linked transitively. Its objects are added only
-  to the target that links it directly. Collecting test libraries in an
+- `OBJECT` library linked transitively. CMake adds its objects only to
+  the target that links it directly. Collecting test libraries in an
   `INTERFACE` aggregator and linking that to the runner loses them all.
   Link the test libraries to the runner directly, or use the helper
   below.
@@ -703,9 +706,9 @@ function(source_set name)
 endfunction()
 ```
 
-With `source_set(core_unit_tests ...)`, test sets can be collected
-through an `INTERFACE` aggregator or a chain of other test sets, and a
-set reachable by two paths is linked once.
+With `source_set(core_unit_tests ...)`, you can collect test sets
+through an `INTERFACE` aggregator or a chain of other test sets. A set that
+two paths reach is linked once.
 
 Use `source_set()` only for targets that nothing links except a final
 binary: the `<target>_unit_tests` and `<target>_integration_tests`
@@ -722,10 +725,10 @@ helpers (fixtures, mocks) `STATIC` libraries instead.
 Do not let the component add its tests to the parent's runner itself
 (`target_sources(unit_tests ...)` from the submodule, or a global
 property registry). It works, but the component then depends on the
-name of its consumer's target and cannot be reused elsewhere. One
+target name of its consumer, and no other project can reuse it. One
 `target_link_libraries` line per component in the parent is the right
-price: adding a component touches the parent anyway (`add_subdirectory`),
-adding a test does not.
+price. A new component changes the parent anyway (`add_subdirectory`), and
+a new test does not.
 
 ## Installable libraries
 
