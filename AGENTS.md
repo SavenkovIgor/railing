@@ -12,6 +12,7 @@ The list starts at the root. Each scope lists its files, then the scopes inside 
   - [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md) - how the agent calls tools in the Copilot harness
   - [issues.instructions.md](/com.github.copilot/rules/issues.instructions.md) - scope of one issue in any tracker
   - [system-layout.instructions.md](/com.github.copilot/rules/system-layout.instructions.md) - default places of skills, instructions, and plugins on the user's system
+  - [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md) - default names of OS, architecture, build type, environment, and artifacts
   - `**/*.md`
     - [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md) - checks (`MD*`) on the form of any markdown file
     - [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md) - how the text reads
