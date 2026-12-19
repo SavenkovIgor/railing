@@ -40,12 +40,13 @@ unchanged.
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
 3. Run each check of [Checks](#checks) whose `When` item holds
-   - For each check with `Runner: sub-agent`, start one sub-agent, all in one round of
-     parallel calls. Give each sub-agent the target, the intent, its check, the
+   - For each check whose `Runner` names an agent, start that agent by name, all in one round
+     of parallel calls. Give each agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
      only
-   - Start the [Gilfoyle](#gilfoyle) check in the same round, as that agent by name
    - Run each check with `Runner: main agent` yourself
+   - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
+     parallel and only adds its start-up time
    - If you cannot start sub-agents, run the checks one by one yourself
 4. Merge the results into one report
    - Drop a duplicate and keep the higher severity
@@ -69,7 +70,10 @@ Each check is one subsection with three items:
   the target kind, the changed file types, or an explicit request of the user. A condition the
   item does not name holds for every target. A mode that needs its own settings gets a nested
   item under `When`
-- `Runner`: who runs the check
+- `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
+  check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
+  `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
+  builds run in parallel in one working tree
 - `Check`: the reference file of the check
 
 ### Scope
@@ -81,25 +85,25 @@ Each check is one subsection with three items:
 ### Correctness and tests
 
 - When: quick, full
-- Runner: sub-agent
+- Runner: Verifier
 - Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
 - When: full
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
 - When: quick, full
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [design.md](references/design.md)
 
 ### API completeness
 
 - Modes: full
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [references/api-completeness.md](references/api-completeness.md)
 
 ### Tools
@@ -111,13 +115,13 @@ Each check is one subsection with three items:
 ### Local review skills
 
 - When: full
-- Runner: sub-agent, one per skill
+- Runner: Inspector, one per skill
 - Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
 - When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
-- Runner: the `Gilfoyle` agent
+- Runner: Gilfoyle
 - Check: [gilfoyle.md](references/gilfoyle.md)
 
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does

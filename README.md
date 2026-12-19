@@ -32,6 +32,8 @@ To update the plugin, run this command in a Copilot chat:
 │   │   ├── planner.agent.md                     turns a brief into a plan
 │   │   ├── coder.agent.md                       implements a plan
 │   │   ├── reviewer.agent.md                    checks a change against its task
+│   │   ├── inspector.agent.md                   runs one check of a skill, read-only
+│   │   ├── verifier.agent.md                    runs one check of a skill with the build and the tests
 │   │   ├── researcher.agent.md                  experimental, researches a question and reports options
 │   │   └── gilfoyle.agent.md                    blunt code review and analysis
 │   └── rules/

@@ -30,11 +30,12 @@ One target can match several checks.
 
 ### 3. Run each check
 
-The `Runner` item names who runs each check. If step 2 selects only one check, the Runner is the
-main agent: start no sub-agent and run the check yourself as described below. A single sub-agent runs
-nothing in parallel and only adds its start-up time.
+The `Runner` item names who runs each check. If step 2 selects only one check, run it yourself
+whatever its `Runner`: start no sub-agent and run the check as described below. A single
+sub-agent runs nothing in parallel and only adds its start-up time.
 
-For each selected check, launch a sub-agent and pass it exactly four things:
+For each selected check, start the agent that its `Runner` names, by name, and pass it exactly
+four things:
 
 1. The target - full path and content
 2. The reference file - full path of the file linked in its `Check` item
@@ -62,92 +63,95 @@ Each check is one subsection with three items:
 
 - `When`: the conditions under which the check runs: the target kind, the file types, or an
   explicit request of the user
-- `Runner`: who runs the check
+- `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
+  check needs. `Inspector` reads only, and `Verifier` can also run the build and the tests. At
+  most one check has `Runner: Verifier`, so that no two builds run in parallel in one working
+  tree
 - `Check`: the reference file of the check
 
 ### agent
 
 - When: `*.agent.md` files
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### chromium
 
 - When: C++ files that include Chromium headers: `base/`, `content/`, `chrome/`, `components/`
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [chromium.md](references/chromium.md)
 
 ### cicd
 
 - When: `.github/workflows/`, `.gitlab-ci.yml`, pipeline configs, build scripts, lock files
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
 
 ### cmake
 
 - When: `CMakeLists.txt`, `*.cmake` files; build configuration and dependency management
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
 ### cpp
 
 - When: C++ files: `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [cpp.md](references/cpp.md)
 
 ### devops
 
 - When: `*.tf`, `ansible*.yml`, provisioning and configuration management files
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker
 
 - When: `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml`, `compose*.yml`
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### docs
 
 - When: Documentation `*.md` files (README, guides, wikis), except `notes/**/*.md`
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [docs.md](references/docs.md)
 
 ### engineering-standards
 
 - When: Published standards (RFC, OWASP, ISO, style guides) apply to the target, or the user asks
   for them
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [engineering-standards.md](references/engineering-standards.md)
 
 ### instructions
 
 - When: `*.instructions.md` files
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
 
 ### python
 
 - When: Any `*.py` file
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [python.md](references/python.md)
 
 ### skill
 
 - When: `SKILL.md` files
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [skill.md](references/skill.md)
 
 ### system-design
 
 - When: Design specs and proposals for a new system or a change to a system
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [system-design.md](references/system-design.md)
 
 ### vscode-tasks
 
 - When: `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section
-- Runner: sub-agent
+- Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ## Output Format
