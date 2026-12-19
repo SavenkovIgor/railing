@@ -89,10 +89,6 @@ example with "fix 1, 3".
 An overview report explains how a group of existing classes or modules works to a reader who
 will change them. Every rule is a pass/fail check.
 
-### Content
-
-- R6 Describe the code as it is. Prefix an obvious design flaw that matters to the
-  reader's change with `Flaw:`. Give no other critique or recommendations
 
 ### Input
 
