@@ -52,7 +52,7 @@ public:
 
 ### Principle of least astonishment
 
-- Use expected operators and patterns for each programming language
+- Use the operators and patterns that a C++ developer expects.
 
 ```cpp
 // BAD: Unexpected behavior and poor error messages
@@ -107,8 +107,8 @@ public:
 
 #### Function names
 
-- Write a well-known abbreviation in camelCase like `setHtml`, not capitalized like `setHTML`
-- Reserve the `get` prefix for explicit owning copies of non-trivial members (e.g., `getTitle()`), as defined in Member accessor naming
+- Write a well-known abbreviation in camelCase, such as `setHtml`, not `setHTML`.
+- Use the `get` prefix only for an explicit owning copy of a non-trivial member, such as `getTitle()`. Member accessor naming defines it.
 
 ```cpp
 // BAD: Non-descriptive and inconsistent naming
@@ -132,8 +132,8 @@ class Document {
 
 #### Function arguments
 
-- Group arguments with type aliases or structs
-- Prefer `std::string_view` over `const std::string&` for read-only string arguments - it accepts `std::string`, string literals, and substrings without allocation
+- Group arguments with type aliases or structs.
+- Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation.
 
 ```cpp
 // BAD: Too many arguments and confusing order
@@ -179,7 +179,7 @@ A view is a zero-cost, read-only handle that does not own the data. Pick the fir
 - `std::vector<T>`: `std::span<const T>`
 - any other type: `const T&`
 
-Rules for always-present member (`T` always exists):
+Rules for a member that always exists (`T`):
 
 | Method            | Semantics                                           |
 |-------------------|-----------------------------------------------------|
@@ -188,7 +188,7 @@ Rules for always-present member (`T` always exists):
 | `setObj(view)`    | Sets or replaces the value                          |
 | `isFoo() -> bool` | `true` if the value satisfies property *Foo*        |
 
-Rules for optional member (`std::optional<T>`, may be absent):
+Rules for an optional member (`std::optional<T>`), which can be absent:
 
 | Method                             | Semantics                                                    |
 |------------------------------------|--------------------------------------------------------------|
@@ -226,7 +226,8 @@ public:
 
 #### Variable and path naming
 
-- If variable content is not obvious, use `path` suffix
+- Hold a path in `fs::path`, not in `string`.
+- Name a path by its kind: `Dir` for a directory, `File` for a file, and `Filename` for a bare name. Use the `Path` suffix when the kind is not obvious.
 
 ```cpp
 // BAD: Unclear path naming, bad type usage
@@ -274,12 +275,11 @@ class FileHandler {
 
 ### Error handling
 
-When the project has not chosen an error reporting channel, avoid exceptions in APIs.
-First because they break the flow of the program and make it harder to reason about.
-Second, because it is too easy to ignore them until it is too late.
-Instead, if possible use `std::expected` or `std::optional` if the
-function legally return nothing.
-If `std::expected` is not available, use `std::variant<T, ErrorType>`.
+When the project has not chosen an error reporting channel, do not throw exceptions from an API.
+An exception breaks the flow of the program, so the code is harder to reason about.
+A caller can also ignore an exception until it is too late.
+Return `std::expected`, or `std::optional` when the function can legally return nothing.
+If `std::expected` is not available, return `std::variant<T, ErrorType>`.
 
 ```cpp
 // BAD: Unhelpful error messages and unclear failure modes
@@ -339,7 +339,7 @@ constexpr std::array<int, 3> values = {1, 2, 3};
 constexpr auto values = std::array{1, 2, 3};
 ```
 
-When the needed type differs from the deduced one (e.g. `uint8_t` from integer literals), keep the explicit `std::array<T, N>`: casting every element to enable deduction defeats the purpose of brevity.
+When the needed type differs from the deduced one, such as `uint8_t` from integer literals, keep the explicit `std::array<T, N>`. A cast on every element makes the code longer, not shorter.
 
 ## Language usage
 
@@ -392,7 +392,7 @@ std::optional<Color> color;
 ### Time
 
 - Measure intervals and timeouts with `std::chrono::steady_clock`, and combine only time points of the same clock.
-- Convert a duration to a coarser unit with `std::chrono::floor`, `ceil`, or `round`, so the rounding is explicit; `duration_cast` truncates silently.
+- Convert a duration to a coarser unit with `std::chrono::floor`, `ceil`, or `round`, so the rounding is explicit. `duration_cast` truncates without a warning.
 - Keep durations typed, and call `.count()` only at a boundary: logging, serialization, a C API.
 
 ```cpp
@@ -418,7 +418,7 @@ void wait(std::chrono::milliseconds timeout);
 
 ### The `std::` prefix
 
-`std::` is a necessary evil: it makes every line longer and harder to read. Drop it wherever the code stays correct:
+The `std::` prefix makes every line longer and harder to read. Drop it wherever the code stays correct:
 
 - Write the fixed-width integer types and `size_t` without `std::`: `uint8_t`, `int64_t`, `size_t`. The headers `<stdint.h>` and `<stddef.h>` guarantee these global names.
 - Write `char8_t` without `std::`. It is a keyword, and `std::char8_t` does not exist.
@@ -478,6 +478,6 @@ Enable the clang-tidy check `cppcoreguidelines-special-member-functions`. If the
 
 ### Include paths
 
-Write an `#include` path from an include directory, never with `../`: a header of another target through its public include directory, a private header of the same target by a path from the target directory.
+Write an `#include` path from an include directory, never with `../`. Include a header of another target through its public include directory. Include a private header of the same target by a path from the target directory.
 
 Why: a `../` path breaks when the including file moves, and it reaches into another component without linking to it, so the dependency is invisible in the build.
