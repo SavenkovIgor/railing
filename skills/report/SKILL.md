@@ -91,8 +91,6 @@ will change them. Every rule is a pass/fail check.
 
 ### Content
 
-- R4 A block of source code has at most 15 lines and only the lines the text discusses.
-  For anything longer, link to the code. A diagram, such as Mermaid, has no line limit
 - R5 Define domain terms in the `Terminology` section
 - R6 Describe the code as it is. Prefix an obvious design flaw that matters to the
   reader's change with `Flaw:`. Give no other critique or recommendations
