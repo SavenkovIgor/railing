@@ -62,98 +62,101 @@ Each check is one subsection with three items:
 
 - `When`: the conditions under which the check runs: the target kind, the file types, or an
   explicit request of the user
-- `Runner`: who runs the check
+- `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
+  check needs. `Researcher` reads only, and `Reviewer` can also run commands such as a build.
+  At most one check has `Runner: Reviewer`, so that no two builds run in parallel in one
+  working tree
 - `Check`: the reference file of the check
 
 ### agent
 
 - When: `*.agent.md` files
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [agent.md](references/agent.md)
 
 ### chromium
 
 - When: C++ files that include Chromium headers: `base/`, `content/`, `chrome/`, `components/`
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [chromium.md](references/chromium.md)
 
 ### cicd
 
 - When: `.github/workflows/`, `.gitlab-ci.yml`, pipeline configs, build scripts, lock files
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [cicd.md](references/cicd.md)
 
 ### cmake
 
 - When: `CMakeLists.txt`, `*.cmake` files; build configuration and dependency management
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [cmake.md](references/cmake.md)
 
 ### cpp
 
 - When: C++ files: `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [cpp.md](references/cpp.md)
 
 ### devops
 
 - When: `*.tf`, `ansible*.yml`, provisioning and configuration management files
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [devops.md](references/devops.md)
 
 ### docker
 
 - When: `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml`, `compose*.yml`
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [docker.md](references/docker.md)
 
 ### docs
 
 - When: Documentation `*.md` files (README, guides, wikis), except `notes/**/*.md`
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [docs.md](references/docs.md)
 
 ### engineering-standards
 
 - When: Published standards (RFC, OWASP, ISO, style guides) apply to the target, or the user asks
   for them
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [engineering-standards.md](references/engineering-standards.md)
 
 ### instructions
 
 - When: `*.instructions.md` files
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [instructions.md](references/instructions.md)
 
 ### python
 
 - When: Any `*.py` file
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [python.md](references/python.md)
 
 ### skill
 
 - When: `SKILL.md` files
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [skill.md](references/skill.md)
 
 ### system-design
 
 - When: Design specs and proposals for a new system or a change to a system
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [system-design.md](references/system-design.md)
 
 ### vscode-tasks
 
 - When: `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### report
 
 - When: Report files matching `notes/**/*.overview.md`
-- Runner: sub-agent
+- Runner: Researcher
 - Check: [report](/skills/report/SKILL.md)
 
 ## Output Format
