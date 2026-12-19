@@ -67,120 +67,52 @@ unchanged.
 
 - Modes: full
 - Runner: main agent
-
-For uncommitted changes and the branch, every changed line traces to the intent. Flag unrelated
-edits, unrequested abstractions, and unrequested options.
+- Check: [references/scope.md](references/scope.md)
 
 ### Correctness and tests
 
 - Modes: quick, full
 - Runner: sub-agent
-
-Read the changed code with its callers, tests, and types. In quick mode, read only the diff and
-report only bugs visible in it.
-
-- Correctness: the change does what the intent says, including empty input, errors, and limits
-- Tests: a behavior change comes with a test that fails before it and passes after it
+- Check: [references/correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
 - Modes: full
 - Runner: sub-agent
-
-Read the changed code with its callers, tests, and types.
-
-- Security, for the code the change touches
-  - Untrusted input that reaches a sink without validation or escaping: SQL, shell, file paths,
-    templates, format strings, deserialization, outbound URLs
-  - A permission check on each new entry point
-  - Secrets in code, configs, and logs
-  - Randomness for tokens and keys from a cryptographic source, and crypto from a standard
-    library
-  - Memory safety in C and C++
-    - An index, a length, or pointer arithmetic outside its buffer
-    - An integer overflow or a signed and unsigned mix in a size
-    - A pointer, a reference, a `string_view`, a `span`, or an iterator that outlives its owner
-      or a change of its container
-    - A read of uninitialized memory
-    - A data race on shared state
-- Safety: public behavior changes and data loss
+- Check: [references/security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
 - Modes: quick, full
 - Runner: sub-agent
-
-Read the changed code with the code around it. Check names, API design, and code structure
-against these rule files, each as a whole:
-
-- Every instruction file whose `applyTo` matches a changed file: those of the project, of the
-  user, and of this plugin
-- The `best-practices` references that its
-  [selection table](/skills/best-practices/SKILL.md#2-select-checks) picks for the
-  changed files
-
-Check these criteria on every changed file of code, whether a rule file matches or not:
-
-- A reader can tell what a function does from its name, signature, and body, without a
-  comment and without a read of its callees
-- A function that needs a comment to explain what it does is split into smaller functions
-- A function that computes a value has no side effects and reads no global state, unless the
-  intent needs them
-- Each class and function has one responsibility: one sentence without "and" describes it
-- A name states what the entity holds or does, in the fewest words that stay clear.
-  Filler words such as `data`, `info`, `manager`, or `helper` fail
-- One concept has one name within its class, namespace, or module
-- A test can create a new component without the setup of components that it does not use
-- A module exposes only what its callers use, and keeps its helpers private
-- The files of one component change together, and one package holds only related components
-- A constructor returns an object that is ready to use. A separate initialization method, such
-  as `initialize()` after the constructor, fails unless the code cannot avoid it. In C++, such a
-  method breaks the object model: the object exists in an unusable state
-- A common operation has its own short method, such as `setTheme("dark")`, instead of a generic
-  call with section and key strings
-
-If no rule file matches and the change has no code, list Design under `Not checked`.
+- Check: [references/design.md](references/design.md)
 
 ### Tools
 
 - Modes: quick, full
 - Runner: main agent
-
-Run the formatter and the linter of the project in check mode on the changed files. Find them in
-the project configs and the CI config. Report each failure as a finding. If the project has none,
-write `Tools: none found`.
+- Check: [references/tools.md](references/tools.md)
 
 ### Local review skills
 
 - Modes: full
 - Runner: sub-agent, one per skill
-
-- Find them in the skills list of the current context and in the skill directories of the
-  project and the user: `.claude/skills`, `.github/skills`, `.agents/skills` and their `~/`
-  counterparts
-- Take a skill when its name or description says it reviews code or changes and its scope covers
-  the target
-- Skip `review` itself, and skip any skill that invokes `review`: it would loop
+- Check: [references/local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
 - Modes: quick, full, when the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: the `Gilfoyle` agent
+- Check: [references/gilfoyle.md](references/gilfoyle.md)
 
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
-
-Give the agent the target and the intent. Turn each technical point of its answer into a finding
-by the [Findings](#findings) rules, with the prefix `Gilfoyle`. Write the fix yourself when the
-answer gives none.
 
 ### Standards
 
 - Modes: full, only when the user asks for a standards check
 - Runner: main agent
-
-Run `best-practices` on the changed files. It starts its own sub-agents, and a sub-agent cannot
-start one.
+- Check: [references/standards.md](references/standards.md)
 
 ## Findings
 
