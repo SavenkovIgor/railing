@@ -84,11 +84,3 @@ Findings:
 List only `wrong` and `unverifiable` claims. Apply a finding only after the user picks it, for
 example with "fix 1, 3".
 
-## Overview rules
-
-An overview report explains how a group of existing classes or modules works to a reader who
-will change them. Every rule is a pass/fail check.
-
-
-### Checks
-
