@@ -43,7 +43,6 @@ checks that match the target:
 | [skill](references/skill.md)                                 | `SKILL.md` files                                                                        |
 | [system-design](references/system-design.md)                 | Design specs and proposals for a new system or a change to a system                     |
 | [vscode-tasks](references/vscode-tasks.md)                   | `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section                   |
-| [report](/skills/report/SKILL.md)                            | Report files matching `notes/**/*.overview.md`                                          |
 
 One target can match several checks.
 
