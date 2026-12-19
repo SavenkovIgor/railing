@@ -96,6 +96,12 @@ Each check is one subsection with three items:
 - Runner: sub-agent
 - Check: [design.md](references/design.md)
 
+### API completeness
+
+- Modes: full
+- Runner: sub-agent
+- Check: [references/api-completeness.md](references/api-completeness.md)
+
 ### Tools
 
 - When: quick, full

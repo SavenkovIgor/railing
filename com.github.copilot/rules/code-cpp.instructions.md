@@ -241,58 +241,9 @@ fs::path configFilename = "config.json";
 fs::path cachePath = "/tmp/cache/";
 ```
 
-### API Completeness
+### ID types
 
-```cpp
-// BAD: Incomplete API with unclear destructive operations
-class UserManager {
-    void add(const User& user);     // Create only
-    User get(int id);               // Read only
-    void remove(int id);            // Destructive operation not protected
-};
-
-// GOOD: Complete CRUD API with protected destructive operations
-// Better than using int directly, but still not strongly typed
-using user_id = int;
-
-// Ideal case looks like this, but apply according to project conventions
-template <typename Tag, typename T>
-class StrongType {
-public:
-    using underlying_type = T;
-
-    constexpr explicit StrongType(T value) : value_(value) {}
-
-    constexpr T value() const { return value_; }
-
-    friend constexpr bool operator==(const StrongType&, const StrongType&) = default;
-
-private:
-    T value_;
-};
-
-struct UserIdTag;
-using UserId = StrongType<UserIdTag, int>;
-
-class UserManager {
-    // Create
-    bool addUser(const User& user);
-
-    // Read
-    User user(UserId id) const;
-    vector<User> allUsers() const;
-
-    // Update
-    bool updateUser(UserId id, const User& user);
-
-    // Delete
-    enum class DeleteResult { Success, NotFound };
-    std::expected<void, DeleteResult> deleteUser(UserId id);
-
-    // Bulk operations
-    void deleteAllUsers(string_view confirmationToken);
-};
-```
+Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int>`, so that the IDs of different entities do not mix.
 
 ## Implementation Guidelines
 
