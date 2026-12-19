@@ -137,15 +137,15 @@ class Document {
 
 ```cpp
 // BAD: Too many arguments and confusing order
-void createWindow(bool resizable, int x, int y, string title, int width, int height, bool visible) {
+void createWindow(bool resizable, int32_t x, int32_t y, string title, int32_t width, int32_t height, bool visible) {
     // Which size parameter is which?
 }
 
 // GOOD: Logical order, grouped parameters and default values
 struct WindowConfig {
     string title;
-    int x, y;
-    int width, height;
+    int32_t x, y;
+    int32_t width, height;
     bool resizable = true;
     bool visible = true;
 };
@@ -155,7 +155,7 @@ void createWindow(const WindowConfig& config) {
 }
 
 // GOOD: For simple, well-known cases of arguments
-void setSize(int width, int height) {
+void setSize(int32_t width, int32_t height) {
     // This is intuitive and expected
 }
 ```
@@ -174,7 +174,7 @@ void moveFile(string_view source, string_view destination, bool overwrite = fals
 
 A view is a zero-cost, read-only handle that does not own the data. Pick the first view that fits the type of the member:
 
-- `int` and other trivially copyable types up to `sizeof(void*)`: a plain copy
+- `int32_t` and other trivially copyable types up to `sizeof(void*)`: a plain copy
 - `std::string`: `std::string_view`
 - `std::vector<T>`: `std::span<const T>`
 - any other type: `const T&`
@@ -204,19 +204,19 @@ Give a member a setter `setObj(view)` only when no argument value can break the 
 ```cpp
 // BAD: setLeft(20) on a rectangle from x = 0 to x = 10 breaks left_ <= right_
 class Rect {
-    int left_ = 0;
-    int right_ = 0;
+    int32_t left_ = 0;
+    int32_t right_ = 0;
 public:
-    void setLeft(int left) { left_ = left; }
-    void setRight(int right) { right_ = right; }
+    void setLeft(int32_t left) { left_ = left; }
+    void setRight(int32_t right) { right_ = right; }
 };
 
 // GOOD: one call checks and keeps left_ <= right_
 class Rect {
-    int left_ = 0;
-    int right_ = 0;
+    int32_t left_ = 0;
+    int32_t right_ = 0;
 public:
-    void setSpan(int left, int right) {
+    void setSpan(int32_t left, int32_t right) {
         assert(left <= right);
         left_ = left;
         right_ = right;
@@ -245,7 +245,7 @@ fs::path cachePath = "/tmp/cache/";
 
 ### ID types
 
-Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int>`, so that the IDs of different entities do not mix.
+Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
 
 ## Implementation guidelines
 
@@ -334,13 +334,13 @@ Let the compiler deduce the element type and size when the deduced type is the o
 
 ```cpp
 // BAD: size is counted by hand and can drift from the elements
-constexpr std::array<int, 3> values = {1, 2, 3};
+constexpr std::array<double, 3> weights = {0.2, 0.3, 0.5};
 
 // GOOD: type and size are deduced
-constexpr auto values = std::array{1, 2, 3};
+constexpr auto weights = std::array{0.2, 0.3, 0.5};
 ```
 
-When the needed type differs from the deduced one, such as `uint8_t` from integer literals, keep the explicit `std::array<T, N>`. A cast on every element makes the code longer, not shorter.
+When the needed type differs from the deduced one, such as `int32_t` or `uint8_t` from integer literals, keep the explicit `std::array<T, N>`. A cast on every element makes the code longer, not shorter.
 
 ## Language usage
 
@@ -369,19 +369,19 @@ Pick the keyword by the invariant:
 ```cpp
 // BAD: x and y vary independently, so the accessors only add code
 class Point {
-    int x_ = 0;
-    int y_ = 0;
+    int32_t x_ = 0;
+    int32_t y_ = 0;
 public:
-    int x() const { return x_; }
-    void setX(int x) { x_ = x; }
-    int y() const { return y_; }
-    void setY(int y) { y_ = y; }
+    int32_t x() const { return x_; }
+    void setX(int32_t x) { x_ = x; }
+    int32_t y() const { return y_; }
+    void setY(int32_t y) { y_ = y; }
 };
 
 // GOOD
 struct Point {
-    int x = 0;
-    int y = 0;
+    int32_t x = 0;
+    int32_t y = 0;
 };
 ```
 
