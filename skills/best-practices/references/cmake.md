@@ -1351,8 +1351,8 @@ add_subdirectory(libs/core)
 add_subdirectory(libs/net)   # target_link_libraries(net PUBLIC core)
 ```
 
-The `net` → `core` dependency in the bad version is invisible:
-it exists only as an include path and a compiled-twice file.
+In the bad version, the dependency of `net` on `core` is hidden. It exists
+only as an include path and as a file that two targets compile.
 
 ### `CMAKE_CXX_FLAGS` in presets with everything in it
 
@@ -1360,10 +1360,10 @@ it exists only as an include path and a compiled-twice file.
 "CMAKE_CXX_FLAGS": "-Werror -Wall -Wextra ... -fsanitize=address ..."
 ```
 
-- Applies globally, catches warnings from third-party code.
-- Does not compose - if another preset also touches `CMAKE_CXX_FLAGS`,
-  they overwrite each other.
-- Hides project policy in build configs where it is hard to find.
+- It applies globally and catches warnings from third-party code.
+- It does not compose. If another preset also sets `CMAKE_CXX_FLAGS`, the
+  two presets overwrite each other.
+- It hides project policy in build configs, where it is hard to find.
 
 ### Hard-coded paths
 
@@ -1371,21 +1371,21 @@ it exists only as an include path and a compiled-twice file.
 "CMAKE_PREFIX_PATH": "/home/user/my-sdk/1.0/linux"
 ```
 
-Only works for the author. Better:
+This path works only for the author. Use an environment variable instead:
 
 ```json
 "CMAKE_PREFIX_PATH": "$env{MY_SDK_ROOT}/linux"
 ```
 
-With explicit documentation of which env vars the user must set, or
-with a reasonable fallback via `$penv{X}`.
+Document which environment variables the user must set, or give a
+reasonable fallback through `$penv{X}`.
 
 ### Duplicating flags across presets
 
 If the same `-Werror` lives in `clang_native_dev`,
-`clang_native_release`, `gcc_dev`, `gcc_release` - sooner or later
-they will drift apart. Single source of truth: `CMAKE_COMPILE_WARNING_AS_ERROR`
-in CMakeLists (see "Warnings as errors").
+`clang_native_release`, `gcc_dev`, and `gcc_release`, the presets drift
+apart over time. Keep one source: `CMAKE_COMPILE_WARNING_AS_ERROR` in
+CMakeLists (see "Warnings as errors").
 
 ### Old-style directory commands instead of targets
 
@@ -1399,7 +1399,8 @@ target_include_directories(my_lib PUBLIC include)
 target_compile_definitions(my_lib PRIVATE FEATURE_X=1)
 ```
 
-With explicit visibility (`PRIVATE`/`PUBLIC`/`INTERFACE`).
+Each target command takes an explicit visibility: `PRIVATE`, `PUBLIC`, or
+`INTERFACE`.
 
 CMake 4.5 reports these commands with the `CMD_NON_TARGET_DIRECTIVE`
 diagnostic: `-Wnon-target-directive` on the command line, or
@@ -1432,8 +1433,7 @@ endblock()
 
 This works in simple cases but skips important platform variables:
 `CMAKE_SYSTEM_NAME`, sysroot, `CMAKE_FIND_ROOT_PATH`, `find_package`
-behavior. For cross-compilation it is better to specify the toolchain
-file explicitly:
+behavior. For cross-compilation, give the toolchain file explicitly:
 
 ```json
 "CMAKE_TOOLCHAIN_FILE":
