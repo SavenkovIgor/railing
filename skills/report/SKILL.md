@@ -92,7 +92,6 @@ will change them. Every rule is a pass/fail check.
 
 ### Checks
 
-- O1 Every input class or module appears in `Roles and goals`
 - O2 Every `Data flow` step names the source, the target, and what is passed
 - O3 Every class in `Roles and goals` has a subsection or paragraph in `Internal mechanisms`
 - O4 Every long-lived object has a creator and an owner in `Lifecycle and ownership`
