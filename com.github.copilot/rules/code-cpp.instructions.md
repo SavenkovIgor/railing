@@ -5,51 +5,6 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 # C++ coding style
 
-## Core principles
-
-```cpp
-// BAD: Easy to use incorrectly
-class Buffer {
-    // Based on data type impossible to distinguish between 1 char and char array
-    char* data;
-    size_t size;
-public:
-    Buffer(size_t size) : data(new char[size]), size(size) {}
-    char* getData() { return data; }  // Raw pointer exposed
-    size_t getSize() { return size; }  // c++ standard has clear reserved names for size operations
-    // No destructor - memory leak! And zero/three/five rule violation
-};
-
-// GOOD: Hard to use incorrectly. Internal structure is protected and hidden
-class Buffer {
-    // Proper data type explicitly indicates it is a buffer of characters
-    vector<char> data;
-public:
-    Buffer(size_t size) : data(size) {}
-
-    // Fast access - precondition: index < size(), no bounds check
-    char& operator[](size_t index) {
-        assert(index < data.size());
-        return data[index];
-    }
-
-    const char& operator[](size_t index) const {
-        assert(index < data.size());
-        return data[index];
-    }
-
-    // Safe access - returns nullopt on out-of-range (char is trivially copyable, copy is fine)
-    std::optional<char> at(size_t index) const {
-        if (index >= data.size())
-            return std::nullopt;
-        return data[index];
-    }
-
-    size_t size() const { return data.size(); }  // Naming consistent with standard library
-    char* rawData() { return data.data(); }  // Explicit name when raw access needed
-};
-```
-
 ## Design standards
 
 ### Naming conventions
