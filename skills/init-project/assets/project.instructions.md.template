@@ -6,7 +6,7 @@ applyTo: '**/*'
 
 {Only in the user space: Apply this file only in the repositories {list}.}
 
-## Tracker
+## Task tracker
 
 - Tracker: {name of the tracker, with a link to the project in it}
 - Tool: {the MCP tool, CLI, or API that reads it, or: none, ask the user for an export}
