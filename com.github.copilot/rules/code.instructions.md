@@ -126,7 +126,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 ### Path variables
 
 - Name a variable that holds a directory with the suffix `dir`, a full path to a file with `file`, and a file name without a path with `filename`
-- Use the suffix `path` when the kind of the path is not obvious
+- Use the suffix `path` only for a variable that holds a directory or a file, depending on the algorithm. Treat it as a last resort and a sign that the algorithm needs a second look
 - Put the suffix after a word that names the content, such as `configDir`. Do not use the suffix alone as a name, such as `dir`
 
 ### API completeness
