@@ -143,6 +143,12 @@ Each check is one subsection with three items:
 - Runner: Inspector
 - Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
 
+### Project and user instructions
+
+- When: quick, full
+- Runner: Inspector, one per instruction file
+- Check: [project-instructions.md](references/project-instructions.md)
+
 ### API completeness
 
 - Modes: full
