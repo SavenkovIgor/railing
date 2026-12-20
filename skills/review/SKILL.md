@@ -75,7 +75,9 @@ Each check is one subsection with three items:
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
   builds run in parallel in one working tree
 - `Check`: the reference file of the check, or the instruction file whose rules the check applies
-  to each changed file that its `applyTo` matches. Such a check applies every rule of the file
+  to each changed file that its `applyTo` matches. Such a check applies every rule of the file.
+  The runner of a standards check reads its reference and the files that the reference names,
+  and checks the target against every criterion of them as a whole
 
 ### Scope
 
@@ -181,6 +183,33 @@ not run, skip it in silence and do not list it under `Not checked`.
 - When: full; the user asks for a standards check
 - Runner: main agent
 - Check: [standards.md](references/standards.md)
+
+### cpp standards
+
+- When: full; the user asks for a standards check; C++ files:
+  `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
+- Runner: Inspector
+- Check: [cpp.md](references/cpp.md)
+
+### chromium standards
+
+- When: full; the user asks for a standards check; C++ files that include Chromium headers:
+  `base/`, `content/`, `chrome/`, `components/`
+- Runner: Inspector
+- Check: [chromium.md](references/chromium.md)
+
+### python standards
+
+- When: full; the user asks for a standards check; any `*.py` file
+- Runner: Inspector
+- Check: [python.md](references/python.md)
+
+### cmake standards
+
+- When: full; the user asks for a standards check; `CMakeLists.txt`, `*.cmake` files; build
+  configuration and dependency management
+- Runner: Inspector
+- Check: [cmake.md](references/cmake.md)
 
 ## Findings
 
