@@ -211,6 +211,34 @@ not run, skip it in silence and do not list it under `Not checked`.
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
+### cicd standards
+
+- When: full; the user asks for a standards check; `.github/workflows/`, `.gitlab-ci.yml`,
+  pipeline configs, build scripts, lock files
+- Runner: Inspector
+- Check: [cicd.md](references/cicd.md)
+
+### devops standards
+
+- When: full; the user asks for a standards check; `*.tf`, `ansible*.yml`, provisioning and
+  configuration management files
+- Runner: Inspector
+- Check: [devops.md](references/devops.md)
+
+### docker standards
+
+- When: full; the user asks for a standards check; `Dockerfile*`, `*.dockerfile`,
+  `docker-compose*.yml`, `compose*.yml`
+- Runner: Inspector
+- Check: [docker.md](references/docker.md)
+
+### vscode-tasks standards
+
+- When: full; the user asks for a standards check; `.vscode/tasks.json`, `*.code-workspace`
+  files with a `tasks` section
+- Runner: Inspector
+- Check: [vscode-tasks.md](references/vscode-tasks.md)
+
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
