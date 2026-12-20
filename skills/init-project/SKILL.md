@@ -3,10 +3,11 @@ name: init-project
 description: >-
     You should use this skill when:
     asked to set up a project for agents or to update its project instructions file,
+    asked to record the issue tracker or the task ID format of a project,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the glossary, and an area
+argument-hint: Optional part, such as the tracker or the glossary, and an area
 ---
 
 # Init project
@@ -31,6 +32,24 @@ Before the first write, ask the user where the file goes, with the project first
 
 When the file exists, update the sections of the parts that run and keep the other sections.
 
+## Task tracker part
+
+Write down where the tasks of the project live, so that other skills read the section
+`## Task tracker` instead of searching for the tracker in every chat.
+
+1. Find the issue tracker from the git remote, config files, links in the README and in recent
+   commit messages, and the available tools
+2. Find the tool that reaches the tracker: a Model Context Protocol (MCP) tool, a CLI, or a web
+   API. Read one recent task with it to confirm that it works. If no tool reaches the tracker,
+   write the tracker without a tool and say so in the section
+3. Find the task ID format from the IDs of recent tasks, and how a branch name holds the ID from
+   the names of recent branches
+4. Ask the user to confirm the tracker, the tool, and the ID format in one batch. When the
+   project has several trackers or ID formats, ask which part of the project uses each one
+5. Write the section `## Task tracker` by the
+   [project.instructions.md.template](assets/project.instructions.md.template): the tracker
+   with a link, the tool, the ID format, and one branch name example with an ID
+
 ## Glossary part
 
 ### Inputs
@@ -40,7 +59,7 @@ When the file exists, update the sections of the parts that run and keep the oth
   contradicts them
 - An existing `GLOSSARY.md`: take its terms and decisions into the section, then ask the user
   whether to delete it
-- Access to the issue tracker through a Model Context Protocol (MCP) tool, a CLI, or an export
+- Access to the issue tracker through the tool in the section `## Task tracker`, or an export
   from the user
 
 One run reads one batch of the tracker and fits in a few minutes. Run the skill again to read
@@ -60,8 +79,9 @@ identifier under `_Code_` when it differs from the term.
 
 ### Procedure
 
-1. Find the tracker from the git remote, config files, and available tools. If no tool reaches
-   it, ask the user for access or an export. Run without it only if the user agrees
+1. Take the tracker and its tool from the section `## Task tracker`. Without the section, run
+   the task tracker part first. If no tool reaches the tracker, ask the user for an export. Run
+   without the tracker only if the user agrees
 2. Read the tracker comment at the end of the section `## Glossary` to find the items that
    earlier runs read. Read 30 issues and pull requests with comments. Take items newer than the
    read range first, then continue back in time. Without the comment, start from the newest item
