@@ -9,31 +9,6 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 ### Naming conventions
 
-#### Function names
-
-- Write a well-known abbreviation in camelCase, such as `setHtml`, not `setHTML`.
-- Use the `get` prefix only for an explicit owning copy of a non-trivial member, such as `getTitle()`. Member accessor naming defines it.
-
-```cpp
-// BAD: Non-descriptive and inconsistent naming
-class Document {
-    void proc();           // What does this process? Unnecessary abbreviation
-    void setHTML(string);  // Inconsistent capitalization
-    int getSize();         // Getter with get prefix, wrong return type and inconsistent with std lib
-    void changeTitle();    // Inconsistent with setter pattern
-    void openDocument();   // Redundant class name in method name
-};
-
-// GOOD: Descriptive and consistent naming
-class Document {
-    void processContent();                // Clear, not shortened name
-    void setHtml(string_view content);  // Consistent with camelCase and abbreviation rules
-    size_t size() const;                    // Consistent with standard library naming conventions and dont have get prefix
-    void setTitle(string_view title);  // Valid marker for setter
-    void open();                          // No class name prefix to avoid redundancy like `Document::openDocument`
-};
-```
-
 #### Function arguments
 
 - Group arguments with type aliases or structs.
