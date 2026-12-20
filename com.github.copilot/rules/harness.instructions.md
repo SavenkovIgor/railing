@@ -17,13 +17,13 @@ Put each rule in one place: the first item of this list that fits it.
 4. If the rule needs its own context or tool limits, put it in an agent.
 5. If only a check of a change needs the rule and the diff alone shows its failure scenario, put it in a quick-mode check of the `review` skill.
 6. If only a check of a change needs the rule and a violation has a failure scenario, put it in a full-mode check of the `review` skill.
-7. If only a check of a ready file needs the rule, as in a rare domain or a published standard, put it in a reference of the `best-practices` skill.
+7. If only a check of a ready file needs the rule, as in a rare domain or a published standard, put it in a standards check of the `review` skill.
 
-A `best-practices` reference holds only what the instruction file for the same files lacks.
+The reference of a `review` standards check holds only what the instruction file for the same files lacks.
 
 Another file that needs a rule refers to the file of the rule as a whole. Agents often copy, summarize, or cite single rules of the other file, by text or by ID. Remove such a copy and keep the reference.
 
-Why: a rule in the context of the writer costs tokens on every edit. A rule in `review` or `best-practices` loads only for a check. A copied rule drifts from its source.
+Why: a rule in the context of the writer costs tokens on every edit. A rule in `review` loads only for a check. A copied rule drifts from its source.
 
 ## Phrasing of requirements
 
