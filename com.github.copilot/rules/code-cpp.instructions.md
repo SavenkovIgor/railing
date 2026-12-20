@@ -11,7 +11,7 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 #### Function arguments
 
-Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation.
+Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation. Keep `const std::string&` when this function, or a function it passes the argument to, needs a null-terminated string: a `std::string_view` does not end with `\0`.
 
 #### Member accessor naming
 
