@@ -239,6 +239,45 @@ not run, skip it in silence and do not list it under `Not checked`.
 - Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
+### agent standards
+
+- When: full; the user asks for a standards check; `*.agent.md` files
+- Runner: Inspector
+- Check: [agent.md](references/agent.md)
+
+### skill standards
+
+- When: full; the user asks for a standards check; `SKILL.md` files
+- Runner: Inspector
+- Check: [skill.md](references/skill.md)
+
+### instructions standards
+
+- When: full; the user asks for a standards check; `*.instructions.md` files
+- Runner: Inspector
+- Check: [instructions.md](references/instructions.md)
+
+### docs standards
+
+- When: full; the user asks for a standards check; documentation `*.md` files (README, guides,
+  wikis), except `notes/**/*.md`
+- Runner: Inspector
+- Check: [docs.md](references/docs.md)
+
+### system-design standards
+
+- When: full; the user asks for a standards check; design specs and proposals for a new system
+  or a change to a system
+- Runner: Inspector
+- Check: [system-design.md](references/system-design.md)
+
+### engineering standards
+
+- When: full; the user asks for a standards check; published standards (RFC, OWASP, ISO, style
+  guides) apply to the target
+- Runner: Inspector
+- Check: [engineering-standards.md](references/engineering-standards.md)
+
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
