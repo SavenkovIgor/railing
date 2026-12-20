@@ -30,18 +30,22 @@ Before the first write, ask the user where the file goes, with the project first
 
 When the file exists, update the sections of the parts that run and keep the other sections.
 
-## Inputs
+## Glossary part
+
+### Inputs
 
 - An optional area or bounded context. Without it, cover the whole project
-- An existing `GLOSSARY.md` or `GLOSSARY-MAP.md`: update it and keep its decisions unless a
-  source contradicts them
+- An existing section `## Glossary`: update it and keep its decisions unless a source
+  contradicts them
+- An existing `GLOSSARY.md`: take its terms and decisions into the section, then ask the user
+  whether to delete it
 - Access to the issue tracker through a Model Context Protocol (MCP) tool, a CLI, or an export
   from the user
 
 One run reads one batch of the tracker and fits in a few minutes. Run the skill again to read
 the next batch.
 
-## Source priority
+### Source priority
 
 1. Issue tracker: issue titles, descriptions, and comments, pull request descriptions, and
    review comments. Here the team writes to each other, so these are the words the team uses
@@ -53,13 +57,13 @@ The canonical term for a concept comes from the highest source that names it. Wi
 take the word used more often in the last year. Put the other words under `_Avoid_`, and the code
 identifier under `_Code_` when it differs from the term.
 
-## Procedure
+### Procedure
 
 1. Find the tracker from the git remote, config files, and available tools. If no tool reaches
    it, ask the user for access or an export. Run without it only if the user agrees
-2. Read the tracker comment at the end of `GLOSSARY.md` to find the items that earlier runs
-   read. Read 30 issues and pull requests with comments. Take items newer than the read range
-   first, then continue back in time. Without the comment, start from the newest item
+2. Read the tracker comment at the end of the section `## Glossary` to find the items that
+   earlier runs read. Read 30 issues and pull requests with comments. Take items newer than the
+   read range first, then continue back in time. Without the comment, start from the newest item
 3. Note each candidate term with the words used for it and one link. A candidate is a domain
    noun, verb, or state that an outsider would not understand. A common word that the team uses
    in a narrower sense is also a candidate
@@ -71,23 +75,24 @@ identifier under `_Code_` when it differs from the term.
 7. Collect the open cases. An open case is a tie between words, one word for two concepts, or a
    meaning in docs or code that contradicts the tracker. Ask the user about all of them in one
    batch. Put the recommended option first
-8. Write the file from [project.instructions.md.template](assets/project.instructions.md.template). For an area with
-   its own words, write `GLOSSARY.md` inside the area and list it in a root `GLOSSARY-MAP.md`
+8. Write the section `## Glossary` by the
+   [project.instructions.md.template](assets/project.instructions.md.template). Put the terms of
+   an area with its own words under a `###` heading named after the area
 9. Update the tracker comment with the range of items read so far
 
-## Glossary rules
+### Glossary rules
 
 - Define what the concept is, in one or two sentences, without implementation details
 - Write terms in the language the team uses in the tracker, spelled as the team spells them
 - If several terms form a cluster, group them under a `###` heading. Otherwise, keep a flat list
-- Put cases the user left open under `## Flagged ambiguities`
+- Put cases the user left open under `### Flagged ambiguities`
 - Change no code. Report code identifiers that differ from their term as rename candidates
 
 ## Output Format
 
 Report in chat:
 
-1. Paths of the written files
+1. Path of the written file
 2. A table of the added and changed terms: term, words under `_Avoid_`, and the sources that use
    it (tracker, docs, code)
 3. Rename candidates: code identifiers that differ from their canonical term

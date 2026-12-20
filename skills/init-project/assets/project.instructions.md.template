@@ -1,17 +1,23 @@
-# {Project or context name}
+---
+applyTo: '**/*'
+---
+
+# {Repository name} project
+
+{Only in the user space: Apply this file only in the repository {name}.}
+
+## Glossary
 
 {One or two sentences: what this context is and why it exists.}
 
-## Language
-
-### {Cluster name}
+### {Cluster or area name}
 
 **{Term}**:
 {One or two sentences: what the concept is.}
 _Avoid_: {other words used for it}
 _Code_: `{identifier, only when it differs from the term}`
 
-## Flagged ambiguities
+### Flagged ambiguities
 
 - "{word}" is used for both **{Term A}** and **{Term B}**. {Which term to use in which case.}
 
