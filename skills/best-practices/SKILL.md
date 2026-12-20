@@ -3,7 +3,7 @@ name: best-practices
 description: >-
   Use this skill to check a file, uncommitted changes, or the current branch against
   best-practice references: code, documentation, configuration, and skill files.
-argument-hint: "File path, uncommitted, or branch"
+argument-hint: "File path, uncommitted, or branch, and quick or full"
 ---
 
 # Best Practices Validation
@@ -14,6 +14,8 @@ sub-agents.
 ## Inputs
 
 - The target: a file path, uncommitted changes, or the branch
+- The mode: `quick` for a check during development, or `full` for a check before a handoff.
+  If the user named no mode, ask for it with the dialog tool. Do not pick a mode yourself
 
 ## Procedure
 
@@ -56,8 +58,10 @@ sub-agents.
 
 Each check is one subsection with three items:
 
-- `When`: the conditions under which the check runs: the target kind, the file types, or an
-  explicit request of the user
+- `When`: the conditions under which the check runs. List the modes, then any other condition:
+  the target kind, the changed file types, or an explicit request of the user. A condition the
+  item does not name holds for every target. A mode that needs its own settings gets a nested
+  item under `When`
 - `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
   check needs. `Inspector` reads only, and `Verifier` can also run the build and the tests. At
   most one check has `Runner: Verifier`, so that no two builds run in parallel in one working
@@ -66,86 +70,89 @@ Each check is one subsection with three items:
 
 ### agent
 
-- When: `*.agent.md` files
+- When: quick, full; `*.agent.md` files
 - Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### chromium
 
-- When: C++ files that include Chromium headers: `base/`, `content/`, `chrome/`, `components/`
+- When: quick, full; C++ files that include Chromium headers: `base/`, `content/`, `chrome/`,
+  `components/`
 - Runner: Inspector
 - Check: [chromium.md](references/chromium.md)
 
 ### cicd
 
-- When: `.github/workflows/`, `.gitlab-ci.yml`, pipeline configs, build scripts, lock files
+- When: quick, full; `.github/workflows/`, `.gitlab-ci.yml`, pipeline configs, build scripts,
+  lock files
 - Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
 
 ### cmake
 
-- When: `CMakeLists.txt`, `*.cmake` files; build configuration and dependency management
+- When: quick, full; `CMakeLists.txt`, `*.cmake` files; build configuration and dependency
+  management
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
 ### cpp
 
-- When: C++ files: `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
+- When: quick, full; C++ files: `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
 - Runner: Inspector
 - Check: [cpp.md](references/cpp.md)
 
 ### devops
 
-- When: `*.tf`, `ansible*.yml`, provisioning and configuration management files
+- When: quick, full; `*.tf`, `ansible*.yml`, provisioning and configuration management files
 - Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker
 
-- When: `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml`, `compose*.yml`
+- When: quick, full; `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml`, `compose*.yml`
 - Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### docs
 
-- When: Documentation `*.md` files (README, guides, wikis), except `notes/**/*.md`
+- When: quick, full; documentation `*.md` files (README, guides, wikis), except `notes/**/*.md`
 - Runner: Inspector
 - Check: [docs.md](references/docs.md)
 
 ### engineering-standards
 
-- When: Published standards (RFC, OWASP, ISO, style guides) apply to the target, or the user asks
-  for them
+- When: quick, full; published standards (RFC, OWASP, ISO, style guides) apply to the target, or
+  the user asks for them
 - Runner: Inspector
 - Check: [engineering-standards.md](references/engineering-standards.md)
 
 ### instructions
 
-- When: `*.instructions.md` files
+- When: quick, full; `*.instructions.md` files
 - Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
 
 ### python
 
-- When: Any `*.py` file
+- When: quick, full; any `*.py` file
 - Runner: Inspector
 - Check: [python.md](references/python.md)
 
 ### skill
 
-- When: `SKILL.md` files
+- When: quick, full; `SKILL.md` files
 - Runner: Inspector
 - Check: [skill.md](references/skill.md)
 
 ### system-design
 
-- When: Design specs and proposals for a new system or a change to a system
+- When: quick, full; design specs and proposals for a new system or a change to a system
 - Runner: Inspector
 - Check: [system-design.md](references/system-design.md)
 
 ### vscode-tasks
 
-- When: `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section
+- When: quick, full; `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section
 - Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
