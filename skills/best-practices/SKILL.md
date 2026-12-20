@@ -9,7 +9,12 @@ argument-hint: "File path, uncommitted, or branch, and quick or full"
 # Best Practices Validation
 
 Validate each target against best-practice references, one check per reference, with parallel
-sub-agents.
+sub-agents. Post each finding as a VS Code editor comment on its line and leave every file
+unchanged.
+
+## DependsOn
+
+- [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
 
 ## Inputs
 
@@ -46,7 +51,13 @@ sub-agents.
    - Drop a duplicate and keep the higher severity
    - If a sub-agent fails or returns no response, start it once more. If it fails again, list
      its check under `Not checked`
-5. Write the report in the chat
+5. Post the report
+   - Post each finding that has a line as one editor comment with `addComment`, on the range of
+     that line. Write the text in the [Comment Format](#comment-format)
+   - In the chat, write the header of the [Output Format](#output-format), the findings with no
+     line, `Cut`, and `Not checked`
+   - Write the full report in the chat only when the user asks for it, when you run as a
+     sub-agent, or when the comment tools are missing
 
 ## Checks
 
@@ -184,3 +195,15 @@ Findings:
 Cut: <number of findings over the quick-mode limit>
 Not checked: <what you did not read or run>
 ```
+
+Apply findings only after the user picks them (for example, "fix 1, 3").
+
+### Comment Format
+
+```text
+<number>. [blocking | important | minor] <problem>
+Reason: <reference file> > <heading>
+Fix: <proposed change>
+```
+
+The number matches the finding in the full report.
