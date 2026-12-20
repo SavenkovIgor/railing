@@ -74,7 +74,8 @@ Each check is one subsection with three items:
   check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
   builds run in parallel in one working tree
-- `Check`: the reference file of the check
+- `Check`: the reference file of the check, or the instruction file whose rules the check applies
+  to each changed file that its `applyTo` matches. Such a check applies every rule of the file
 
 ### Scope
 
@@ -99,6 +100,54 @@ Each check is one subsection with three items:
 - When: quick, full
 - Runner: Inspector
 - Check: [design.md](references/design.md)
+
+### naming instructions
+
+- When: full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md)
+
+### markdown instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
+
+### prose instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
+
+### harness instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
+
+### code instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code.instructions.md](/com.github.copilot/rules/code.instructions.md)
+
+### code-cpp instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md)
+
+### code-py instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
+
+### Project and user instructions
+
+- When: quick, full
+- Runner: Inspector, one per instruction file
+- Check: [project-instructions.md](references/project-instructions.md)
 
 ### API completeness
 
@@ -136,11 +185,12 @@ not run, skip it in silence and do not list it under `Not checked`.
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
-- For a [Design](#design) finding, write the reason instead: the rule it breaks, as the rule
+- For a finding of a rule check, write the reason instead: the rule it breaks, as the rule
   file and its heading, or as the Design criterion. Give one concrete fix and rate the finding
-  `important`
-- Drop a finding with no scenario or reason. Drop a Design finding that a second review could
-  reverse on equal grounds
+  `important`. The rule checks are [Design](#design) and every check whose `Check` is an
+  instruction file or finds instruction files
+- Drop a finding with no scenario or reason. Drop a finding of a rule check that a second review
+  could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
   change does not make reachable
 - Do not list what is correct
@@ -165,7 +215,7 @@ Tools: <formatter and linter that ran, pass or fail> | none found
 
 Findings:
 1. [blocking | important | minor] [<local skill, if any>] <path>:<line> - <problem>
-   Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
+   Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for a rule check only>
    Fix: <proposed change>
 
 Cut: <number of findings over the quick-mode limit>
@@ -178,7 +228,7 @@ Apply findings only after the user picks them (for example, "fix 1, 3").
 
 ```text
 <number>. [blocking | important | minor] [<local skill, if any>] <problem>
-Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
+Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for a rule check only>
 Fix: <proposed change>
 ```
 
