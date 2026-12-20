@@ -2,9 +2,9 @@
 applyTo: '**/*'
 ---
 
-# {Repository name} project
+# {Project name} project
 
-{Only in the user space: Apply this file only in the repository {name}.}
+{Only in the user space: Apply this file only in the repositories {list}.}
 
 ## Glossary
 

@@ -12,7 +12,8 @@ argument-hint: Optional part, such as the glossary, and an area
 # Init project
 
 Write the facts about a project that agents otherwise search for in every chat into one file,
-`<name>-project.instructions.md`, where `<name>` is the repository name. The file has
+`<name>-project.instructions.md`, where `<name>` is the project name. A project can span
+several repositories, so take the name and the list of its repositories from the user. The file has
 `applyTo: '**/*'`, so it is in the context of every chat. Each part of the skill writes one
 section of the file. The glossary part collects the domain terms of the project from its issue
 tracker, docs, and code, and writes them to the section `## Glossary` with one canonical word
@@ -26,7 +27,7 @@ Before the first write, ask the user where the file goes, with the project first
 - The user space: `~/.copilot/instructions/`, for a team that keeps agent files out of the
   repository. Warn the user that this file loads in every workspace and costs context there,
   because `applyTo` is relative to the workspace root and cannot name one project. Write the
-  line `Apply this file only in the repository <name>.` right after the title
+  line `Apply this file only in the repositories <list>.` right after the title
 
 When the file exists, update the sections of the parts that run and keep the other sections.
 
