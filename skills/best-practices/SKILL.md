@@ -1,9 +1,9 @@
 ---
 name: best-practices
 description: >-
-  Use this skill to check or validate files against best-practice references:
-  code, documentation, configuration, and skill files.
-argument-hint: "File path(s) to validate"
+  Use this skill to check a file, uncommitted changes, or the current branch against
+  best-practice references: code, documentation, configuration, and skill files.
+argument-hint: "File path, uncommitted, or branch"
 ---
 
 # Best Practices Validation
@@ -11,14 +11,22 @@ argument-hint: "File path(s) to validate"
 Validate each target against best-practice references, one check per reference, with parallel
 sub-agents.
 
+## Inputs
+
+- The target: a file path, uncommitted changes, or the branch
+
 ## Procedure
 
-1. Inspect the target
-   - Read each target: a file that the user passes as an argument. Identify its type, purpose,
-     and content domain, so that you know which references apply. Do **not** read the
-     reference files
+1. Pick the target from what the user said
+   - A file the user names: check that file as a whole, with no diff
+   - Uncommitted changes: check `git diff HEAD` plus untracked files from `git status`
+   - The branch: find the default branch with `git symbolic-ref --short refs/remotes/origin/HEAD`,
+     which prints `origin/<name>`. If it fails, read the `HEAD branch:` line of
+     `git remote show origin`. Then check `git diff origin/<name>...HEAD`
+   - If the request fits none of these, ask which one. Do not pick a target yourself
 2. Select checks
-   - Select each check of [Checks](#checks) whose `When` item holds for the target
+   - Select each check of [Checks](#checks) whose `When` item holds for the target. Do **not**
+     read the reference files
    - One target can match several checks
 3. Run each check
    - The `Runner` item names who runs each check. If step 2 selects only one check, run it
