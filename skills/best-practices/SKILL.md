@@ -26,16 +26,21 @@ sub-agents.
      which prints `origin/<name>`. If it fails, read the `HEAD branch:` line of
      `git remote show origin`. Then check `git diff origin/<name>...HEAD`
    - If the request fits none of these, ask which one. Do not pick a target yourself
-2. Run each check of [Checks](#checks) whose `When` item holds. Do **not** read the reference
+2. Find the intent
+   - For a file, the intent is "conforms to the references". Do not ask the user
+   - For a change: PR description, linked issue, commit messages, or the user's words. If none
+     exists, ask one question. Do not guess the intent
+   - In quick mode, do not ask. Write `Intent: not given`
+3. Run each check of [Checks](#checks) whose `When` item holds. Do **not** read the reference
    files
    - For each check whose `Runner` names an agent, start that agent by name, all in one round
-     of parallel calls. Give each agent the target, its check, and the
+     of parallel calls. Give each agent the target, the intent, its check, and the
      [Output Format](#output-format), and tell it to report only
    - Run each check with `Runner: main agent` yourself
    - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
      parallel and only adds its start-up time
    - If you cannot start sub-agents, run the checks one by one yourself
-3. Aggregate and report
+4. Aggregate and report
    - Collect all sub-agent responses. The final report keeps the structure of the "Output
      Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference
      name, the block heading names the target
