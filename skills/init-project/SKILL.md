@@ -58,8 +58,8 @@ Write down where the tasks of the project live, so that other skills read the se
   contradicts them
 - An existing `GLOSSARY.md`: take its terms and decisions into the section, then ask the user
   whether to delete it
-- Access to the issue tracker through a Model Context Protocol (MCP) tool, a CLI, or an export
-  from the user
+- Access to the issue tracker through the tool in the section `## Tracker`, or an export from
+  the user
 
 One run reads one batch of the tracker and fits in a few minutes. Run the skill again to read
 the next batch.
@@ -78,8 +78,9 @@ identifier under `_Code_` when it differs from the term.
 
 ### Procedure
 
-1. Find the tracker from the git remote, config files, and available tools. If no tool reaches
-   it, ask the user for access or an export. Run without it only if the user agrees
+1. Take the tracker and its tool from the section `## Tracker`. Without the section, run the
+   tracker part first. If no tool reaches the tracker, ask the user for an export. Run without
+   the tracker only if the user agrees
 2. Read the tracker comment at the end of the section `## Glossary` to find the items that
    earlier runs read. Read 30 issues and pull requests with comments. Take items newer than the
    read range first, then continue back in time. Without the comment, start from the newest item
