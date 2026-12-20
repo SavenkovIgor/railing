@@ -57,7 +57,7 @@ identifier under `_Code_` when it differs from the term.
 7. Collect the open cases. An open case is a tie between words, one word for two concepts, or a
    meaning in docs or code that contradicts the tracker. Ask the user about all of them in one
    batch. Put the recommended option first
-8. Write the file from [GLOSSARY.md.template](assets/GLOSSARY.md.template). For an area with
+8. Write the file from [project.instructions.md.template](assets/project.instructions.md.template). For an area with
    its own words, write `GLOSSARY.md` inside the area and list it in a root `GLOSSARY-MAP.md`
 9. Update the tracker comment with the range of items read so far
 
