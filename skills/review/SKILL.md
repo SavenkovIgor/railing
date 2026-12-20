@@ -185,11 +185,12 @@ not run, skip it in silence and do not list it under `Not checked`.
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
-- For a [Design](#design) finding, write the reason instead: the rule it breaks, as the rule
+- For a finding of a rule check, write the reason instead: the rule it breaks, as the rule
   file and its heading, or as the Design criterion. Give one concrete fix and rate the finding
-  `important`
-- Drop a finding with no scenario or reason. Drop a Design finding that a second review could
-  reverse on equal grounds
+  `important`. The rule checks are [Design](#design) and every check whose `Check` is an
+  instruction file or finds instruction files
+- Drop a finding with no scenario or reason. Drop a finding of a rule check that a second review
+  could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
   change does not make reachable
 - Do not list what is correct
@@ -214,7 +215,7 @@ Tools: <formatter and linter that ran, pass or fail> | none found
 
 Findings:
 1. [blocking | important | minor] [<local skill, if any>] <path>:<line> - <problem>
-   Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
+   Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for a rule check only>
    Fix: <proposed change>
 
 Cut: <number of findings over the quick-mode limit>
@@ -227,7 +228,7 @@ Apply findings only after the user picks them (for example, "fix 1, 3").
 
 ```text
 <number>. [blocking | important | minor] [<local skill, if any>] <problem>
-Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for Design only>
+Scenario: <input or state> -> <wrong result> | Reason: <broken rule, for a rule check only>
 Fix: <proposed change>
 ```
 
