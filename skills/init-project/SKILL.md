@@ -31,6 +31,24 @@ Before the first write, ask the user where the file goes, with the project first
 
 When the file exists, update the sections of the parts that run and keep the other sections.
 
+## Tracker part
+
+Write down where the tasks of the project live, so that other skills read the section
+`## Tracker` instead of searching for the tracker in every chat.
+
+1. Find the issue tracker from the git remote, config files, links in the README and in recent
+   commit messages, and the available tools
+2. Find the tool that reaches the tracker: a Model Context Protocol (MCP) tool, a CLI, or a web
+   API. Read one recent task with it to confirm that it works. If no tool reaches the tracker,
+   write the tracker without a tool and say so in the section
+3. Find the task ID format from the IDs of recent tasks, and how a branch name holds the ID from
+   the names of recent branches
+4. Ask the user to confirm the tracker, the tool, and the ID format in one batch. When the
+   project has several trackers or ID formats, ask which part of the project uses each one
+5. Write the section `## Tracker` by the
+   [project.instructions.md.template](assets/project.instructions.md.template): the tracker
+   with a link, the tool, the ID format, and one branch name example with an ID
+
 ## Glossary part
 
 ### Inputs
