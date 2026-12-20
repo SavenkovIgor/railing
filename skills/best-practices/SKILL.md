@@ -41,17 +41,12 @@ sub-agents.
    - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
      parallel and only adds its start-up time
    - If you cannot start sub-agents, run the checks one by one yourself
-4. Aggregate and report
-   - Collect all sub-agent responses. The final report keeps the structure of the "Output
-     Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference
-     name, the block heading names the target
-   - Findings: list them by severity, blocking first. Drop a duplicate and keep the higher
-     severity
-   - Verdict: one or two sentences that cover all checks of the target
-   - The run is done when every selected check has a returned response and every finding from
-     those responses is either listed or dropped as a duplicate of a listed finding. If a
-     sub-agent returned no response, start it once more. If it again returns none, list its
-     check under `Not checked` at the end of the report
+4. Merge the results into one report
+   - List the findings by severity, blocking first
+   - Drop a duplicate and keep the higher severity
+   - If a sub-agent fails or returns no response, start it once more. If it fails again, list
+     its check under `Not checked`
+5. Write the report in the chat
 
 ## Checks
 
@@ -176,15 +171,16 @@ Rate each finding by who acts on it:
 
 ## Output Format
 
-All sub-agents must return their findings in this structure:
-
 ```text
-## [Reference Name] Validation
-
-Verdict: <one or two sentences: overall verdict for this target against this reference>
+Mode: full | quick
+Verdict: merge | fix first | block
+Intent: <one line> | not given
 
 Findings:
-1. [blocking | important | minor] <path>:<line> | n/a - <problem>
+1. [blocking | important | minor] <path>:<line> - <problem>
    Reason: <reference file> > <heading>
    Fix: <proposed change>
+
+Cut: <number of findings over the quick-mode limit>
+Not checked: <what you did not read or run>
 ```
