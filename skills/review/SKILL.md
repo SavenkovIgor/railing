@@ -5,7 +5,8 @@ description: >-
     asked to review a file, uncommitted changes, or the current branch,
     asked whether a change is safe to merge,
     asked to check that a change does what its description says,
-    asked for a quick review while working on a change
+    asked for a quick review while working on a change,
+    asked to check a file or a change against best practices
 argument-hint: "File path, uncommitted, or branch, and quick or full"
 ---
 
