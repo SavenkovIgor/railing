@@ -34,8 +34,9 @@ sub-agents.
 3. Run each check of [Checks](#checks) whose `When` item holds. Do **not** read the reference
    files
    - For each check whose `Runner` names an agent, start that agent by name, all in one round
-     of parallel calls. Give each agent the target, the intent, its check, and the
-     [Output Format](#output-format), and tell it to report only
+     of parallel calls. Give each agent the target, the intent, its check, the
+     [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
+     only
    - Run each check with `Runner: main agent` yourself
    - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
      parallel and only adds its start-up time
@@ -155,16 +156,25 @@ Each check is one subsection with three items:
 - Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
-## Output Format
+## Findings
+
+- Write the reason for each finding: the rule it breaks, as the reference file and its heading,
+  or as a file that the reference names and its heading. Give one concrete fix
+- Drop a finding with no reason. Drop a finding that a second check could reverse on equal
+  grounds
+- Skip problems in unchanged lines the change does not make reachable
+- Do not list what is correct
+- In quick mode, keep only findings on changed lines. Report at most 10, the most severe first,
+  and give the number of findings you cut
 
 Rate each finding by who acts on it:
 
-- `blocking`: no local fix exists. The approach needs a redesign, or the change is dropped. The user decides, and `run` does not apply it.
-- `important`: a local fix in the same pull request. `run` applies it.
-- `minor`: the fix can wait. `run` does not apply it.
+- `blocking`: no local fix exists. The approach needs a redesign, or the change is dropped. The
+  user decides, and `run` does not apply it
+- `important`: a local fix in the same pull request. `run` applies it
+- `minor`: the fix can wait. `run` does not apply it
 
-Write each finding with the reason: the rule it breaks, as the reference file and its heading,
-or as a dependency file and its heading. Give one concrete fix. Drop a finding with no reason.
+## Output Format
 
 All sub-agents must return their findings in this structure:
 
