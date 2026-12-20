@@ -11,43 +11,7 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 #### Function arguments
 
-- Group arguments with type aliases or structs.
-- Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation.
-
-```cpp
-// BAD: Too many arguments and confusing order
-void createWindow(bool resizable, int32_t x, int32_t y, string title, int32_t width, int32_t height, bool visible) {
-    // Which size parameter is which?
-}
-
-// GOOD: Logical order, grouped parameters and default values
-struct WindowConfig {
-    string title;
-    int32_t x, y;
-    int32_t width, height;
-    bool resizable = true;
-    bool visible = true;
-};
-
-void createWindow(const WindowConfig& config) {
-    // Clear and extensible
-}
-
-// GOOD: For simple, well-known cases of arguments
-void setSize(int32_t width, int32_t height) {
-    // This is intuitive and expected
-}
-```
-
-```cpp
-// BAD: Inconsistent argument order across similar functions
-void copyFile(string_view source, string_view destination, bool overwrite);
-void moveFile(bool overwrite, string_view destination, string_view source);
-
-// GOOD: Consistent argument order
-void copyFile(string_view source, string_view destination, bool overwrite = false);
-void moveFile(string_view source, string_view destination, bool overwrite = false);
-```
+Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation.
 
 #### Member accessor naming
 
