@@ -93,10 +93,10 @@ flowchart TD
         MD["instruction: markdown"]
     end
 
-    RV --> BP
+    BP --> RV
     RN --> RV
-    BP --> PR
-    BP --> MD
+    RV --> PR
+    RV --> MD
     CP --> PR
     NT -.-> PR
     NT -.-> MD

@@ -78,89 +78,89 @@ Each check is one subsection with three items:
 
 - When: quick, full; `*.agent.md` files
 - Runner: Inspector
-- Check: [agent.md](references/agent.md)
+- Check: [agent.md](/skills/review/references/agent.md)
 
 ### chromium
 
 - When: quick, full; C++ files that include Chromium headers: `base/`, `content/`, `chrome/`,
   `components/`
 - Runner: Inspector
-- Check: [chromium.md](references/chromium.md)
+- Check: [chromium.md](/skills/review/references/chromium.md)
 
 ### cicd
 
 - When: quick, full; `.github/workflows/`, `.gitlab-ci.yml`, pipeline configs, build scripts,
   lock files
 - Runner: Inspector
-- Check: [cicd.md](references/cicd.md)
+- Check: [cicd.md](/skills/review/references/cicd.md)
 
 ### cmake
 
 - When: quick, full; `CMakeLists.txt`, `*.cmake` files; build configuration and dependency
   management
 - Runner: Inspector
-- Check: [cmake.md](references/cmake.md)
+- Check: [cmake.md](/skills/review/references/cmake.md)
 
 ### cpp
 
 - When: quick, full; C++ files: `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
 - Runner: Inspector
-- Check: [cpp.md](references/cpp.md)
+- Check: [cpp.md](/skills/review/references/cpp.md)
 
 ### devops
 
 - When: quick, full; `*.tf`, `ansible*.yml`, provisioning and configuration management files
 - Runner: Inspector
-- Check: [devops.md](references/devops.md)
+- Check: [devops.md](/skills/review/references/devops.md)
 
 ### docker
 
 - When: quick, full; `Dockerfile*`, `*.dockerfile`, `docker-compose*.yml`, `compose*.yml`
 - Runner: Inspector
-- Check: [docker.md](references/docker.md)
+- Check: [docker.md](/skills/review/references/docker.md)
 
 ### docs
 
 - When: quick, full; documentation `*.md` files (README, guides, wikis), except `notes/**/*.md`
 - Runner: Inspector
-- Check: [docs.md](references/docs.md)
+- Check: [docs.md](/skills/review/references/docs.md)
 
 ### engineering-standards
 
 - When: quick, full; published standards (RFC, OWASP, ISO, style guides) apply to the target, or
   the user asks for them
 - Runner: Inspector
-- Check: [engineering-standards.md](references/engineering-standards.md)
+- Check: [engineering-standards.md](/skills/review/references/engineering-standards.md)
 
 ### instructions
 
 - When: quick, full; `*.instructions.md` files
 - Runner: Inspector
-- Check: [instructions.md](references/instructions.md)
+- Check: [instructions.md](/skills/review/references/instructions.md)
 
 ### python
 
 - When: quick, full; any `*.py` file
 - Runner: Inspector
-- Check: [python.md](references/python.md)
+- Check: [python.md](/skills/review/references/python.md)
 
 ### skill
 
 - When: quick, full; `SKILL.md` files
 - Runner: Inspector
-- Check: [skill.md](references/skill.md)
+- Check: [skill.md](/skills/review/references/skill.md)
 
 ### system-design
 
 - When: quick, full; design specs and proposals for a new system or a change to a system
 - Runner: Inspector
-- Check: [system-design.md](references/system-design.md)
+- Check: [system-design.md](/skills/review/references/system-design.md)
 
 ### vscode-tasks
 
 - When: quick, full; `.vscode/tasks.json`, `*.code-workspace` files with a `tasks` section
 - Runner: Inspector
-- Check: [vscode-tasks.md](references/vscode-tasks.md)
+- Check: [vscode-tasks.md](/skills/review/references/vscode-tasks.md)
 
 ## Findings
 

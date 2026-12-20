@@ -17,7 +17,6 @@ unchanged.
 
 ## DependsOn
 
-- [best-practices](/skills/best-practices/SKILL.md)
 - [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
 
 ## Inputs
@@ -53,12 +52,11 @@ unchanged.
    - Prefix each finding from a local skill with its name
    - If a sub-agent fails or returns no response, start it once more. If it fails again, list
      its check under `Not checked`
-   - Append the `best-practices` report as a separate section
 5. Post the report
    - Post each finding that has a line as one editor comment with `addComment`, on the range of
      that line. Write the text in the [Comment Format](#comment-format)
    - In the chat, write the header of the [Output Format](#output-format), the findings with no
-     line, the `best-practices` report, `Cut`, and `Not checked`
+     line, `Cut`, and `Not checked`
    - Write the full report in the chat only when the user asks for it, when you run as a
      sub-agent, or when the comment tools are missing
 
@@ -75,7 +73,9 @@ Each check is one subsection with three items:
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
   builds run in parallel in one working tree
 - `Check`: the reference file of the check, or the instruction file whose rules the check applies
-  to each changed file that its `applyTo` matches. Such a check applies every rule of the file
+  to each changed file that its `applyTo` matches. Such a check applies every rule of the file.
+  The runner of a standards check reads its reference and the files that the reference names,
+  and checks the target against every criterion of them as a whole
 
 ### Scope
 
@@ -176,19 +176,107 @@ Each check is one subsection with three items:
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
 
-### Standards
+### cpp standards
 
-- When: full; the user asks for a standards check
-- Runner: main agent
-- Check: [standards.md](references/standards.md)
+- When: full; the user asks for a standards check; C++ files:
+  `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
+- Runner: Inspector
+- Check: [cpp.md](references/cpp.md)
+
+### chromium standards
+
+- When: full; the user asks for a standards check; C++ files that include Chromium headers:
+  `base/`, `content/`, `chrome/`, `components/`
+- Runner: Inspector
+- Check: [chromium.md](references/chromium.md)
+
+### python standards
+
+- When: full; the user asks for a standards check; any `*.py` file
+- Runner: Inspector
+- Check: [python.md](references/python.md)
+
+### cmake standards
+
+- When: full; the user asks for a standards check; `CMakeLists.txt`, `*.cmake` files; build
+  configuration and dependency management
+- Runner: Inspector
+- Check: [cmake.md](references/cmake.md)
+
+### cicd standards
+
+- When: full; the user asks for a standards check; `.github/workflows/`, `.gitlab-ci.yml`,
+  pipeline configs, build scripts, lock files
+- Runner: Inspector
+- Check: [cicd.md](references/cicd.md)
+
+### devops standards
+
+- When: full; the user asks for a standards check; `*.tf`, `ansible*.yml`, provisioning and
+  configuration management files
+- Runner: Inspector
+- Check: [devops.md](references/devops.md)
+
+### docker standards
+
+- When: full; the user asks for a standards check; `Dockerfile*`, `*.dockerfile`,
+  `docker-compose*.yml`, `compose*.yml`
+- Runner: Inspector
+- Check: [docker.md](references/docker.md)
+
+### vscode-tasks standards
+
+- When: full; the user asks for a standards check; `.vscode/tasks.json`, `*.code-workspace`
+  files with a `tasks` section
+- Runner: Inspector
+- Check: [vscode-tasks.md](references/vscode-tasks.md)
+
+### agent standards
+
+- When: full; the user asks for a standards check; `*.agent.md` files
+- Runner: Inspector
+- Check: [agent.md](references/agent.md)
+
+### skill standards
+
+- When: full; the user asks for a standards check; `SKILL.md` files
+- Runner: Inspector
+- Check: [skill.md](references/skill.md)
+
+### instructions standards
+
+- When: full; the user asks for a standards check; `*.instructions.md` files
+- Runner: Inspector
+- Check: [instructions.md](references/instructions.md)
+
+### docs standards
+
+- When: full; the user asks for a standards check; documentation `*.md` files (README, guides,
+  wikis), except `notes/**/*.md`
+- Runner: Inspector
+- Check: [docs.md](references/docs.md)
+
+### system-design standards
+
+- When: full; the user asks for a standards check; design specs and proposals for a new system
+  or a change to a system
+- Runner: Inspector
+- Check: [system-design.md](references/system-design.md)
+
+### engineering standards
+
+- When: full; the user asks for a standards check; published standards (RFC, OWASP, ISO, style
+  guides) apply to the target
+- Runner: Inspector
+- Check: [engineering-standards.md](references/engineering-standards.md)
 
 ## Findings
 
 - Write the scenario for each finding: the input or state, and the wrong result it produces
 - For a finding of a rule check, write the reason instead: the rule it breaks, as the rule
   file and its heading, or as the Design criterion. Give one concrete fix and rate the finding
-  `important`. The rule checks are [Design](#design) and every check whose `Check` is an
-  instruction file or finds instruction files
+  `important`. The rule checks are [Design](#design), every standards check, and every check
+  whose `Check` is an instruction file or finds instruction files
 - Drop a finding with no scenario or reason. Drop a finding of a rule check that a second review
   could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
