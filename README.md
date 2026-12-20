@@ -52,7 +52,6 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── notes.instructions.md                path, task ID, and language of agent-written notes in notes/
 │       └── plan.instructions.md                 how a plan in notes/ changes: in place, with no history
 └── skills/
-    ├── best-practices/                          validate files against best-practice references
     ├── comments/                                sort unanswered comments of a task, draft replies in the chat
     ├── compress/                                delete repeats and propose shorter wording in one markdown file
     ├── daily-work-digest/                       recall yesterday from the tracker, draft today's plan
@@ -79,7 +78,6 @@ The diagram shows which rule and skill files depend on which. A solid arrow mean
 ```mermaid
 flowchart TD
     subgraph SK["Skills"]
-        BP["skill: best-practices"]
         CP["skill: compress"]
         RF["skill: reflect"]
         RV["skill: review"]
@@ -93,7 +91,6 @@ flowchart TD
         MD["instruction: markdown"]
     end
 
-    BP --> RV
     RN --> RV
     RV --> PR
     RV --> MD
