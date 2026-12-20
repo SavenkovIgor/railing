@@ -105,22 +105,7 @@ public:
 
 #### Variable and path naming
 
-- Hold a path in `fs::path`, not in `string`.
-- End the name of a path variable with a suffix for its kind: `Dir` for a directory, `File` for a file, and `Filename` for a bare name. Use the `Path` suffix when the kind is not obvious.
-- Put the suffix after a word that names the content, such as `configDir`. Do not use the suffix alone as a name, such as `fs::path dir`.
-
-```cpp
-// BAD: Unclear path naming, bad type usage
-string data = "/home/user/documents";
-string info = "config.json";
-string location = "/tmp/cache/";
-
-// GOOD: Clear path naming
-fs::path documentsDir = "/home/user/documents";
-fs::path configFile = "/home/user/config.json";
-fs::path configFilename = "config.json";
-fs::path cachePath = "/tmp/cache/";
-```
+Hold a path in `fs::path`, not in `string`.
 
 ### ID types
 
