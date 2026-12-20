@@ -26,23 +26,16 @@ sub-agents.
      which prints `origin/<name>`. If it fails, read the `HEAD branch:` line of
      `git remote show origin`. Then check `git diff origin/<name>...HEAD`
    - If the request fits none of these, ask which one. Do not pick a target yourself
-2. Select checks
-   - Select each check of [Checks](#checks) whose `When` item holds for the target. Do **not**
-     read the reference files
-   - One target can match several checks
-3. Run each check
-   - The `Runner` item names who runs each check. If step 2 selects only one check, run it
-     yourself whatever its `Runner`: start no sub-agent and run the check as described below.
-     A single sub-agent runs nothing in parallel and only adds its start-up time
-   - For each selected check, start the agent that its `Runner` names, by name, and pass it
-     exactly three things: the target (full path and content), the reference file (full path of
-     the file linked in its `Check` item), and the output format (the exact template defined in
-     the "Output Format" section below)
-   - Run the sub-agents in parallel. Instruct each sub-agent to read the target, the reference
-     file, and the dependency files that the reference names, to validate the target against
-     every criterion of the reference and of the dependency files as a whole, and to return the
-     findings in the given output format
-4. Aggregate and report
+2. Run each check of [Checks](#checks) whose `When` item holds. Do **not** read the reference
+   files
+   - For each check whose `Runner` names an agent, start that agent by name, all in one round
+     of parallel calls. Give each agent the target, its check, and the
+     [Output Format](#output-format), and tell it to report only
+   - Run each check with `Runner: main agent` yourself
+   - If only one check runs, run it yourself whatever its `Runner`: one sub-agent runs nothing in
+     parallel and only adds its start-up time
+   - If you cannot start sub-agents, run the checks one by one yourself
+3. Aggregate and report
    - Collect all sub-agent responses. The final report keeps the structure of the "Output
      Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference
      name, the block heading names the target
@@ -66,7 +59,8 @@ Each check is one subsection with three items:
   check needs. `Inspector` reads only, and `Verifier` can also run the build and the tests. At
   most one check has `Runner: Verifier`, so that no two builds run in parallel in one working
   tree
-- `Check`: the reference file of the check
+- `Check`: the reference file of the check. The runner reads it and the files that it names, and
+  checks the target against every criterion of them as a whole
 
 ### agent
 
