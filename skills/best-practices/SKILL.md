@@ -13,43 +13,36 @@ sub-agents.
 
 ## Procedure
 
-### 1. Inspect the target
-
-Read each target: a file that the user passes as an argument. Identify its type, purpose, and content domain, so that you know which references apply. Do **not** read the reference files.
-
-### 2. Select checks
-
-Select each check of [Checks](#checks) whose `When` item holds for the target.
-
-One target can match several checks.
-
-### 3. Run each check
-
-The `Runner` item names who runs each check. If step 2 selects only one check, run it yourself
-whatever its `Runner`: start no sub-agent and run the check as described below. A single
-sub-agent runs nothing in parallel and only adds its start-up time.
-
-For each selected check, start the agent that its `Runner` names, by name, and pass it exactly
-three things:
-
-1. The target - full path and content
-2. The reference file - full path of the file linked in its `Check` item
-3. The output format - the exact template defined in the "Output Format" section below
-
-Run the sub-agents in parallel. Instruct each sub-agent to:
-
-1. Read the target, the reference file, and the dependency files that the reference names.
-2. Validate the target against every criterion of the reference and of the dependency files as a whole.
-3. Return the findings in the given output format.
-
-### 4. Aggregate and report
-
-Collect all sub-agent responses. The final report keeps the structure of the "Output Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference name, the block heading names the target.
-
-- Findings: list them by severity, blocking first. Drop a duplicate and keep the higher severity.
-- Verdict: one or two sentences that cover all checks of the target.
-
-The run is done when every selected check has a returned response and every finding from those responses is either listed or dropped as a duplicate of a listed finding. If a sub-agent returned no response, start it once more. If it again returns none, list its check under `Not checked` at the end of the report.
+1. Inspect the target
+   - Read each target: a file that the user passes as an argument. Identify its type, purpose,
+     and content domain, so that you know which references apply. Do **not** read the
+     reference files
+2. Select checks
+   - Select each check of [Checks](#checks) whose `When` item holds for the target
+   - One target can match several checks
+3. Run each check
+   - The `Runner` item names who runs each check. If step 2 selects only one check, run it
+     yourself whatever its `Runner`: start no sub-agent and run the check as described below.
+     A single sub-agent runs nothing in parallel and only adds its start-up time
+   - For each selected check, start the agent that its `Runner` names, by name, and pass it
+     exactly three things: the target (full path and content), the reference file (full path of
+     the file linked in its `Check` item), and the output format (the exact template defined in
+     the "Output Format" section below)
+   - Run the sub-agents in parallel. Instruct each sub-agent to read the target, the reference
+     file, and the dependency files that the reference names, to validate the target against
+     every criterion of the reference and of the dependency files as a whole, and to return the
+     findings in the given output format
+4. Aggregate and report
+   - Collect all sub-agent responses. The final report keeps the structure of the "Output
+     Format" section (`Verdict`, `Findings`), with one block per target. Instead of a reference
+     name, the block heading names the target
+   - Findings: list them by severity, blocking first. Drop a duplicate and keep the higher
+     severity
+   - Verdict: one or two sentences that cover all checks of the target
+   - The run is done when every selected check has a returned response and every finding from
+     those responses is either listed or dropped as a duplicate of a listed finding. If a
+     sub-agent returned no response, start it once more. If it again returns none, list its
+     check under `Not checked` at the end of the report
 
 ## Checks
 

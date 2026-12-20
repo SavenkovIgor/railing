@@ -2,7 +2,7 @@
 
 Read the changed code with the code around it. Check names, API design, and code structure
 against the `best-practices` references that its
-[selection table](/skills/best-practices/SKILL.md#2-select-checks) picks for the changed files,
+[Checks](/skills/best-practices/SKILL.md#checks) section picks for the changed files,
 each as a whole. Skip a dependency file of such a reference when it is an instruction file: an
 instruction-file check of `review` owns it.
 
