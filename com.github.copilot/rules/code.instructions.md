@@ -177,12 +177,15 @@ An invariant is a condition on the members of an object that every public member
 
 Choose the level of each log call by who reads the message and what they must do:
 
-- `fatal`: an error after which the application cannot continue and stops. For users and developers
-- `error`: an operation failed, someone has to act to fix it, and the application keeps running. For users and developers
-- `warning`: something unexpected happened that can degrade a feature, but the application keeps working. For users and developers
-- `info`: a rare lifecycle event that users and developers care about: start, stop, a changed configuration
-- `debug`: detail a developer needs to diagnose a problem
-- `trace`: the step-by-step flow of execution, for developers only
+- `fatal`: the application stops on purpose, because continuing risks something worse than a stop, such as damage to user data or a security breach. For: users, developers, support
+- `error`: an operation or a feature failed and gave no result, but the rest of the application keeps working. For: users, developers, support
+- `warning`: something unexpected happened, and the code recovered: a retry, a fallback, or a result of lower quality. For: users, developers, support
+- `info`: a rare important lifecycle event: start, stop, a changed configuration. For: users, developers, support
+- `debug`: decisions and state at key points. For: developers
+- `trace`: the step-by-step flow of execution. For: developers
+
+A message for users and support names the effect and what to do, in domain terms, without class names or internal IDs.
+A message for developers only can name functions, variables, and raw values.
 
 An expected outcome that the code handles is not an error: ✘ `error: cache miss for key 42`, ✔ `debug: cache miss for key 42`
 
