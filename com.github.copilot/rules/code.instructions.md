@@ -159,6 +159,8 @@ Make invalid states impossible to express in types: model a set of mutually excl
 ✔ state: Loading | Failed | Ready    only the valid states exist
 ```
 
+Hold a value that has its own format or rules, such as a file path, an IP address, a URL, a duration, or an ID, in a type made for it, not in a string or a bare number.
+
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
 - The constructor establishes the invariant. When it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead. Then every caller must remember the call, and every member function must check the state
