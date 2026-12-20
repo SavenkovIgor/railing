@@ -11,43 +11,7 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 #### Function arguments
 
-- Group arguments with type aliases or structs.
-- Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation.
-
-```cpp
-// BAD: Too many arguments and confusing order
-void createWindow(bool resizable, int32_t x, int32_t y, string title, int32_t width, int32_t height, bool visible) {
-    // Which size parameter is which?
-}
-
-// GOOD: Logical order, grouped parameters and default values
-struct WindowConfig {
-    string title;
-    int32_t x, y;
-    int32_t width, height;
-    bool resizable = true;
-    bool visible = true;
-};
-
-void createWindow(const WindowConfig& config) {
-    // Clear and extensible
-}
-
-// GOOD: For simple, well-known cases of arguments
-void setSize(int32_t width, int32_t height) {
-    // This is intuitive and expected
-}
-```
-
-```cpp
-// BAD: Inconsistent argument order across similar functions
-void copyFile(string_view source, string_view destination, bool overwrite);
-void moveFile(bool overwrite, string_view destination, string_view source);
-
-// GOOD: Consistent argument order
-void copyFile(string_view source, string_view destination, bool overwrite = false);
-void moveFile(string_view source, string_view destination, bool overwrite = false);
-```
+Prefer `std::string_view` over `const std::string&` for a read-only string argument. It accepts `std::string`, string literals, and substrings without an allocation. Keep `const std::string&` when this function, or a function it passes the argument to, needs a null-terminated string: a `std::string_view` does not end with `\0`.
 
 #### Member accessor naming
 
@@ -103,28 +67,10 @@ public:
 };
 ```
 
-#### Variable and path naming
+### Value types
 
-- Hold a path in `fs::path`, not in `string`.
-- End the name of a path variable with a suffix for its kind: `Dir` for a directory, `File` for a file, and `Filename` for a bare name. Use the `Path` suffix when the kind is not obvious.
-- Put the suffix after a word that names the content, such as `configDir`. Do not use the suffix alone as a name, such as `fs::path dir`.
-
-```cpp
-// BAD: Unclear path naming, bad type usage
-string data = "/home/user/documents";
-string info = "config.json";
-string location = "/tmp/cache/";
-
-// GOOD: Clear path naming
-fs::path documentsDir = "/home/user/documents";
-fs::path configFile = "/home/user/config.json";
-fs::path configFilename = "config.json";
-fs::path cachePath = "/tmp/cache/";
-```
-
-### ID types
-
-Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
+- Hold a path in `fs::path`, not in `std::string`.
+- Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
 
 ## Implementation guidelines
 

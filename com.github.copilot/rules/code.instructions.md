@@ -126,6 +126,8 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 ### Path variables
 
 - Name a variable that holds a directory with the suffix `dir`, a full path to a file with `file`, and a file name without a path with `filename`
+- Use the suffix `path` only for a variable that holds a directory or a file, depending on the algorithm. Treat it as a last resort and a sign that the algorithm needs a second look
+- Put the suffix after a word that names the content, such as `configDir`. Do not use the suffix alone as a name, such as `dir`
 
 ### API completeness
 
@@ -156,6 +158,8 @@ Make invalid states impossible to express in types: model a set of mutually excl
 ✘ isLoading: bool, hasError: bool    isLoading and hasError can both be true
 ✔ state: Loading | Failed | Ready    only the valid states exist
 ```
+
+Hold a value that has its own format or rules, such as a file path, an IP address, a URL, a duration, or an ID, in a type made for it, not in a string or a bare number.
 
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
