@@ -67,13 +67,10 @@ public:
 };
 ```
 
-#### Variable and path naming
+### Value types
 
-Hold a path in `fs::path`, not in `string`.
-
-### ID types
-
-Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
+- Hold a path in `fs::path`, not in `std::string`.
+- Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
 
 ## Implementation guidelines
 
