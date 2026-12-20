@@ -50,57 +50,6 @@ public:
 };
 ```
 
-### Principle of least astonishment
-
-- Use the operators and patterns that a C++ developer expects.
-
-```cpp
-// BAD: Unexpected behavior and poor error messages
-class Vector3 {
-    float x, y, z;
-public:
-    Vector3 multiply(const Vector3& other) {  // Expected operator* instead
-        return Vector3{x * other.x, y * other.y, z * other.z};
-    }
-
-    // using int for index allows negative indices and almost always wrong
-    // in contemporary C++ code
-    float get(int index) {
-        // Throws too generic exception
-        if (index < 0 || index > 2) throw runtime_error("Error");
-        // UB access to y and z components
-        return (&x)[index];
-    }
-};
-
-// GOOD: Intuitive interface with clear error messages
-class Vector3 {
-    float x, y, z;
-public:
-    // Use operator* for multiplication because it is expected by developers
-    // and supports natural syntax
-    Vector3 operator*(const Vector3& other) const {
-        return Vector3{x * other.x, y * other.y, z * other.z};
-    }
-
-    // Standard array-like access
-    // size_t limits the index to >= 0 so we don't need to check
-    // for negative indices - it is guaranteed by the type system
-    float operator[](size_t index) const {
-        switch (index) {
-            case 0: return x;
-            case 1: return y;
-            case 2: return z;
-            // Precondition: index must be 0, 1, or 2
-            default: std::unreachable();  // Clear indication of invalid index, no exceptions needed
-        }
-    }
-
-    // Behaves like built-in types
-    bool operator==(const Vector3& other) const = default;
-};
-```
-
 ## Design standards
 
 ### Naming conventions
