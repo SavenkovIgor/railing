@@ -1,20 +1,34 @@
 ---
-name: glossary
+name: init-project
 description: >-
     You should use this skill when:
+    asked to set up a project for agents or to update its project instructions file,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional area or bounded context
+argument-hint: Optional part, such as the glossary, and an area
 ---
 
-# Glossary
+# Init project
 
-Collect the domain terms of a project from its issue tracker, docs, and code. Merge them into one
-`GLOSSARY.md` with one canonical word per concept. The file follows the glossary format of
-Matt Pocock's
-[domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling)
-skill, so that skill can maintain it afterward.
+Write the facts about a project that agents otherwise search for in every chat into one file,
+`<name>-project.instructions.md`, where `<name>` is the repository name. The file has
+`applyTo: '**/*'`, so it is in the context of every chat. Each part of the skill writes one
+section of the file. The glossary part collects the domain terms of the project from its issue
+tracker, docs, and code, and writes them to the section `## Glossary` with one canonical word
+per concept. When the user asks for one part only, run that part.
+
+## Place of the file
+
+Before the first write, ask the user where the file goes, with the project first:
+
+- The project: `.github/instructions/`, shared with the team through the repository
+- The user space: `~/.copilot/instructions/`, for a team that keeps agent files out of the
+  repository. Warn the user that this file loads in every workspace and costs context there,
+  because `applyTo` is relative to the workspace root and cannot name one project. Write the
+  line `Apply this file only in the repository <name>.` right after the title
+
+When the file exists, update the sections of the parts that run and keep the other sections.
 
 ## Inputs
 
