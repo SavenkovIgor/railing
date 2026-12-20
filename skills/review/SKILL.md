@@ -17,7 +17,6 @@ unchanged.
 
 ## DependsOn
 
-- [best-practices](/skills/best-practices/SKILL.md)
 - [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
 
 ## Inputs
@@ -53,12 +52,11 @@ unchanged.
    - Prefix each finding from a local skill with its name
    - If a sub-agent fails or returns no response, start it once more. If it fails again, list
      its check under `Not checked`
-   - Append the `best-practices` report as a separate section
 5. Post the report
    - Post each finding that has a line as one editor comment with `addComment`, on the range of
      that line. Write the text in the [Comment Format](#comment-format)
    - In the chat, write the header of the [Output Format](#output-format), the findings with no
-     line, the `best-practices` report, `Cut`, and `Not checked`
+     line, `Cut`, and `Not checked`
    - Write the full report in the chat only when the user asks for it, when you run as a
      sub-agent, or when the comment tools are missing
 
@@ -178,12 +176,6 @@ Each check is one subsection with three items:
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
 
-### Standards
-
-- When: full; the user asks for a standards check
-- Runner: main agent
-- Check: [standards.md](references/standards.md)
-
 ### cpp standards
 
 - When: full; the user asks for a standards check; C++ files:
@@ -283,8 +275,8 @@ not run, skip it in silence and do not list it under `Not checked`.
 - Write the scenario for each finding: the input or state, and the wrong result it produces
 - For a finding of a rule check, write the reason instead: the rule it breaks, as the rule
   file and its heading, or as the Design criterion. Give one concrete fix and rate the finding
-  `important`. The rule checks are [Design](#design) and every check whose `Check` is an
-  instruction file or finds instruction files
+  `important`. The rule checks are [Design](#design), every standards check, and every check
+  whose `Check` is an instruction file or finds instruction files
 - Drop a finding with no scenario or reason. Drop a finding of a rule check that a second review
   could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
