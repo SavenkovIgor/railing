@@ -1,13 +1,10 @@
 # Design
 
 Read the changed code with the code around it. Check names, API design, and code structure
-against these rule files, each as a whole:
-
-- Every instruction file whose `applyTo` matches a changed file: those of the project, of the
-  user, and of this plugin
-- The `best-practices` references that its
-  [selection table](/skills/best-practices/SKILL.md#2-select-checks) picks for the
-  changed files
+against the `best-practices` references that its
+[selection table](/skills/best-practices/SKILL.md#2-select-checks) picks for the changed files,
+each as a whole. Skip a dependency file of such a reference when it is an instruction file: an
+instruction-file check of `review` owns it.
 
 Check these criteria on every changed file of code, whether a rule file matches or not:
 
@@ -29,4 +26,4 @@ Check these criteria on every changed file of code, whether a rule file matches 
 - A common operation has its own short method, such as `setTheme("dark")`, instead of a generic
   call with section and key strings
 
-If no rule file matches and the change has no code, list Design under `Not checked`.
+If no reference matches and the change has no code, list Design under `Not checked`.

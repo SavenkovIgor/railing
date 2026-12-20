@@ -74,7 +74,8 @@ Each check is one subsection with three items:
   check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
   builds run in parallel in one working tree
-- `Check`: the reference file of the check
+- `Check`: the reference file of the check, or the instruction file whose rules the check applies
+  to each changed file that its `applyTo` matches. Such a check applies every rule of the file
 
 ### Scope
 
@@ -99,6 +100,48 @@ Each check is one subsection with three items:
 - When: quick, full
 - Runner: Inspector
 - Check: [design.md](references/design.md)
+
+### naming instructions
+
+- When: full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md)
+
+### markdown instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
+
+### prose instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
+
+### harness instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
+
+### code instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code.instructions.md](/com.github.copilot/rules/code.instructions.md)
+
+### code-cpp instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md)
+
+### code-py instructions
+
+- When: quick, full; the `applyTo` of its file matches a changed file
+- Runner: Inspector
+- Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
 
 ### API completeness
 
