@@ -50,6 +50,23 @@ Write down where the tasks of the project live, so that other skills read the se
    [project.instructions.md.template](assets/project.instructions.md.template): the tracker
    with a link, the tool, the ID format, and one branch name example with an ID
 
+## Workflow part
+
+Write down the steps of work on a task in their order, so that other skills read the section
+`## Workflow` instead of guessing the process of the project. The section holds no time: skills
+that plan time estimate each task when they run.
+
+1. Take the tracker and its tool from the section `## Task tracker`. Without the section, run
+   the task tracker part first
+2. Find the steps and their order from the statuses of tasks, the columns of the boards, and the
+   status history of recent closed tasks
+3. Note for each step what happens in it and when it ends
+4. Ask the user about each step and comment that the tracker does not show, in one batch. Use no
+   default steps
+5. Write the section `## Workflow` by the
+   [project.instructions.md.template](assets/project.instructions.md.template): the steps in
+   order, each with its comment
+
 ## Glossary part
 
 ### Inputs
