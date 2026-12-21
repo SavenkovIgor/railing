@@ -20,6 +20,8 @@ applyTo: '**/*'
 
 ## Commands
 
+{Each command: the console command, or `task: <label>` for a task in `.vscode/tasks.json`.}
+
 - Build: `{command, or: none}`
 - Test: `{command, or: none}`
 - Format: `{check command}`, fix: `{fix command, or: none}`

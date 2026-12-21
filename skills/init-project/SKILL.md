@@ -75,20 +75,22 @@ Write down the commands that build, test, format, and lint the project, so that 
 check, Verifier, and Reviewer read the section `## Commands` instead of searching the configs and
 the CI in every chat.
 
-1. Find the commands in the build and package configs, such as `CMakePresets.json`, the scripts
-   of `package.json`, `pyproject.toml`, or a `Makefile`, then in the CI config, the README, and
-   the contributing docs. For format and lint, find the check mode that changes no files, and the
-   fix mode when the tool has one
-2. Run each command once to confirm that it works. Run format and lint in check mode only. When
-   a command fails for a reason other than a finding in the code, such as a missing tool or a
-   wrong path, note the error
+1. Find the commands in `.vscode/tasks.json` first, then in the build and package configs, such
+   as `CMakePresets.json`, the scripts of `package.json`, `pyproject.toml`, or a `Makefile`, then
+   in the CI config, the README, and the contributing docs. For format and lint, find the check
+   mode that changes no files, and the fix mode when the tool has one
+2. Run each command once to confirm that it works. Run a VS Code task with the task tool. Run
+   format and lint in check mode only. When a command fails for a reason other than a finding in
+   the code, such as a missing tool or a wrong path, note the error
 3. Ask the user in one batch to confirm the commands, to give the ones not found, and to fix the
    ones that failed
 4. Write the section `## Commands` by the
    [project.instructions.md.template](assets/project.instructions.md.template): one line per
-   command, with the directory it runs from when that is not the repository root. Write `none`
-   for a command the project does not have. When the project has several repositories, put the
-   commands of each under a `###` heading named after the repository
+   command, with the directory it runs from when that is not the repository root. When a command
+   is a task in `.vscode/tasks.json`, write its label as `task: <label>` instead of the console
+   command, so that agents run the same task as the team. Write `none` for a command the project
+   does not have. When the project has several repositories, put the commands of each under a
+   `###` heading named after the repository
 
 ## Glossary part
 
