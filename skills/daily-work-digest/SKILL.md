@@ -53,7 +53,7 @@ and do not guess the work.
 ## Output Format
 
 Reply in the chat, in the language of the user. Link each issue ID to the tracker.
-Omit a group or a section that has no items.
+Omit a group, a section, or a line that has no items.
 
 ```text
 Digest: <person>, <period>, <tracker>
@@ -64,7 +64,9 @@ Yesterday:
 - Created: <ID> <title>
 
 Today, draft:
-1. <ID> <title> - <reason: carried over | due <date> | priority <value>>
+1. <ID> <title> - <reason: carried over | due <date> | priority <value>> - <time>, routine <time>
+Total: <time> of <time left in the day>
+Moved to <next working day>: <ID> <title>
 
 Risks:
 - <ID> <title> - <stale | blocked by <ID or person> | too many in progress>
