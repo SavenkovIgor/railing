@@ -43,5 +43,7 @@ tracker or in the repository.
 - Task: the ID, the title, the status, and a link
 - Goal: what the task must achieve, in 1-3 lines
 - Requirements and constraints from the task and its documents
+- Time: the time left until the expected end, the current step, a time frame for each remaining
+  step, and the final block for routine work
 - Open questions: contradictions between the sources, and gaps
 - Sources: each read document with a link, and each unread document with the reason
