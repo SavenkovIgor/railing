@@ -18,6 +18,13 @@ applyTo: '**/*'
 1. {Step}: {what happens in it and when it ends}
 2. {Step}: {what happens in it and when it ends}
 
+## Commands
+
+- Build: `{command, or: none}`
+- Test: `{command, or: none}`
+- Format: `{check command}`, fix: `{fix command, or: none}`
+- Lint: `{check command}`, fix: `{fix command, or: none}`
+
 ## Glossary
 
 {One or two sentences: what this context is and why it exists.}
