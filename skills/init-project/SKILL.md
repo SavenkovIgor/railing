@@ -6,11 +6,12 @@ description: >-
     asked to record the issue tracker or the task ID format of a project,
     asked to record the workflow of a project: the steps of work on a task,
     asked to record the build, test, format, and lint commands of a project,
+    asked to record the CI of a project: its pipelines and the checks a merge needs,
     asked to record the folders of the instructions, skills, and plugins that a project uses,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the tracker, the workflow, the commands, the harness folders, or the glossary, and an area
+argument-hint: Optional part, such as the tracker, the workflow, the commands, the CI, the harness folders, or the glossary, and an area
 ---
 
 # Init project
@@ -92,6 +93,29 @@ the CI in every chat.
    command, so that agents run the same task as the team. Write `none` for a command the project
    does not have. When the project has several repositories, put the commands of each under a
    `###` heading named after the repository
+
+## CI part
+
+Write down the CI system, its pipelines, and the checks that gate a merge. An agent that follows
+a pull request then reads the section `## CI` instead of searching for them in every chat.
+
+1. Find the CI system and its pipelines in the config files of each repository. Note the trigger
+   of each pipeline: push, pull request, or schedule
+2. Find the tool that reads the runs and their logs: an MCP tool, a CLI, or a web API. Read one
+   recent run and its log with it to confirm that it works. If no tool reaches the CI, write the
+   section without a tool and say so in it
+3. Find the checks that must pass before a merge in the branch protection settings of the code
+   host. The CI config shows which checks run, not which of them block a merge. If the settings
+   are not readable, ask the user in step 5
+4. Find how to rerun a failed job with the tool. Rerun no job to test it, because a job can
+   deploy or publish
+5. Ask the user in one batch to confirm the pipelines, the required checks, and the rerun, and to
+   give what you did not find
+6. Write the section `## CI` by the
+   [project.instructions.md.template](assets/project.instructions.md.template). Write `none` for
+   the required checks when no check blocks a merge. When the project has no CI, write only the
+   line `No CI`. When the repositories have different pipelines, put those of each under a `###`
+   heading named after the repository
 
 ## Harness folders part
 
