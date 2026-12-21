@@ -6,10 +6,11 @@ description: >-
     asked to record the issue tracker or the task ID format of a project,
     asked to record the workflow of a project: the steps of work on a task,
     asked to record the build, test, format, and lint commands of a project,
+    asked to record the folders of the instructions, skills, and plugins that a project uses,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the tracker, the workflow, the commands, or the glossary, and an area
+argument-hint: Optional part, such as the tracker, the workflow, the commands, the harness folders, or the glossary, and an area
 ---
 
 # Init project
@@ -91,6 +92,26 @@ the CI in every chat.
    command, so that agents run the same task as the team. Write `none` for a command the project
    does not have. When the project has several repositories, put the commands of each under a
    `###` heading named after the repository
+
+## Harness folders part
+
+Write down the folders that hold the instructions, the skills, and the plugins, and the paths of
+the `tasks.json` files. Agents and the `review` skill start their search in these places.
+
+1. Find the folders with `*.instructions.md` files, the folders with skills, and
+   `.vscode/tasks.json` in each repository of the project
+2. When the project instructions file is in the user space, also find the user's folders of
+   instructions, skills, and installed plugins, most often under `~/.copilot`, and the
+   `tasks.json` of the VS Code user profile. When the project and the user each have a
+   `tasks.json`, write both. In a file shared with the team, write only the project paths,
+   because the user paths differ between systems
+3. Keep only the paths that exist and hold such files. Take the exact folder, such as
+   `~/.copilot/skills/`, not its parent `~/.copilot/`
+4. Ask the user to confirm the paths in one batch
+5. Write the section `## Harness folders` by the
+   [project.instructions.md.template](assets/project.instructions.md.template). Leave out a line
+   with no path. Do not list the instruction files, the skills, or the plugins themselves: such a
+   list drifts from the folder when a file is added, renamed, or deleted
 
 ## Glossary part
 

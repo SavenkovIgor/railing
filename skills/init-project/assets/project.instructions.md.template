@@ -27,6 +27,22 @@ applyTo: '**/*'
 - Format: `{check command}`, fix: `{fix command, or: none}`
 - Lint: `{check command}`, fix: `{fix command, or: none}`
 
+## Harness folders
+
+Start a search for instructions, skills, plugins, or tasks in these places. Skip a path that does
+not exist.
+
+- Project instructions: `{folder, such as .github/instructions/}`
+- Project skills: `{folder, such as .github/skills/}`
+- Project tasks: `{path, such as .vscode/tasks.json}`
+
+{Only in the user space:}
+
+- User instructions: `{folder, such as ~/.copilot/instructions/}`
+- User skills: `{folder, such as ~/.copilot/skills/}`
+- User plugins: `{folder, such as ~/.copilot/installed-plugins/}`
+- User tasks: `{path of tasks.json in the VS Code user profile}`
+
 ## Glossary
 
 {One or two sentences: what this context is and why it exists.}
