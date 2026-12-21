@@ -60,7 +60,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── design-system/                           create or audit design systems
     ├── engineering-maturity/                    rank missing engineering practices by return on effort
     ├── init-context/                            read the current task and its linked docs, summarize them
-    ├── init-project/                            write the project instructions file: tracker, workflow, commands, glossary
+    ├── init-project/                            write the project instructions file: tracker, workflow, commands, harness folders, glossary
     ├── migration-skills/                        create skills for codebase migrations
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
     ├── reflect/                                 propose context improvements after a task
