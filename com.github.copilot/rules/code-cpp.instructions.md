@@ -111,20 +111,19 @@ class Database {
 
 // GOOD: Clear error messages with actionable guidance
 class Database {
-    enum class ConnectionResult {
-        Success,
+    enum class ConnectionError {
         InvalidConnectionString,
         NetworkError,
         AuthenticationFailed
     };
 
-    ConnectionResult connect(string_view connectionString) {
+    std::expected<void, ConnectionError> connect(string_view connectionString) {
         // Clear indication of what went wrong
         if (connectionString.empty()) {
-            return ConnectionResult::InvalidConnectionString;
+            return std::unexpected{ConnectionError::InvalidConnectionString};
         }
         // ... other checks
-        return ConnectionResult::Success;
+        return {};
     }
 
     struct SuccessQueryResult {
