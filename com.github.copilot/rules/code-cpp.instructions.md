@@ -76,9 +76,7 @@ public:
 
 ### One error strategy
 
-Report errors in one way across the API.
-If the code reports errors through `std::expected`, every method does so: no method returns an error code or throws an exception instead.
-A consistent return type helps, but the shared error strategy matters more.
+Example of one error strategy across an API, here `std::expected` in every method:
 
 ```cpp
 class FileHandler {
@@ -94,9 +92,6 @@ class FileHandler {
 
 ### Error handling
 
-When the project has not chosen an error reporting channel, do not throw exceptions from an API.
-An exception breaks the flow of the program, so the code is harder to reason about.
-A caller can also ignore an exception until it is too late.
 Return `std::expected`, or `std::optional` when the function can legally return nothing.
 If `std::expected` is not available, return `std::variant<T, ErrorType>`.
 
