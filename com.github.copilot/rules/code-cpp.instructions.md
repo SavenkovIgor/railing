@@ -81,17 +81,6 @@ If the code reports errors through `std::expected`, every method does so: no met
 A consistent return type helps, but the shared error strategy matters more.
 
 ```cpp
-// BAD: Inconsistent API patterns within the same class
-class FileManager {
-    // Naming duplication between class and methods
-    // Non-specific argument types
-    bool openFile(string path);          // Returns bool
-    File* createFile(string path);       // Returns pointer
-    void deleteFile(string path);        // Returns void
-    int moveFile(string fromPath, string toPath); // Returns int (error code).
-};
-
-// GOOD: Consistent error handling and return patterns
 class FileHandler {
   public:
     using Result = std::expected<void, std::error_code>;
