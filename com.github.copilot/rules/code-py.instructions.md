@@ -333,26 +333,11 @@ class UserManager:
 
 ## Implementation guidelines
 
-### Consistent return types
+### One error strategy
 
-Give similar methods of a class one return pattern: the same result type, or exceptions in all of them.
+Every method of one API reports errors through the same result type:
 
 ```python
-# BAD: Inconsistent API patterns within the same class
-class FileManager:
-    def open_file(self, path: str) -> bool:          # Returns bool
-        pass
-
-    def create_file(self, path: str) -> 'File':      # Returns object
-        pass
-
-    def delete_file(self, path: str) -> None:        # Returns None
-        pass
-
-    def move_file(self, from_path: str, to_path: str) -> int:  # Returns int
-        pass
-
-# GOOD: Consistent error handling and return patterns
 from enum import Enum
 from pathlib import Path
 
@@ -374,10 +359,6 @@ class FileHandler:
 
     def remove(self, path: Path) -> FileResult:
         pass
-
-    # Alternative: Use exceptions consistently
-    # def open_file(self, path: Path) -> File:  # raises FileError
-    # def create_file(self, path: Path) -> File:  # raises FileError
 
     @property
     def current_file(self) -> Path | None:
