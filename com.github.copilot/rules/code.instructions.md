@@ -141,6 +141,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - Every method of one API reports errors through the same channel. For example, no method returns an error code or throws an exception next to methods that return `expected`. A consistent return type helps, but the shared error channel matters more
 - When the project has not chosen a channel, take the first one that the language supports:
   1. A union of the value and the error, such as `expected` or `T | Error`
+     - `optional` (`T | None`) when the only outcome besides the value is a legal absence of it. A missing value is not an error, so `optional` sits next to `expected` in one API
   2. Exceptions
   3. An error code with an out argument
 
