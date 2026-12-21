@@ -5,10 +5,11 @@ description: >-
     asked to set up a project for agents or to update its project instructions file,
     asked to record the issue tracker or the task ID format of a project,
     asked to record the workflow of a project: the steps of work on a task,
+    asked to record the build, test, format, and lint commands of a project,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the tracker, the workflow, or the glossary, and an area
+argument-hint: Optional part, such as the tracker, the workflow, the commands, or the glossary, and an area
 ---
 
 # Init project
