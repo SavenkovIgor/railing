@@ -27,6 +27,20 @@ applyTo: '**/*'
 - Format: `{check command}`, fix: `{fix command, or: none}`
 - Lint: `{check command}`, fix: `{fix command, or: none}`
 
+## CI
+
+- System: {name of the CI system, with a link to the runs of the project}
+- Tool: {the MCP tool, CLI, or API that reads runs and logs, or: none, ask the user for the log}
+- Rerun a failed job: {command or tool call, or: only the user can rerun it}
+
+Pipelines:
+
+- {Name}: {trigger, such as a push to `main`, a pull request, or a schedule}
+
+Checks that must pass before a merge:
+
+- `{name of the check, as the pull request shows it}`
+
 ## Harness folders
 
 Start a search for instructions, skills, plugins, or tasks in these places. Skip a path that does
