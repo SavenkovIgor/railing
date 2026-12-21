@@ -76,7 +76,7 @@ public:
 
 ### One error strategy
 
-Every method of one API reports errors through `std::expected`:
+An API that reports errors through `std::expected`:
 
 ```cpp
 class FileHandler {
