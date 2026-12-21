@@ -74,7 +74,11 @@ public:
 
 ## Implementation guidelines
 
-### Consistent return types
+### One error strategy
+
+Report errors in one way across the API.
+If the code reports errors through `std::expected`, every method does so: no method returns an error code or throws an exception instead.
+A consistent return type helps, but the shared error strategy matters more.
 
 ```cpp
 // BAD: Inconsistent API patterns within the same class
