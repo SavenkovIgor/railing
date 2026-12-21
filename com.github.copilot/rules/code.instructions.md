@@ -138,6 +138,11 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 
 - Report errors through the channel that the project uses: exceptions, `expected`/`optional`, or result codes
 - A function reports each expected failure through only one channel. It does not also signal the same failure with a flag or a sentinel value
+- Every method of one API reports errors through the same channel. For example, no method returns an error code or throws an exception next to methods that return `expected`. A consistent return type helps, but the shared error channel matters more
+- When the project has not chosen a channel, take the first one that the language supports:
+  1. A union of the value and the error, such as `expected` or `T | Error`
+  2. Exceptions
+  3. An error code with an out argument
 
 Why: the error reporting channel is a decision at the project level. A second channel for the same failure causes bugs both in the function and in its callers.
 
