@@ -13,6 +13,11 @@ applyTo: '**/*'
 - Task ID: `{format, such as PROJ-123}`
 - Branch name: `{example with an ID, such as feature/PROJ-123-login}`
 
+## Task workflow
+
+1. {Step}: {what happens in it and when it ends}
+2. {Step}: {what happens in it and when it ends}
+
 ## Glossary
 
 {One or two sentences: what this context is and why it exists.}
