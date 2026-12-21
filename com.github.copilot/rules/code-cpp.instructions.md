@@ -92,9 +92,6 @@ class FileHandler {
 
 ### Error handling
 
-When the project has not chosen an error reporting channel, do not throw exceptions from an API.
-An exception breaks the flow of the program, so the code is harder to reason about.
-A caller can also ignore an exception until it is too late.
 Return `std::expected`, or `std::optional` when the function can legally return nothing.
 If `std::expected` is not available, return `std::variant<T, ErrorType>`.
 
