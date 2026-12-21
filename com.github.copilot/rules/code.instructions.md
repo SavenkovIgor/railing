@@ -145,7 +145,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
   2. Exceptions
   3. An error code with an out argument
 
-Why: the error reporting channel is a decision at the project level. A second channel for the same failure causes bugs both in the function and in its callers.
+Why: the error reporting channel is a decision at the project level. A second channel for the same failure causes bugs both in the function and in its callers. Exceptions come after the union because an exception jumps out of the normal flow, and a caller can miss it until it is too late.
 
 ### Successful path and common tasks
 
