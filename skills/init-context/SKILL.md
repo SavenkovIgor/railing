@@ -11,7 +11,8 @@ argument-hint: "Task ID, or nothing for the current branch"
 # Init context
 
 Find the current task in the issue tracker, read it and its linked documents, and give the user
-a short summary. The skill changes nothing in the tracker or in the repository.
+a short summary with a time plan for the rest of the task. The skill changes nothing in the
+tracker or in the repository.
 
 ## Procedure
 
@@ -26,7 +27,16 @@ a short summary. The skill changes nothing in the tracker or in the repository.
    or a pull request
    - Read the documents of the task and of its parent. Do not follow links inside a document
    - When no tool can read a document, record it as unread and go on
-4. Give the summary in the chat, in the language of the request
+4. Plan the time left for the task
+   - Take the expected end of the task from the tracker. If the task gives none, ask the user
+   - Find the current step from the status of the task, its branch, and its pull request
+   - Take the remaining steps from the section `## Task workflow` of the project instructions
+     file. Without the section, ask the user for the steps. Use no default steps
+   - Estimate a time frame for each remaining step from the state of this task now. Do not use
+     stored or default time shares
+   - Always reserve a short final block for routine work: open the pull request, send
+     notifications, update branches. Keep it even when the time is short
+5. Give the summary in the chat, in the language of the request
 
 ## Output Format
 
