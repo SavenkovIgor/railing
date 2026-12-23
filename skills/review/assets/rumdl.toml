@@ -1,0 +1,27 @@
+# Default markdown linter config. It enables only the rules that match markdown.instructions.md.
+
+[global]
+enable = [
+    "MD001", # heading level grows by one
+    "MD025", # one title
+    "MD034", # no bare URL
+    "MD040", # language tag on every code fence
+    "MD041", # title on the first line
+    "MD051", # anchors exist
+    "MD057", # link paths exist
+    "MD061", # forbidden symbols
+]
+
+[MD025]
+# A frontmatter `title` does not count as the `#` heading
+front-matter-title = ""
+
+[MD041]
+front-matter-title = ""
+
+[MD057]
+# With no roots set, a leading `/` resolves from the repository root
+absolute-links = "relative_to_roots"
+
+[MD061]
+terms = ["✅", "❌", "…"]

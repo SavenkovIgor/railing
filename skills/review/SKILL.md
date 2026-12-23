@@ -282,6 +282,8 @@ not run, skip it in silence and do not list it under `Not checked`.
   could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
   change does not make reachable
+- Check every rule of an instruction file, also a rule that a linter owns. Two checks of one rule
+  are better than none
 - Do not list what is correct
 - In quick mode, keep only findings on changed lines. Report at most 10, the most severe first,
   and give the number of findings you cut
