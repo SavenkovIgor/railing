@@ -51,7 +51,6 @@ Additional constraints:
 - No "flexibility" or "configurability" that wasn't requested
 - No error handling for impossible scenarios
 - Prefer deleting over adding: if the removal of a branch, a flag, or a special case solves the problem, remove it instead of adding code. This covers only the code that your change touches. §3 governs unrelated code
-- If you write 200 lines and it could be 50, rewrite it
 
 ## 3. Surgical Changes, Engineering Proposals
 
