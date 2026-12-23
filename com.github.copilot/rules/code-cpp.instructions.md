@@ -72,6 +72,28 @@ public:
 - Hold a path in `fs::path`, not in `std::string`.
 - Use a strong type for an ID instead of a bare integer, such as `StrongType<UserIdTag, int32_t>`, so that the IDs of different entities do not mix.
 
+### Construction that can fail
+
+When the creation of an object can fail as an expected outcome and the project does not report that failure with an exception, make the constructor private and add a static factory function. The function checks the inputs and returns `std::expected<T, Error>`, or `std::optional<T>` when absence is a legal outcome. Keep a public constructor when the creation cannot fail.
+
+```cpp
+class Range {
+  public:
+    static std::expected<Range, RangeError> create(int32_t min, int32_t max) {
+        if (min > max) {
+            return std::unexpected{RangeError::MinAboveMax};
+        }
+        return Range{min, max};
+    }
+
+  private:
+    Range(int32_t min, int32_t max) : min_{min}, max_{max} {}
+
+    int32_t min_;
+    int32_t max_;
+};
+```
+
 ## Implementation guidelines
 
 ### One error strategy
