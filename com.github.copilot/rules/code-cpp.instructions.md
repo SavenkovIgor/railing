@@ -79,18 +79,10 @@ When the creation of an object can fail as an expected outcome and the project d
 ```cpp
 class Range {
   public:
-    static std::expected<Range, RangeError> create(int32_t min, int32_t max) {
-        if (min > max) {
-            return std::unexpected{RangeError::MinAboveMax};
-        }
-        return Range{min, max};
-    }
+    static std::expected<Range, RangeError> create(int32_t min, int32_t max);
 
   private:
-    Range(int32_t min, int32_t max) : min_{min}, max_{max} {}
-
-    int32_t min_;
-    int32_t max_;
+    Range(int32_t min, int32_t max);
 };
 ```
 
