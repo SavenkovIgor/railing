@@ -19,9 +19,6 @@ Check these criteria on every changed file of code, whether a rule file matches 
 - A test can create a new component without the setup of components that it does not use
 - A module exposes only what its callers use, and keeps its helpers private
 - The files of one component change together, and one package holds only related components
-- A constructor returns an object that is ready to use. A separate initialization method, such
-  as `initialize()` after the constructor, fails unless the code cannot avoid it. In C++, such a
-  method breaks the object model: the object exists in an unusable state
 - A common operation has its own short method, such as `setTheme("dark")`, instead of a generic
   call with section and key strings
 

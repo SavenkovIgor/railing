@@ -169,7 +169,7 @@ Hold a value that has its own format or rules, such as a file path, an IP addres
 
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
-- The constructor establishes the invariant. When it cannot, construction fails with an error. LLMs often add a separate `init()` or `isValid()` instead. Then every caller must remember the call, and every member function must check the state
+- The constructor establishes the invariant and returns an object that is ready to use. When it cannot, construction fails with an error. With a separate `init()` or `isValid()`, the object can exist in an unusable state: every caller must remember the call, and every member function must check the state. Add a separate initialization method only when the code cannot avoid it
 - Every public member function keeps the invariant on each exit, an exit by exception included, so the invariant also holds on entry to the destructor
 - Inside a member function the invariant can break. Restore it before the function calls a public member function of the same object, a callback, or a virtual function. Each of them can observe the object
 - A setter exists only for a member outside the invariant, or checks the invariant and rejects a value that breaks it
