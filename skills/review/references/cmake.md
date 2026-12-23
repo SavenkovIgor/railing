@@ -26,7 +26,7 @@ Owner: the project developer. The file is in git, and changes go through
 pull requests.
 
 This layer holds composable recipes that apply to everyone: hidden
-building-block presets (`clang_compiler`, `release_build`), named
+building-block presets (`clang-compiler`, `release-build`), named
 compositions for standard build variants, and CI presets. A preset says
 *how* to run the build: the compiler, the generator, the build type, and
 the place of the dependencies on a specific system.
@@ -359,16 +359,16 @@ Why:
 Typical workflow:
 
 ```bash
-conan install . --output-folder=build/my_preset --build=missing
-cmake --preset my_preset
-cmake --build --preset my_preset
+conan install . --output-folder=build/my-preset --build=missing
+cmake --preset my-preset
+cmake --build --preset my-preset
 ```
 
 Conan:
 
 - Resolves `conanfile.txt` or `conanfile.py`.
 - Builds or downloads the dependencies.
-- Generates `build/my_preset/conan_toolchain.cmake` and the CMake package
+- Generates `build/my-preset/conan_toolchain.cmake` and the CMake package
   files.
 
 CMake:
@@ -1382,8 +1382,8 @@ reasonable fallback through `$penv{X}`.
 
 ### Duplicating flags across presets
 
-If the same `-Werror` lives in `clang_native_dev`,
-`clang_native_release`, `gcc_dev`, and `gcc_release`, the presets drift
+If the same `-Werror` lives in `clang-native-dev`,
+`clang-native-release`, `gcc-dev`, and `gcc-release`, the presets drift
 apart over time. Keep one source: `CMAKE_COMPILE_WARNING_AS_ERROR` in
 CMakeLists (see "Warnings as errors").
 
@@ -1446,11 +1446,11 @@ The vendor's toolchain file knows all the required details.
 
 ```bash
 # BAD: every build repeats configure
-cmake --preset my_preset && cmake --build --preset my_preset
+cmake --preset my-preset && cmake --build --preset my-preset
 
 # GOOD: configure once, then build as often as needed
-cmake --preset my_preset
-cmake --build --preset my_preset
+cmake --preset my-preset
+cmake --build --preset my-preset
 ```
 
 `cmake --build` re-runs configure on its own when a `CMakeLists.txt` or
