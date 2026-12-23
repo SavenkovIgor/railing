@@ -8,10 +8,11 @@ description: >-
     asked to record the build, test, format, and lint commands of a project,
     asked to record the CI of a project: its pipelines and the checks a merge needs,
     asked to record the folders of the instructions, skills, and plugins that a project uses,
+    asked to record the project map: the important paths of a project and what lives there,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the tracker, the workflow, the commands, the CI, the harness folders, or the glossary, and an area
+argument-hint: Optional part, such as the tracker, the workflow, the commands, the CI, the harness folders, the project map, or the glossary, and an area
 ---
 
 # Init project
