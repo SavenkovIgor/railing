@@ -46,7 +46,6 @@ Before you write new code, take these steps in order. Stop at the first step tha
 6. Only then write the smallest implementation that works
 
 Additional constraints:
-- No features beyond what was asked
 - No abstractions for single-use code
 - No "flexibility" or "configurability" that wasn't requested
 - No error handling for impossible scenarios
