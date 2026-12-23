@@ -32,7 +32,7 @@ Match the size of the result to the size of the request. A fix in a 20-line file
 Before you edit files or write a long answer, state the planned size in one line. Name the files you change and the rough number of changed lines. Check the planned size against the budget:
 
 - The user named a size, such as "2-3 files" or "a one-line fix": that is the budget.
-- The user named no size: the budget is the smallest change that solves the stated problem.
+- The user named no size: the budget is the smallest change that solves the stated problem. When the result could be several times shorter, such as 50 lines instead of 200, rewrite it.
 
 Never make a text longer when you rewrite it. This covers any text except code: a chat answer, an instruction file, a draft in another file, or a proposal in chat. The text can grow only in two cases:
 
