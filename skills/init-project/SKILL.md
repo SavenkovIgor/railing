@@ -8,10 +8,11 @@ description: >-
     asked to record the build, test, format, and lint commands of a project,
     asked to record the CI of a project: its pipelines and the checks a merge needs,
     asked to record the folders of the instructions, skills, and plugins that a project uses,
+    asked to record the project map: the important paths of a project and what lives there,
     asked to build or update a glossary, dictionary, or ubiquitous language of a project,
     asked to collect the terms a team uses from its issue tracker, docs, and code,
     asked which word the team uses for a domain concept
-argument-hint: Optional part, such as the tracker, the workflow, the commands, the CI, the harness folders, or the glossary, and an area
+argument-hint: Optional part, such as the tracker, the workflow, the commands, the CI, the harness folders, the project map, or the glossary, and an area
 ---
 
 # Init project
@@ -136,6 +137,26 @@ the `tasks.json` files. Agents and the `review` skill start their search in thes
    [project.instructions.md.template](assets/project.instructions.md.template). Leave out a line
    with no path. Do not list the instruction files, the skills, or the plugins themselves: such a
    list drifts from the folder when a file is added, renamed, or deleted
+
+## Project map part
+
+Write down the important paths of the project, so that agents read the section `## Project map`
+instead of exploring the directory tree in every chat.
+
+1. Find the paths in the README, the build and package configs, and the top-level tree of each
+   repository: the main modules, the tests, the docs, the build and deploy configs, and the
+   generated or vendored code that agents must not edit
+2. Keep folders. Keep a single file only when it is an entry point, such as `src/main.cpp`. The
+   section is in the context of every chat, and a list of files or a full tree drifts from the
+   repository
+3. Leave out a path whose name already says everything, and the paths in the section
+   `## Harness folders`
+4. Ask the user in one batch to confirm the paths and to add the ones that matter but do not show
+   in the tree
+5. Write the section `## Project map` by the
+   [project.instructions.md.template](assets/project.instructions.md.template). When the project
+   has several repositories, put the paths of each under a `###` heading named after the
+   repository
 
 ## Glossary part
 

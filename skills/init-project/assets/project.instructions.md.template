@@ -57,6 +57,12 @@ not exist.
 - User plugins: `{folder, such as ~/.copilot/installed-plugins/}`
 - User tasks: `{path of tasks.json in the VS Code user profile}`
 
+## Project map
+
+- `{folder, such as src/net/}`: {a few words on what lives there}
+- `{entry point, such as src/main.cpp}`: {a few words on what starts there}
+- `{generated or vendored folder, such as third_party/}`: {what lives there}, do not edit
+
 ## Glossary
 
 {One or two sentences: what this context is and why it exists.}
