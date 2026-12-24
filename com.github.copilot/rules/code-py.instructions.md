@@ -185,13 +185,13 @@ class Document:
 
 - Give every parameter a type hint.
 - Write built-in generics, such as `list[int]`, and `T | None` in type hints.
-- Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
+- Import from `typing` only a construct that built-ins lack, such as `TypedDict`, `ClassVar`, or `Unpack` (Python 3.11 and newer). A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
 - Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
 - Group related arguments in a dataclass or a `TypedDict`.
 
 ```python
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import TypedDict, Unpack
 
 # BAD: Too many arguments and confusing order
 def create_window(resizable: bool, x: int, y: int, title: str,
@@ -223,7 +223,7 @@ class WindowOptions(TypedDict, total=False):
     theme: str
 
 def create_window(title: str, width: int, height: int,
-                 *, x: int = 0, y: int = 0, **options: WindowOptions):
+                 *, x: int = 0, y: int = 0, **options: Unpack[WindowOptions]):
     pass
 ```
 
