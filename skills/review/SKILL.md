@@ -177,13 +177,6 @@ Each check is one subsection with three items:
 The hash is a coin toss: the check runs in about a third of reviews on purpose. When it does
 not run, skip it in silence and do not list it under `Not checked`.
 
-### cpp standards
-
-- When: full; the user asks for a standards check; C++ files:
-  `*.{cpp,hpp,cppm,ipp,h,cc,C,H,c++,h++}`; file and directory naming
-- Runner: Inspector
-- Check: [cpp.md](references/cpp.md)
-
 ### chromium standards
 
 - When: full; the user asks for a standards check; C++ files that include Chromium headers:
