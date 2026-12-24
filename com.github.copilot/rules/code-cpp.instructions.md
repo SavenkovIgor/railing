@@ -110,48 +110,12 @@ Return `std::expected`, or `std::optional` when the function can legally return 
 If `std::expected` is not available, return `std::variant<T, ErrorType>`.
 
 ```cpp
-// BAD: Unhelpful error messages and unclear failure modes
-class Database {
-    bool connect(string connectionString) {
-        // Returns false with no indication of what went wrong
-        return false;
-    }
+// BAD: the caller cannot tell what went wrong
+bool connect(std::string_view connectionString);
 
-    void executeQuery(string sql) {
-        // Can fail silently or throw generic exception
-        throw runtime_error("Query failed");
-    }
-};
-
-// GOOD: Clear error messages with actionable guidance
-class Database {
-    enum class ConnectionError {
-        InvalidConnectionString,
-        NetworkError,
-        AuthenticationFailed
-    };
-
-    std::expected<void, ConnectionError> connect(string_view connectionString) {
-        // Clear indication of what went wrong
-        if (connectionString.empty()) {
-            return std::unexpected{ConnectionError::InvalidConnectionString};
-        }
-        // ... other checks
-        return {};
-    }
-
-    struct SuccessQueryResult {
-        vector<Row> data;
-    };
-
-    std::expected<SuccessQueryResult, string> executeQuery(string_view sql) {
-        if (sql.empty()) {
-            return std::unexpected{"SQL query cannot be empty. Provide a valid SQL statement."};
-        }
-        // ... execute query
-        return SuccessQueryResult{data};
-    }
-};
+// GOOD: the error type names each failure
+enum class ConnectionError { InvalidConnectionString, NetworkError, AuthenticationFailed };
+std::expected<void, ConnectionError> connect(std::string_view connectionString);
 ```
 
 ## Compile-time constants
