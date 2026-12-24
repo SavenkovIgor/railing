@@ -1584,9 +1584,10 @@ Dependencies:
 - [ ] The Conan profile is separate from the project profile.
 - [ ] Third-party does not inherit `-Werror` and other strict policies.
 - [ ] Dependency versions are pinned in a lockfile or manifest.
-- [ ] `conan_toolchain.cmake` is included through
-      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when it stacks on top of a
-      vendor toolchain, such as the Android NDK or iOS.
+- [ ] When Conan stacks on top of a vendor toolchain, such as the Android
+      NDK or iOS, the Conan profile sets the vendor toolchain in
+      `tools.cmake.cmaketoolchain:user_toolchain`, and
+      `CMAKE_TOOLCHAIN_FILE` points to `conan_toolchain.cmake`.
 
 ## General principle
 
