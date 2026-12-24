@@ -76,8 +76,8 @@ class Vector3:
         return Vector3(self.x * other.x, self.y * other.y, self.z * other.z)
 
     def __getitem__(self, index: int) -> float:  # Standard sequence access
-        if not 0 <= index <= 2:
-            raise IndexError(f"Vector3 index must be 0, 1, or 2, got: {index}")
+        if not -3 <= index <= 2:
+            raise IndexError(f"Vector3 index must be from -3 to 2, got: {index}")
         return [self.x, self.y, self.z][index]
 
     def __eq__(self, other: object) -> bool:  # Behaves like built-in types
