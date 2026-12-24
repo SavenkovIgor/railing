@@ -123,9 +123,9 @@ different things:
 Put policy into `CMakeLists.txt`. Put shared plumbing into
 `CMakePresets.json`, and personal plumbing into `CMakeUserPresets.json`.
 
-If you cannot tell the category of a flag, ask: "Does this decision change
-if I rebuild the project tomorrow with the same compiler in a different
-folder?" If yes, the flag is plumbing. If no, it is policy.
+If you cannot tell the category of a flag, ask: "Must this be the same
+for everyone who builds the project?" If yes, it is policy. If no, it is
+plumbing.
 
 ## Reasoning: what should be possible without editing CMakeLists
 
@@ -409,15 +409,9 @@ it explicitly with `--profile:host` and `--profile:build`, or with custom
 settings in the profile. The default behavior is enough for most projects.
 Do not add global flags from CMake to it.
 
-In presets, the integration looks like this:
-
-```json
-"CMAKE_PREFIX_PATH":
-  "${sourceDir}/build/${presetName}/conan-dependencies"
-```
-
-The dependencies live in the build directory. Conan builds them, and
-`find_package` in CMake finds them.
+The preset sets `CMAKE_TOOLCHAIN_FILE` to the generated
+`conan_toolchain.cmake`. That file adds the path to the dependencies, so
+`find_package` finds them without `CMAKE_PREFIX_PATH` in the preset.
 
 ## `CMAKE_*` leaks into dependencies
 
@@ -1584,9 +1578,10 @@ Dependencies:
 - [ ] The Conan profile is separate from the project profile.
 - [ ] Third-party does not inherit `-Werror` and other strict policies.
 - [ ] Dependency versions are pinned in a lockfile or manifest.
-- [ ] `conan_toolchain.cmake` is included through
-      `CMAKE_PROJECT_TOP_LEVEL_INCLUDES` when it stacks on top of a
-      vendor toolchain, such as the Android NDK or iOS.
+- [ ] When Conan stacks on top of a vendor toolchain, such as the Android
+      NDK or iOS, the Conan profile sets the vendor toolchain in
+      `tools.cmake.cmaketoolchain:user_toolchain`, and
+      `CMAKE_TOOLCHAIN_FILE` points to `conan_toolchain.cmake`.
 
 ## General principle
 
