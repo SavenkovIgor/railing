@@ -32,7 +32,7 @@ class Buffer:
 
 # GOOD: Hard to use incorrectly, follows Python conventions
 class Buffer:
-    def __init__(self, size: int):
+    def __init__(self, size: int) -> None:
         self._data = [0] * size
 
     def __getitem__(self, index: int) -> int:
@@ -69,7 +69,7 @@ class Vector3:
 
 # GOOD: Intuitive interface with clear error messages
 class Vector3:
-    def __init__(self, x: float, y: float, z: float):
+    def __init__(self, x: float, y: float, z: float) -> None:
         self.x, self.y, self.z = x, y, z
 
     def __mul__(self, other: "Vector3") -> "Vector3":  # Expected operator
@@ -110,7 +110,7 @@ class DatabaseError(Exception):
     pass
 
 class SchemaVersionError(DatabaseError):
-    def __init__(self, found: int, expected: int):
+    def __init__(self, found: int, expected: int) -> None:
         super().__init__(f"Schema version {found}, expected {expected}")
 
 def open_database(path: str) -> Database:
@@ -154,10 +154,10 @@ class Document:
 
 # GOOD: Descriptive and consistent naming
 class Document:
-    def process_content(self):
+    def process_content(self) -> None:
         pass
 
-    def set_html(self, content: str):
+    def set_html(self, content: str) -> None:
         pass
 
     @property
@@ -169,10 +169,10 @@ class Document:
         return self._title
 
     @title.setter
-    def title(self, value: str):
+    def title(self, value: str) -> None:
         self._title = value
 
-    def open(self):  # No class name prefix
+    def open(self) -> None:  # No class name prefix
         pass
 ```
 
@@ -204,11 +204,11 @@ class WindowConfig:
     resizable: bool = True
     visible: bool = True
 
-def create_window(config: WindowConfig):
+def create_window(config: WindowConfig) -> None:
     pass
 
 # GOOD: For simple, well-known cases with keyword-only args
-def set_size(*, width: int, height: int):
+def set_size(*, width: int, height: int) -> None:
     pass
 
 # GOOD: Using TypedDict for flexible configurations
@@ -218,7 +218,7 @@ class WindowOptions(TypedDict, total=False):
     theme: str
 
 def create_window(title: str, width: int, height: int,
-                 *, x: int = 0, y: int = 0, **options: Unpack[WindowOptions]):
+                 *, x: int = 0, y: int = 0, **options: Unpack[WindowOptions]) -> None:
     pass
 ```
 
