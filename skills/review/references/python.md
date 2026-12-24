@@ -10,7 +10,6 @@
 
 - Keep the existing type hints of local variables
 - Add type hints to the arguments and the return value of every function
-- Consider a class that joins a family of related functions
 - In type hints, use `list`, `dict`, and `tuple` instead of `List`, `Dict`, and `Tuple` from `typing`. Since Python 3.9, built-in types support generics, so these imports only add noise
 
 ## Language core and libraries
