@@ -135,7 +135,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 ### Failures
 
 - Report errors with a union of the value and the error, such as `expected` or `T | Error`. Use `optional` (`T | None`) when the only outcome besides the value is a legal absence of it. A missing value is not an error, so `optional` sits next to `expected` in one API
-- Use an error code with an out argument when the language has no such union
+- When the language has no such union, return the value and the error together in a struct or a tuple. Use an out argument only when an external interface dictates it
 - Use exceptions only when the project requires them and explicitly forbids every other channel. Exceptions in the existing code are not such a requirement
 - Catch an exception of a library at the call and turn it into an error value
 - A function reports each expected failure through only one channel. It does not also signal the same failure with a flag or a sentinel value
