@@ -183,7 +183,7 @@ class Document:
 
 #### Function arguments
 
-- Give every parameter a type hint.
+- Give every function type hints for its parameters and its return value.
 - Write built-in generics, such as `list[int]`, and `T | None` in type hints.
 - Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
 - Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
