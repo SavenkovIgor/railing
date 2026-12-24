@@ -140,6 +140,8 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - Catch an exception of a library at the call and turn it into an error value
 - A function reports each expected failure through only one channel. It does not also signal the same failure with a flag or a sentinel value
 - Every method of one API reports errors through the same channel. For example, no method returns an error code or throws an exception next to methods that return `expected`. A consistent return type helps, but the shared error channel matters more
+  - A class that already throws is the only other case for exceptions: a new method in it throws too. Suggest the conversion of the whole class to error values as a separate change
+  - A new class or module returns error values from the start, even next to code that throws
 
 Why: an exception jumps out of the normal flow, and a caller can miss it until it is too late. A second channel for the same failure causes bugs both in the function and in its callers.
 
