@@ -188,7 +188,6 @@ class Document:
 - Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
 - Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
 - Group related arguments in a dataclass or a `TypedDict`.
-- Keep one argument order across similar functions.
 
 ```python
 from dataclasses import dataclass
@@ -225,22 +224,6 @@ class WindowOptions(TypedDict, total=False):
 
 def create_window(title: str, width: int, height: int,
                  *, x: int = 0, y: int = 0, **options: WindowOptions):
-    pass
-```
-
-```python
-# BAD: Inconsistent argument order across similar functions
-def copy_file(source: str, destination: str, overwrite: bool):
-    pass
-
-def move_file(overwrite: bool, destination: str, source: str):
-    pass
-
-# GOOD: Consistent argument order, defaults for less common options
-def copy_file(source: Path, destination: Path, *, overwrite: bool = False):
-    pass
-
-def move_file(source: Path, destination: Path, *, overwrite: bool = False):
     pass
 ```
 
