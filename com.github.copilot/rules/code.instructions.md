@@ -137,6 +137,7 @@ Make an API easy to use correctly and hard to use incorrectly: a developer does 
 - Report errors with a union of the value and the error, such as `expected` or `T | Error`. Use `optional` (`T | None`) when the only outcome besides the value is a legal absence of it. A missing value is not an error, so `optional` sits next to `expected` in one API
 - Use an error code with an out argument when the language has no such union
 - Use exceptions only when the project requires them and explicitly forbids every other channel. Exceptions in the existing code are not such a requirement
+- Catch an exception of a library at the call and turn it into an error value
 - A function reports each expected failure through only one channel. It does not also signal the same failure with a flag or a sentinel value
 - Every method of one API reports errors through the same channel. For example, no method returns an error code or throws an exception next to methods that return `expected`. A consistent return type helps, but the shared error channel matters more
 
