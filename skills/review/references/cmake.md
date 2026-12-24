@@ -123,9 +123,9 @@ different things:
 Put policy into `CMakeLists.txt`. Put shared plumbing into
 `CMakePresets.json`, and personal plumbing into `CMakeUserPresets.json`.
 
-If you cannot tell the category of a flag, ask: "Does this decision change
-if I rebuild the project tomorrow with the same compiler in a different
-folder?" If yes, the flag is plumbing. If no, it is policy.
+If you cannot tell the category of a flag, ask: "Must this be the same
+for everyone who builds the project?" If yes, it is policy. If no, it is
+plumbing.
 
 ## Reasoning: what should be possible without editing CMakeLists
 
