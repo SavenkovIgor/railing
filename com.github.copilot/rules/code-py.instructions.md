@@ -27,7 +27,7 @@ class Buffer:
     def get_size(self):  # Unnecessary getter prefix
         return self._size
 
-    def set_item(self, index, value):  # No bounds checking
+    def set_item(self, index, value):  # Expected buffer[index] = value
         self._data[index] = value
 
 # GOOD: Hard to use incorrectly, follows Python conventions
@@ -36,20 +36,15 @@ class Buffer:
         self._data = [0] * size
 
     def __getitem__(self, index: int) -> int:
-        if not 0 <= index < len(self._data):
-            raise IndexError(f"Buffer index {index} out of range [0, {len(self._data)})")
         return self._data[index]
 
     def __setitem__(self, index: int, value: int) -> None:
-        if not 0 <= index < len(self._data):
-            raise IndexError(f"Buffer index {index} out of range [0, {len(self._data)})")
         self._data[index] = value
 
     def __len__(self) -> int:
         return len(self._data)
 
-    @property
-    def raw_data(self) -> list[int]:  # Explicit when raw access needed
+    def to_list(self) -> list[int]:  # A method, because it copies all the data
         return self._data.copy()
 ```
 
@@ -81,8 +76,8 @@ class Vector3:
         return Vector3(self.x * other.x, self.y * other.y, self.z * other.z)
 
     def __getitem__(self, index: int) -> float:  # Standard sequence access
-        if not 0 <= index <= 2:
-            raise IndexError(f"Vector3 index must be 0, 1, or 2, got: {index}")
+        if not -3 <= index <= 2:
+            raise IndexError(f"Vector3 index must be from -3 to 2, got: {index}")
         return [self.x, self.y, self.z][index]
 
     def __eq__(self, other: object) -> bool:  # Behaves like built-in types
@@ -185,13 +180,13 @@ class Document:
 
 - Give every function type hints for its parameters and its return value.
 - Write built-in generics, such as `list[int]`, and `T | None` in type hints.
-- Import from `typing` only a construct that built-ins lack, such as `TypedDict` or `ClassVar`. A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
+- Import from `typing` only a construct that built-ins lack, such as `TypedDict`, `ClassVar`, or `Unpack` (Python 3.11 and newer). A project that targets Python older than 3.9 imports generics from `typing` too, and older than 3.10 imports `Optional` and `Union`.
 - Make an argument keyword-only when its value alone does not show its meaning at the call site, such as a `bool` flag.
 - Group related arguments in a dataclass or a `TypedDict`.
 
 ```python
 from dataclasses import dataclass
-from typing import TypedDict
+from typing import TypedDict, Unpack
 
 # BAD: Too many arguments and confusing order
 def create_window(resizable: bool, x: int, y: int, title: str,
@@ -223,7 +218,7 @@ class WindowOptions(TypedDict, total=False):
     theme: str
 
 def create_window(title: str, width: int, height: int,
-                 *, x: int = 0, y: int = 0, **options: WindowOptions):
+                 *, x: int = 0, y: int = 0, **options: Unpack[WindowOptions]):
     pass
 ```
 
@@ -248,7 +243,7 @@ config_filename = "config.json"
 cache_dir = Path("/tmp/cache")
 ```
 
-### API completeness
+### Resources
 
 - Manage a resource with a context manager.
 
@@ -256,61 +251,23 @@ cache_dir = Path("/tmp/cache")
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-# BAD: Incomplete API with unclear destructive operations
-class UserManager:
-    def add(self, user: User):     # Create only
-        pass
+# BAD: Commits a half-done batch when the block raises
+@contextmanager
+def transaction(database: Database) -> Iterator[None]:
+    try:
+        yield
+    finally:
+        database.commit()
 
-    def get(self, user_id: int):   # Read only
-        pass
-
-    def remove(self, user_id: int):  # Destructive operation not protected
-        pass
-
-# GOOD: Complete CRUD API with protected destructive operations
-from enum import Enum
-
-class DeleteResult(Enum):
-    SUCCESS = "success"
-    NOT_FOUND = "not_found"
-    PERMISSION_DENIED = "permission_denied"
-
-class UserManager:
-    # Create
-    def add_user(self, user: User) -> bool:
-        pass
-
-    # Read
-    def user(self, user_id: int) -> User | None:
-        pass
-
-    def users(self) -> list[User]:
-        pass
-
-    def find_users(self, **criteria) -> Iterator[User]:
-        pass
-
-    # Update
-    def update_user(self, user_id: int, user: User) -> bool:
-        pass
-
-    # Delete
-    def delete_user(self, user_id: int) -> DeleteResult:
-        pass
-
-    def delete_all_users(self, *, confirmation_token: str) -> int:
-        if confirmation_token != "CONFIRM_DELETE_ALL":
-            raise ValueError("Invalid confirmation token")
-        return self._delete_all()
-
-    # Context manager for batch operations
-    @contextmanager
-    def batch_operation(self):
-        try:
-            self._begin_batch()
-            yield self
-        finally:
-            self._commit_batch()
+# GOOD: Commits on success, rolls back on an exception
+@contextmanager
+def transaction(database: Database) -> Iterator[None]:
+    try:
+        yield
+    except BaseException:
+        database.rollback()
+        raise
+    database.commit()
 ```
 
 ## Implementation guidelines
