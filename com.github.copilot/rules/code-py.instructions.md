@@ -98,7 +98,6 @@ class Vector3:
 
 ### Error handling and return types
 
-By default, a module returns an error value, such as `T | None`.
 A module that defines an API can raise an exception for an exceptional case. Use a custom exception type for it.
 A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
 A script checks an invariant with `assert`.
@@ -107,7 +106,7 @@ Return a union type (`A | B`) or a dataclass when a result has several kinds or 
 ```python
 from dataclasses import dataclass
 
-# Default: an error value
+# None is a legal absence of the user, not an error
 def find_user(user_id: int) -> User | None:
     return database.get_user(user_id)
 
