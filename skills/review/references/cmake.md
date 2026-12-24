@@ -1332,22 +1332,6 @@ The generator is plumbing, so choose it in a preset, never in
 
 ## Anti-patterns
 
-### Target defined far from its sources
-
-```cmake
-# BAD: root CMakeLists.txt describes everything
-add_library(core src/core/a.cpp src/core/b.cpp)
-add_library(net  src/net/socket.cpp src/core/utils.cpp)  # shared file
-target_include_directories(net PRIVATE ${CMAKE_SOURCE_DIR}/src/core)
-
-# GOOD: each target in its own directory, sharing via linking
-add_subdirectory(libs/core)
-add_subdirectory(libs/net)   # target_link_libraries(net PUBLIC core)
-```
-
-In the bad version, the dependency of `net` on `core` is hidden. It exists
-only as an include path and as a file that two targets compile.
-
 ### `CMAKE_CXX_FLAGS` in presets with everything in it
 
 ```json
