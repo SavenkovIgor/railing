@@ -165,6 +165,16 @@ Make invalid states impossible to express in types: model a set of mutually excl
 
 Hold a value that has its own format or rules, such as a file path, an IP address, a URL, a duration, or an ID, in a type made for it, not in a string or a bare number.
 
+Put state and the functions that keep it valid into one type. Create such a type when one of these signs holds:
+
+- Several functions read and change the same state, such as a global variable or a structure that each of them takes as an argument
+- Several functions rely on the same condition between values, and each of them checks it or trusts the caller to keep it
+- The caller must call several functions in a fixed order on the same state
+
+When a group of values only travels through several functions together and has no such condition, make it a plain data type.
+
+Keep a function outside the type when it uses no state of the type, or when it needs only the public member functions of the type. Group such functions in a module or a namespace. Split a type when its functions fall into groups that use different members.
+
 An invariant is a condition on the members of an object that every public member function relies on without checking it:
 
 - The constructor establishes the invariant and returns an object that is ready to use. When it cannot, construction fails with an error. With a separate `init()` or `isValid()`, the object can exist in an unusable state: every caller must remember the call, and every member function must check the state. Add a separate initialization method only when the code cannot avoid it
