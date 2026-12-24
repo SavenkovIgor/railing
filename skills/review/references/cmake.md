@@ -221,9 +221,13 @@ Do not set the warnings globally through `CMAKE_CXX_FLAGS`:
   This includes third-party code that Conan or `add_subdirectory` builds.
   With `-Werror` on third-party code, CI fails at random after a dependency
   update adds a new deprecation warning.
-- `cacheVariables` in presets **do not compose**. When a preset inherits
-  another, the last preset that sets a variable wins, and no merge happens.
-  Warnings spread across compiler presets soon differ from each other.
+- A preset inherits variables, but CMake never merges two values of one
+  variable. The value of the preset itself wins, then the value of the
+  first preset in `inherits` that sets the variable. The other flags are
+  lost without a warning. Warnings spread across compiler presets soon
+  differ from each other.
+- Warning flags in a preset hide project policy in the build config, where
+  it is hard to find.
 - An INTERFACE target makes the opt-in explicit. A test or an experimental
   target can skip the link to it when you must relax the warnings for a
   time.
@@ -1331,17 +1335,6 @@ The generator is plumbing, so choose it in a preset, never in
   hands it to a generator. Do not plan around a "CMake server".
 
 ## Anti-patterns
-
-### `CMAKE_CXX_FLAGS` in presets with everything in it
-
-```json
-"CMAKE_CXX_FLAGS": "-Werror -Wall -Wextra ... -fsanitize=address ..."
-```
-
-- It applies globally and catches warnings from third-party code.
-- It does not compose. If another preset also sets `CMAKE_CXX_FLAGS`, the
-  two presets overwrite each other.
-- It hides project policy in build configs, where it is hard to find.
 
 ### Hard-coded paths
 
