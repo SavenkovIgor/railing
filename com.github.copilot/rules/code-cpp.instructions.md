@@ -202,13 +202,15 @@ std::optional<Color> color;
 - Keep durations typed, and call `.count()` only at a boundary: logging, serialization, a C API.
 
 ```cpp
+namespace chr = std::chrono;
+
 // BAD: 1999 ms silently becomes 1 s; the unit is lost in an int
-auto seconds = std::chrono::duration_cast<std::chrono::seconds>(elapsed);
+auto seconds = chr::duration_cast<chr::seconds>(elapsed);
 void wait(int timeoutMs);
 
 // GOOD
-auto seconds = std::chrono::round<std::chrono::seconds>(elapsed);
-void wait(std::chrono::milliseconds timeout);
+auto seconds = chr::round<chr::seconds>(elapsed);
+void wait(chr::milliseconds timeout);
 ```
 
 ### Const correctness
