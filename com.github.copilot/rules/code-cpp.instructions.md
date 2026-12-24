@@ -74,7 +74,7 @@ public:
 
 ### Construction that can fail
 
-When the creation of an object can fail as an expected outcome and the project does not report that failure with an exception, make the constructor private and add a static factory function. The function checks the inputs and returns `std::expected<T, Error>`, or `std::optional<T>` when absence is a legal outcome. Keep a public constructor when the creation cannot fail.
+When the creation of an object can fail as an expected outcome and the project does not require exceptions, make the constructor private and add a static factory function. The function checks the inputs and returns `std::expected<T, Error>`, or `std::optional<T>` when absence is a legal outcome. Keep a public constructor when the creation cannot fail.
 
 ```cpp
 class Range {
