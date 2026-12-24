@@ -42,7 +42,7 @@ Rules for an optional member (`std::optional<T>`), which can be absent:
 | `takeObj() -> T`                   | Moves the value out. After the call, `hasObj() == false`     |
 | `isFoo() -> bool`                  | `true` if present **and** the value satisfies property *Foo* |
 
-Give a member a setter `setObj(view)` only when no argument value can break the class invariant. This covers a direct break and a break through a pointer or a reference that the member keeps. Change the members of an invariant with one operation that keeps it.
+Give a member a setter `setObj(view)` only when no argument value can break the class invariant, or when the setter checks the value and rejects one that breaks it. This covers a direct break and a break through a pointer or a reference that the member keeps. Change the members of an invariant with one operation that keeps it.
 
 ```cpp
 // BAD: setLeft(20) on a rectangle from x = 0 to x = 10 breaks left_ <= right_
