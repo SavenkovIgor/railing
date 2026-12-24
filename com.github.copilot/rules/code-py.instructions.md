@@ -27,7 +27,7 @@ class Buffer:
     def get_size(self):  # Unnecessary getter prefix
         return self._size
 
-    def set_item(self, index, value):  # No bounds checking
+    def set_item(self, index, value):  # Expected buffer[index] = value
         self._data[index] = value
 
 # GOOD: Hard to use incorrectly, follows Python conventions
@@ -36,20 +36,15 @@ class Buffer:
         self._data = [0] * size
 
     def __getitem__(self, index: int) -> int:
-        if not 0 <= index < len(self._data):
-            raise IndexError(f"Buffer index {index} out of range [0, {len(self._data)})")
         return self._data[index]
 
     def __setitem__(self, index: int, value: int) -> None:
-        if not 0 <= index < len(self._data):
-            raise IndexError(f"Buffer index {index} out of range [0, {len(self._data)})")
         self._data[index] = value
 
     def __len__(self) -> int:
         return len(self._data)
 
-    @property
-    def raw_data(self) -> list[int]:  # Explicit when raw access needed
+    def to_list(self) -> list[int]:  # A method, because it copies all the data
         return self._data.copy()
 ```
 
