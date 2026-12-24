@@ -13,7 +13,6 @@
 ## Language core and libraries
 
 - Use Python 3 syntax and features
-- Prefer the standard library. Add a third-party dependency only when the standard library cannot do the task
 - Use the `pathlib` module for paths instead of `os.path` or strings
 - In complex scripts, use the `logging` module instead of `print`
 
