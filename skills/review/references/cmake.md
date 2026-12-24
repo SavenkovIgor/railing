@@ -20,6 +20,13 @@ policies (warnings, optimizations, and sanitizers as an option), and its
 internal dependencies. Its code must work the same for anyone who clones the
 repository.
 
+Do not write an absolute path in `CMakeLists.txt` or in the CMake modules
+of the project, not even a system path such as `/usr/include` or
+`/opt/sdk`. Build a path inside the project from `CMAKE_CURRENT_SOURCE_DIR`
+or `CMAKE_CURRENT_BINARY_DIR`. Find a dependency with `find_package`. Any
+other path comes from a cache variable that a preset sets. Exception:
+toolchain files and generated files.
+
 ### CMakePresets.json - shared invocation recipes
 
 Owner: the project developer. The file is in git, and changes go through
@@ -1458,6 +1465,8 @@ Project level (`CMakeLists.txt`):
 - [ ] Dependencies go through `target_link_libraries` with explicit visibility.
 - [ ] Public headers are in `FILE_SET HEADERS`. Other include paths go
       through `target_include_directories`, never directory-wide.
+- [ ] No absolute path is in `CMakeLists.txt` or in a CMake module.
+      Exception: toolchain files and generated files.
 - [ ] LTO and sanitizers are per target and conditional, not a global flag.
 - [ ] Each `add_subdirectory` of an in-tree source dependency is wrapped
       in `block()` against `CMAKE_*` leaks.
