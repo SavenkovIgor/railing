@@ -13,7 +13,6 @@
 ## Language core and libraries
 
 - Use Python 3 syntax and features
-- Use the `pathlib` module for paths instead of `os.path` or strings
 - In complex scripts, use the `logging` module instead of `print`
 
 ## Strings
