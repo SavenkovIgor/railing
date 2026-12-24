@@ -248,7 +248,7 @@ config_filename = "config.json"
 cache_dir = Path("/tmp/cache")
 ```
 
-### API completeness
+### Resources
 
 - Manage a resource with a context manager.
 
@@ -256,61 +256,23 @@ cache_dir = Path("/tmp/cache")
 from collections.abc import Iterator
 from contextlib import contextmanager
 
-# BAD: Incomplete API with unclear destructive operations
-class UserManager:
-    def add(self, user: User):     # Create only
-        pass
+# BAD: Commits a half-done batch when the block raises
+@contextmanager
+def transaction(database: Database) -> Iterator[None]:
+    try:
+        yield
+    finally:
+        database.commit()
 
-    def get(self, user_id: int):   # Read only
-        pass
-
-    def remove(self, user_id: int):  # Destructive operation not protected
-        pass
-
-# GOOD: Complete CRUD API with protected destructive operations
-from enum import Enum
-
-class DeleteResult(Enum):
-    SUCCESS = "success"
-    NOT_FOUND = "not_found"
-    PERMISSION_DENIED = "permission_denied"
-
-class UserManager:
-    # Create
-    def add_user(self, user: User) -> bool:
-        pass
-
-    # Read
-    def user(self, user_id: int) -> User | None:
-        pass
-
-    def users(self) -> list[User]:
-        pass
-
-    def find_users(self, **criteria) -> Iterator[User]:
-        pass
-
-    # Update
-    def update_user(self, user_id: int, user: User) -> bool:
-        pass
-
-    # Delete
-    def delete_user(self, user_id: int) -> DeleteResult:
-        pass
-
-    def delete_all_users(self, *, confirmation_token: str) -> int:
-        if confirmation_token != "CONFIRM_DELETE_ALL":
-            raise ValueError("Invalid confirmation token")
-        return self._delete_all()
-
-    # Context manager for batch operations
-    @contextmanager
-    def batch_operation(self):
-        try:
-            self._begin_batch()
-            yield self
-        finally:
-            self._commit_batch()
+# GOOD: Commits on success, rolls back on an exception
+@contextmanager
+def transaction(database: Database) -> Iterator[None]:
+    try:
+        yield
+    except BaseException:
+        database.rollback()
+        raise
+    database.commit()
 ```
 
 ## Implementation guidelines
