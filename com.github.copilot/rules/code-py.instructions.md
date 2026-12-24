@@ -334,34 +334,20 @@ class UserManager:
 
 ### One error strategy
 
-Every method of one API reports errors through the same result type:
+Example of one error strategy across an API, here a union of the value and the error in every method:
 
 ```python
 from enum import Enum
 from pathlib import Path
 
-class FileResult(Enum):
-    SUCCESS = "success"
+class FileError(Enum):
     NOT_FOUND = "not_found"
     PERMISSION_DENIED = "permission_denied"
     ALREADY_EXISTS = "already_exists"
 
-class FileHandler:
-    def create(self, path: Path) -> FileResult:
-        pass
-
-    def open(self, path: Path) -> FileResult:
-        pass
-
-    def move(self, from_path: Path, to_path: Path) -> FileResult:
-        pass
-
-    def remove(self, path: Path) -> FileResult:
-        pass
-
-    @property
-    def current_file(self) -> Path | None:
-        return self._current_file
+def create_file(file: Path) -> File | FileError: ...
+def open_file(file: Path) -> File | FileError: ...
+def move_file(source: Path, destination: Path) -> File | FileError: ...
 ```
 
 ### Testing requirements
