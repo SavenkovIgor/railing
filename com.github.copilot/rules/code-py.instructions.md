@@ -93,7 +93,7 @@ class Vector3:
 
 ### Error handling and return types
 
-When the project reports errors with exceptions, a module raises a custom exception type.
+When the project requires exceptions, a module raises a custom exception type.
 A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
 A script checks an invariant with `assert`.
 Return a union type (`A | B`) or a dataclass when a result has several kinds or several fields.
@@ -105,7 +105,7 @@ from dataclasses import dataclass
 def find_user(user_id: int) -> User | None:
     return database.get_user(user_id)
 
-# A project that reports errors with exceptions: a custom exception type
+# A project that requires exceptions: a custom exception type
 class DatabaseError(Exception):
     pass
 
