@@ -409,15 +409,9 @@ it explicitly with `--profile:host` and `--profile:build`, or with custom
 settings in the profile. The default behavior is enough for most projects.
 Do not add global flags from CMake to it.
 
-In presets, the integration looks like this:
-
-```json
-"CMAKE_PREFIX_PATH":
-  "${sourceDir}/build/${presetName}/conan-dependencies"
-```
-
-The dependencies live in the build directory. Conan builds them, and
-`find_package` in CMake finds them.
+The preset sets `CMAKE_TOOLCHAIN_FILE` to the generated
+`conan_toolchain.cmake`. That file adds the path to the dependencies, so
+`find_package` finds them without `CMAKE_PREFIX_PATH` in the preset.
 
 ## `CMAKE_*` leaks into dependencies
 
