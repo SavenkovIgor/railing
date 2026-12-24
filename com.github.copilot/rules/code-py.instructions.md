@@ -98,8 +98,7 @@ class Vector3:
 
 ### Error handling and return types
 
-By default, a module returns an error value, such as `T | None`.
-A module that defines an API can raise an exception for an exceptional case. Use a custom exception type for it.
+When the project reports errors with exceptions, a module raises a custom exception type.
 A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
 A script checks an invariant with `assert`.
 Return a union type (`A | B`) or a dataclass when a result has several kinds or several fields.
@@ -107,11 +106,11 @@ Return a union type (`A | B`) or a dataclass when a result has several kinds or 
 ```python
 from dataclasses import dataclass
 
-# Default: an error value
+# None is a legal absence of the user, not an error
 def find_user(user_id: int) -> User | None:
     return database.get_user(user_id)
 
-# An API module: a custom exception for an exceptional case
+# A project that reports errors with exceptions: a custom exception type
 class DatabaseError(Exception):
     pass
 
@@ -335,34 +334,20 @@ class UserManager:
 
 ### One error strategy
 
-Every method of one API reports errors through the same result type:
+Example of one error strategy across an API, here a union of the value and the error in every method:
 
 ```python
 from enum import Enum
 from pathlib import Path
 
-class FileResult(Enum):
-    SUCCESS = "success"
+class FileError(Enum):
     NOT_FOUND = "not_found"
     PERMISSION_DENIED = "permission_denied"
     ALREADY_EXISTS = "already_exists"
 
-class FileHandler:
-    def create(self, path: Path) -> FileResult:
-        pass
-
-    def open(self, path: Path) -> FileResult:
-        pass
-
-    def move(self, from_path: Path, to_path: Path) -> FileResult:
-        pass
-
-    def remove(self, path: Path) -> FileResult:
-        pass
-
-    @property
-    def current_file(self) -> Path | None:
-        return self._current_file
+def create_file(file: Path) -> File | FileError: ...
+def open_file(file: Path) -> File | FileError: ...
+def move_file(source: Path, destination: Path) -> File | FileError: ...
 ```
 
 ### Testing requirements
