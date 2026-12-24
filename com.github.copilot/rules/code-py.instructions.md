@@ -94,6 +94,7 @@ class Vector3:
 ### Error handling and return types
 
 When the project requires exceptions, a module raises a custom exception type.
+Raise the exception that a Python protocol requires, such as `IndexError` from `__getitem__` or `StopIteration` from `__next__`.
 A script raises no exceptions. It can catch an exception of a library and turn it into the exit code of `main`.
 A script checks an invariant with `assert`.
 Return a union type (`A | B`) or a dataclass when a result has several kinds or several fields.
