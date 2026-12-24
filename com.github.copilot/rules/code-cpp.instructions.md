@@ -7,6 +7,62 @@ applyTo: "**/*.{cpp,hpp,cppm,ipp,h,cc}"
 
 ## Design standards
 
+### File names
+
+These rules are safe defaults for the names of C++ files, directories, and modules. The conventions of an existing project come first:
+
+- Follow the settled convention of the project, even if you disagree with it
+- When the project mixes conventions and one of them matches a default below, use the default. When none matches, use the most frequent pattern
+- When a break of the project's convention looks worthwhile, ask the user first
+- Keep a name that the language or a tool dictates, such as `CMakeLists.txt`, `README.md`, or a QML component, which starts with an uppercase letter
+
+#### Stems
+
+Name files and directories in lowercase `snake_case`: a letter first, then only `a-z`, `0-9`, and `_`. Why:
+
+- NTFS and APFS ignore case by default, and ext4 does not. `#include "HttpServer.h"` for a file named `HTTPServer.h` builds on Windows and macOS and fails on Linux. Two paths that differ only by case break checkout on Windows and macOS. Git does not notice a case-only rename made outside `git mv`. A lowercase name has one spelling, so these failures cannot occur
+- An acronym has one spelling too: `http_server`, while CamelCase allows both `HTTPServer` and `HttpServer`
+- With one convention for all files, you can guess a name without opening the file. A style that depends on the content (CamelCase for classes, `snake_case` for functions) breaks that
+- Project includes read like the standard ones next to them: `<string_view>`, `<unordered_map>`, `<source_location>`
+- File names leak into include guards and target names. A hyphen is not a valid identifier character, an underscore is
+
+Rules for special cases:
+
+- Do not create two paths that differ only by case, whatever the convention of the project
+- Do not use the stems that Windows reserves: `con`, `prn`, `aux`, `nul`, `com1` to `com9`, `lpt1` to `lpt9`
+- Give a header, its source, and its test the same stem, and end the test with `_test.cpp`, not `_tests.cpp`. Why: a test file covers one unit, so its name reads as "the test of `<stem>`". Go enforces the same suffix, and Abseil uses it for C++. On GitHub, `*_test.cpp` files outnumber `*_tests.cpp` files roughly three to one (1.2M against 364k in code search on 2026-10-03). A suffix, unlike the prefix in `test_http_server.cpp`, puts the stem first, so a search or a directory listing shows the header, the source, and the test together
+- Name a module in `CamelCase`, like the types it exports, and its file in the `snake_case` form of that name, with an acronym as one word: `Graph.GraphLayout` is in `graph/graph_layout.cppm`. Why: `import Graph;` does not name a file, so the file name rules do not bind the module name, and a type of the project stands out in code
+- Do not give two modules names that differ only by case. Compilers name the compiled interface file after the module, so `Graph` and `graph` collide on a case-insensitive file system
+- Use a hyphen only in the file of a module partition, once, for the colon of `module:partition`
+
+```text
+text_tools/
+  http_server.hpp
+  http_server.cpp
+  http_server_test.cpp
+  graph.cppm               # module Graph
+  graph-node.cppm          # partition Graph:Node
+```
+
+A file name matches this pattern:
+
+```text
+^(?:[a-z][a-z0-9_]*\.(?:cpp|hpp|ipp)|[a-z][a-z0-9_]*(?:-[a-z][a-z0-9_]*)?\.cppm)$
+```
+
+#### Extensions
+
+- `.cpp`: a source file, including a module implementation unit
+- `.hpp`: a header. `.h` is the extension of a C header, and C and C++ are different languages. A tool that runs without a compile command, such as an editor, clangd, clang-format, or the syntax highlighting of a code host, has to guess the language of a `.h` file. Use `.h` only for a header that must compile as C. Such a header is a C file, and these rules do not cover it
+- `.cppm`: anything importable, such as a module interface or a partition. An edit of it rebuilds all importers, so its role has to be visible in the file tree and in diffs, not only in `CMakeLists.txt`. The same reason separates `.hpp` from `.cpp`
+- `.ipp`: template definitions included at the end of a `.hpp`. Such a file cannot be included or compiled on its own, so it stays out of the header and the source sets
+
+Do not use the other spellings:
+
+- `.cc` is a second spelling of `.cpp`: in a mixed tree, globs and tool configs must list both. It also has no matching header extension, as `.cpp` has `.hpp`
+- `.C` and `.H` differ from `.c` and `.h` only by case, which a case-insensitive file system discards
+- `.c++` and `.h++` need escaping in regex, make, and URLs
+
 ### Naming conventions
 
 #### Function arguments
