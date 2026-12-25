@@ -45,6 +45,8 @@ Before you write new code, take these steps in order. Stop at the first step tha
 5. Can it be one line of code? → write the one-liner
 6. Only then write the smallest implementation that works
 
+Propose a new dependency only when steps 1-5 do not solve the task and your own implementation would cost more to maintain or be less safe, such as cryptography or time zones. Ask the user before you add it.
+
 Additional constraints:
 - No abstractions for single-use code
 - No "flexibility" or "configurability" that wasn't requested
