@@ -136,6 +136,10 @@ If you cannot tell the category of a flag, ask: "Must this be the same
 for everyone who builds the project?" If yes, it is policy. If no, it is
 plumbing.
 
+Long lists of warning flags, sanitizer settings, and project include paths
+in a `CMakePresets.json` mean that project policy leaked into the build
+invocation. Move them back into `CMakeLists.txt`.
+
 ## Reasoning: what should be possible without editing CMakeLists
 
 In a well-structured config, a typical change to "how we build" needs no
@@ -1555,15 +1559,3 @@ Dependencies:
       NDK or iOS, the Conan profile sets the vendor toolchain in
       `tools.cmake.cmaketoolchain:user_toolchain`, and
       `CMAKE_TOOLCHAIN_FILE` points to `conan_toolchain.cmake`.
-
-## General principle
-
-Keep a preset thin. It reads like a simple sentence: "take the project,
-build it with this compiler in this config, and put the output here".
-Everything that describes *how the project is structured* lives in the
-project. Everything that describes *how the build is invoked now* lives in
-the preset.
-
-Long lists of warning flags, sanitizer settings, and project include paths
-in a `CMakePresets.json` mean that project policy leaked into the build
-invocation. Move them back into CMakeLists.
