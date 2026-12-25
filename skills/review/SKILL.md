@@ -271,6 +271,9 @@ not run, skip it in silence and do not list it under `Not checked`.
   file and its heading, or as the Design criterion. Give one concrete fix and rate the finding
   `important`. The rule checks are [Design](#design), every standards check, and every check
   whose `Check` is an instruction file or finds instruction files
+- Give a design flaw, such as a wrong domain type, the same weight as a security issue, even when
+  the behavior is correct. Do not drop it as "only style". Why: the right design removes many
+  security issues by construction and keeps later code from getting worse
 - Drop a finding with no scenario or reason. Drop a finding of a rule check that a second review
   could reverse on equal grounds
 - Leave what a formatter or linter owns to [Tools](#tools), and skip problems in unchanged lines the
