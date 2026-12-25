@@ -38,10 +38,12 @@ compositions for standard build variants, and CI presets. A preset says
 *how* to run the build: the compiler, the generator, the build type, and
 the place of the dependencies on a specific system.
 
-A preset in this file can reference an environment variable as a contract
-with users (`$penv{SDK_ROOT}`). Such a reference means "you must set this
-variable, see the README". Hard-coded personal paths and machine-specific
-values must not appear here. See the
+Never write a hard-coded personal path or a machine-specific value in this
+file: it works only for its author. Take the path from an environment
+variable instead, such as `$penv{SDK_ROOT}`. The reference is a contract
+with users: they must set the variable, and the README documents it. A
+hard-coded personal path is allowed only in `CMakeUserPresets.json`, which
+is not in git. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
 ### CMakeUserPresets.json - personal local overrides
@@ -1342,21 +1344,6 @@ The generator is plumbing, so choose it in a preset, never in
   hands it to a generator. Do not plan around a "CMake server".
 
 ## Anti-patterns
-
-### Hard-coded paths
-
-```json
-"CMAKE_PREFIX_PATH": "/home/user/my-sdk/1.0/linux"
-```
-
-This path works only for the author. Use an environment variable instead:
-
-```json
-"CMAKE_PREFIX_PATH": "$env{MY_SDK_ROOT}/linux"
-```
-
-Document which environment variables the user must set, or give a
-reasonable fallback through `$penv{X}`.
 
 ### Duplicating flags across presets
 
