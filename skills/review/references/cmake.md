@@ -1345,13 +1345,6 @@ The generator is plumbing, so choose it in a preset, never in
 
 ## Anti-patterns
 
-### Duplicating flags across presets
-
-If the same `-Werror` lives in `clang-native-dev`,
-`clang-native-release`, `gcc-dev`, and `gcc-release`, the presets drift
-apart over time. Keep one source: `CMAKE_COMPILE_WARNING_AS_ERROR` in
-CMakeLists (see "Warnings as errors").
-
 ### Old-style directory commands instead of targets
 
 ```cmake
