@@ -207,4 +207,5 @@ On a hot path (a loop over items, a per-frame or per-packet handler), log at `de
 
 ## Tests
 
+- Name each test after the behavior that it checks
 - Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
