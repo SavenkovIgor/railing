@@ -293,5 +293,4 @@ def move_file(source: Path, destination: Path) -> File | FileError: ...
 
 ### Testing requirements
 
-- Write tests with `pytest`.
-- Test the success case and the failure cases.
+Write tests with `pytest`.
