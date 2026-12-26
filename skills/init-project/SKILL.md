@@ -49,11 +49,15 @@ Write down where the tasks of the project live, so that other skills read the se
    write the tracker without a tool and say so in the section
 3. Find the task ID format from the IDs of recent tasks, and how a branch name holds the ID from
    the names of recent branches
-4. Ask the user to confirm the tracker, the tool, and the ID format in one batch. When the
-   project has several trackers or ID formats, ask which part of the project uses each one
-5. Write the section `## Task tracker` by the
+4. Find the parts that every issue must have, such as acceptance criteria, from the issue
+   templates and the bodies of recent tasks
+5. Ask the user to confirm the tracker, the tool, the ID format, and the required parts of an
+   issue in one batch. When the project has several trackers or ID formats, ask which part of
+   the project uses each one
+6. Write the section `## Task tracker` by the
    [project.instructions.md.template](assets/project.instructions.md.template): the tracker
-   with a link, the tool, the ID format, and one branch name example with an ID
+   with a link, the tool, the ID format, one branch name example with an ID, and the required
+   parts of an issue
 
 ## Task workflow part
 
