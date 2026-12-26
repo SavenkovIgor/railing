@@ -210,3 +210,4 @@ On a hot path (a loop over items, a per-frame or per-packet handler), log at `de
 - Name each test after the behavior that it checks
 - Test the success case and the failure cases
 - Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
+- Fit each assertion on one line. Compute the inputs and the expected value before the assertion, in local variables named after the scenario they represent
