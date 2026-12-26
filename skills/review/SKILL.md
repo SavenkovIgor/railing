@@ -154,7 +154,7 @@ Each check is one subsection with three items:
 
 - When: full
 - Runner: Inspector
-- Check: [references/api-completeness.md](references/api-completeness.md)
+- Check: [api-completeness.md](references/api-completeness.md)
 
 ### Tools
 
