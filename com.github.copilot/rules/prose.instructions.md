@@ -33,6 +33,8 @@ These principles inform the writing. They do not require the result to be
 
 ## Write for the reader
 
+- Before you write, name the reader and the task they must complete with the
+  text. After you write, check that the text alone is enough for that task.
 - Start with the answer or action the reader needs. Put background after it.
 - Put conditions before instructions so readers can skip steps that do not
   apply.
