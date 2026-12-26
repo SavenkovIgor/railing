@@ -26,7 +26,7 @@ If either is unclear, ask the user before proceeding.
 ### 2. Extract Issues from Context
 
 For each distinct unit of work, extract a title (one action sentence), a body
-(context, acceptance criteria, links), labels (bug, feat, chore), and a size.
+with links to its sources, labels (bug, feat, chore), and a size.
 Flag an issue that is large enough for sub-tasks. Each issue must be
 independently completable. Keep the nuance of the discussion.
 
