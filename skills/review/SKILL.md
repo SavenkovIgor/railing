@@ -152,7 +152,7 @@ Each check is one subsection with three items:
 
 ### API completeness
 
-- Modes: full
+- When: full
 - Runner: Inspector
 - Check: [references/api-completeness.md](references/api-completeness.md)
 
