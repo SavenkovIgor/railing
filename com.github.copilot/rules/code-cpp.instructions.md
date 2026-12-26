@@ -309,7 +309,7 @@ std::this_thread::sleep_for(100ms);
 
 ### Assertions in tests
 
-Fit each assertion on one line. Compute the inputs and the expected value before the assertion, in local variables named after the scenario they represent.
+Examples of assertions that fit on one line, with the inputs and the expected value computed before them:
 
 ```cpp
 // BAD

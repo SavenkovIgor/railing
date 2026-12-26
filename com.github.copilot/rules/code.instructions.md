@@ -77,8 +77,6 @@ Turn each task into a goal that you can verify:
 - "Fix the bug" → "Write a test that reproduces it, run it and see it fail, then fix the code until it passes"
 - "Refactor X" → "Ensure tests pass before and after"
 
-Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
-
 For multi-step tasks, state a brief plan:
 ```text
 1. [Step] → verify: [check]
@@ -206,3 +204,10 @@ A message for developers only can name functions, variables, and raw values.
 An expected outcome that the code handles is not an error: ✘ `error: cache miss for key 42`, ✔ `debug: cache miss for key 42`
 
 On a hot path (a loop over items, a per-frame or per-packet handler), log at `debug` or `trace` only: ✘ `info: packet received` for each packet, ✔ `trace: packet received`
+
+## Tests
+
+- Name each test after the behavior that it checks
+- Test the success case and the failure cases
+- Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
+- Fit each assertion on one line. Compute the inputs and the expected value before the assertion, in local variables named after the scenario they represent
