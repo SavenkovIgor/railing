@@ -85,103 +85,112 @@ Each check is one subsection with these items:
 
 ### Scope
 
-- When: full
+- Mode: full
 - Runner: main agent
 - Check: [scope.md](references/scope.md)
 
 ### Correctness and tests
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Verifier
 - Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
-- When: full
+- Mode: full
 - Runner: Inspector
 - Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Inspector
 - Check: [design.md](references/design.md)
 
 ### Architecture
 
-- When: quick, full; a changed file of code
+- Mode: quick, full
+- Condition: a changed file of code
 - Runner: Inspector
 - Check: [architecture.md](references/architecture.md)
 
 ### naming instructions
 
-- When: full; the `applyTo` of its file matches a changed file
+- Mode: full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md)
 
 ### markdown instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
 
 ### prose instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
 
 ### harness instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
 
 ### code instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [code.instructions.md](/com.github.copilot/rules/code.instructions.md)
 
 ### code-cpp instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md)
 
 ### code-py instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- Pattern: `applyTo`
 - Runner: Inspector
 - Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
 
 ### Project and user instructions
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Inspector, one per instruction file
 - Check: [project-instructions.md](references/project-instructions.md)
 
 ### API completeness
 
-- When: full
+- Mode: full
 - Runner: Inspector
 - Check: [api-completeness.md](references/api-completeness.md)
 
 ### Tools
 
-- When: quick, full
+- Mode: quick, full
 - Runner: main agent
 - Check: [tools.md](references/tools.md)
 
 ### Local review skills
 
-- When: full
+- Mode: full
 - Runner: Inspector, one per skill
 - Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
-- When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
+- Mode: quick, full
+- Condition: the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: Gilfoyle
 - Check: [gilfoyle.md](references/gilfoyle.md)
 
