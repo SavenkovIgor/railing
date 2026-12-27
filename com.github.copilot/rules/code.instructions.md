@@ -207,8 +207,8 @@ On a hot path (a loop over items, a per-frame or per-packet handler), log at `de
 
 ## Tests
 
-- Write one test function for each function under test, and name it after that function. When a function has several, merge them into one
-- Name a test that covers a scenario across several functions after the scenario
+- When several tests check only one function, merge them into one test and name it after that function
+- Keep a test that checks shared state through several functions, such as the state of a class, separate. Name it after the scenario
 - Group the cases inside a test by meaning or by edge case, and name the behavior that each group checks
 - Test the success case and the failure cases
 - Expected values in tests come from literals or an independent implementation, never from the code under test. A test that recomputes the result with the same formula mirrors the implementation and cannot fail
