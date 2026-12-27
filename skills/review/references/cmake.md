@@ -48,36 +48,26 @@ is not in git. See the
 
 Question: with what and where do only you build?
 
-Owner: the end user. The file is in `.gitignore` and is never committed.
-
-It holds personal combinations that other developers do not need:
-
-- SDK paths on a personal machine, if you do not use environment variables.
-- Flag experiments that are not ready for the team.
-- Personal IDE configurations.
-- Options that the shared presets disable.
+This layer holds what other developers do not need: personal SDK paths,
+flag experiments, IDE configurations, and options that the shared presets
+disable. The user owns the file. It is in `.gitignore` and is never
+committed.
 
 A user preset can inherit from a preset of `CMakePresets.json`. A shared
 preset must not depend on a personal one.
 
 **Rule:** put what the team or CI needs into `CMakePresets.json`. Put what
-only you need into `CMakeUserPresets.json`. If a personal path gets into a
-shared preset, a new developer cannot configure the project without an edit
-to a file that git tracks. See the
-[CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
+only you need into `CMakeUserPresets.json`.
 
 ### Toolchain file (`*.cmake`, through `CMAKE_TOOLCHAIN_FILE`)
 
 Question: where is the toolchain, and how does it work?
 
-Owner: the SDK vendor or the package manager, rarely the project itself.
-For details, see the section "Toolchain files: where they live".
-
-A toolchain file describes a specific toolchain, mostly for
-cross-compilation: the target triple, the sysroot, the paths to the
-compilers, `CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. A
-third party usually provides it, such as the Android NDK, an iOS
-toolchain, or another vendor of a cross-compilation SDK.
+This layer describes one toolchain, mostly for cross-compilation: the
+target triple, the sysroot, the paths to the compilers,
+`CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. The SDK vendor
+or the package manager owns the file, rarely the project itself. For
+details, see the section "Toolchain files: where they live".
 
 ### CMake modules (`cmake/*.cmake`, through `include()`)
 
@@ -91,22 +81,18 @@ The project developer owns the files, and they are in git.
 
 Question: where are things installed on the user's machine?
 
-Owner: the end user, on their machine or in CI. The project documents the
-required variables, such as in the README, but does not set their values.
-
-Use environment variables as the last resort, for values that have no place
-in the repository files. An example is an SDK path that depends on the
-machine of the user, such as `ANDROID_NDK` or a custom SDK root.
+Use an environment variable as the last resort, for a value that has no
+place in the repository files, such as an SDK path (`ANDROID_NDK`). The
+user or CI sets the value. The project only documents the variable, such as
+in the README.
 
 ### Dependency manager (Conan profiles)
 
 Question: which dependencies does the project have, and how are they built?
 
-Owner: the project developer for the dependency manifest
-(`conanfile.py` or `conanfile.txt`, in git). The end user for the build
-profile (`~/.conan2/profiles/*`) on their machine or in CI.
-
-The dependency manager describes the dependencies and how to build them.
+The manifest (`conanfile.py` or `conanfile.txt`) lists the dependencies.
+The project developer owns it, and it is in git. The build profile
+(`~/.conan2/profiles/*`) says how to build them. The user or CI owns it.
 The profile for the dependencies usually differs from the profile for your
 code.
 
