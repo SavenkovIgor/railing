@@ -199,88 +199,93 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### chromium standards
 
-- When: full; the user asks for a standards check; C++ files that include Chromium headers:
-  `base/`, `content/`, `chrome/`, `components/`
+- Mode: manual
+- Pattern: `**/*.{cpp,hpp,cppm,ipp,h,cc}`
+- Condition: a matched file includes headers from `base/`, `content/`, `chrome/`, or `components/`
 - Runner: Inspector
 - Check: [chromium.md](references/chromium.md)
 
 ### python standards
 
-- When: full; the user asks for a standards check; any `*.py` file
+- Mode: manual
+- Pattern: `**/*.py`
 - Runner: Inspector
 - Check: [python.md](references/python.md)
 
 ### cmake standards
 
-- When: full; the user asks for a standards check; `CMakeLists.txt`, `*.cmake` files; build
-  configuration and dependency management
+- Mode: manual
+- Pattern: `**/CMakeLists.txt`, `**/*.cmake`
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
 ### cicd standards
 
-- When: full; the user asks for a standards check; `.github/workflows/`, `.gitlab-ci.yml`,
-  pipeline configs, build scripts, lock files
+- Mode: manual
+- Pattern: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `.circleci/config.yml`,
+  `**/azure-pipelines*.{yml,yaml}`, `**/Jenkinsfile*`
 - Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
 
 ### devops standards
 
-- When: full; the user asks for a standards check; `*.tf`, `ansible*.yml`, provisioning and
-  configuration management files
+- Mode: manual
+- Pattern: `**/*.tf`, `**/ansible*.{yml,yaml}`
 - Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker standards
 
-- When: full; the user asks for a standards check; `Dockerfile*`, `*.dockerfile`,
-  `docker-compose*.yml`, `compose*.yml`
+- Mode: manual
+- Pattern: `**/Dockerfile*`, `**/*.dockerfile`, `**/{docker-compose,compose}*.{yml,yaml}`
 - Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### vscode-tasks standards
 
-- When: full; the user asks for a standards check; `.vscode/tasks.json`, `*.code-workspace`
-  files with a `tasks` section
+- Mode: manual
+- Pattern: `**/.vscode/tasks.json`, `**/*.code-workspace`
 - Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### agent standards
 
-- When: full; the user asks for a standards check; `*.agent.md` files
+- Mode: manual
+- Pattern: `**/*.agent.md`
 - Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### skill standards
 
-- When: full; the user asks for a standards check; `SKILL.md` files
+- Mode: manual
+- Pattern: `**/SKILL.md`
 - Runner: Inspector
 - Check: [skill.md](references/skill.md)
 
 ### instructions standards
 
-- When: full; the user asks for a standards check; `*.instructions.md` files
+- Mode: manual
+- Pattern: `**/*.instructions.md`
 - Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
 
 ### docs standards
 
-- When: full; the user asks for a standards check; documentation `*.md` files (README, guides,
-  wikis), except `notes/**/*.md`
+- Mode: manual
+- Pattern: `**/*.md`, except `notes/**/*.md` and
+  `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
 - Runner: Inspector
 - Check: [docs.md](references/docs.md)
 
 ### system-design standards
 
-- When: full; the user asks for a standards check; design specs and proposals for a new system
-  or a change to a system
+- Mode: manual
 - Runner: Inspector
 - Check: [system-design.md](references/system-design.md)
 
 ### engineering standards
 
-- When: full; the user asks for a standards check; published standards (RFC, OWASP, ISO, style
-  guides) apply to the target
+- Mode: manual
 - Runner: Inspector
 - Check: [engineering-standards.md](references/engineering-standards.md)
 
