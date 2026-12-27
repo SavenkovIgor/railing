@@ -276,7 +276,7 @@ void wait(chr::milliseconds timeout);
 
 ### Namespaces
 
-- Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place.
+- Put all internal helpers of a `.cpp` file into one anonymous namespace at the top, after the includes, so the reader finds them in one place. When a file has several, merge them into that one. Agents tend to add a new one next to each test.
 - Enable the clang-tidy check `modernize-concat-nested-namespaces`. If the build lacks it, propose adding it in your answer.
 - In a test `.cpp` file, shorten a repeated namespace qualifier longer than 10 characters, `::` included, with `using namespace`. Put the directive at file scope. When the change adds a function to an existing file, put it inside that function.
 
