@@ -102,6 +102,12 @@ Each check is one subsection with three items:
 - Runner: Inspector
 - Check: [design.md](references/design.md)
 
+### Architecture
+
+- When: quick, full; a changed file of code
+- Runner: Inspector
+- Check: [architecture.md](references/architecture.md)
+
 ### naming instructions
 
 - When: full; the `applyTo` of its file matches a changed file
