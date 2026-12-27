@@ -6,11 +6,13 @@ does not turn into copy-paste when you add a new compiler or platform.
 
 ## Config layers
 
-A CMake project has several config layers. Each layer has its own
-responsibility. When layers mix responsibilities, the build system becomes
-hard to read and to maintain.
+Each config layer answers one question. Before you add a setting, find the
+layer whose question it answers. When layers mix responsibilities, the
+build system becomes hard to read and to maintain.
 
 ### CMakeLists.txt - project description
+
+Question: what does the project build, and by what rules?
 
 Owner: the project developer. The file is in git, and changes go through
 pull requests.
@@ -28,6 +30,8 @@ other path comes from a cache variable that a preset sets. Exception:
 toolchain files and generated files.
 
 ### CMakePresets.json - shared invocation recipes
+
+Question: with what and where does everyone build?
 
 Owner: the project developer. The file is in git, and changes go through
 pull requests.
@@ -47,6 +51,8 @@ is not in git. See the
 [CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
 
 ### CMakeUserPresets.json - personal local overrides
+
+Question: with what and where do only you build?
 
 Owner: the end user. The file is in `.gitignore` and is never committed.
 
@@ -68,6 +74,8 @@ to a file that git tracks. See the
 
 ### Toolchain file (`*.cmake`, through `CMAKE_TOOLCHAIN_FILE`)
 
+Question: where is the toolchain, and how does it work?
+
 Owner: the SDK vendor or the package manager, rarely the project itself.
 For details, see the section "Toolchain files: where they live".
 
@@ -79,6 +87,8 @@ toolchain, or another vendor of a cross-compilation SDK.
 
 ### CMake modules (`cmake/*.cmake`, through `include()`)
 
+Question: which logic is conditional or reused?
+
 Owner: the project developer. The files are in git.
 
 Modules hold custom functions, config fragments, and custom find-modules.
@@ -86,6 +96,8 @@ Conditional logic goes here, such as "configure warnings for the current
 compiler", and so do utility macros and other reusable pieces.
 
 ### Environment variables
+
+Question: where are things installed on the user's machine?
 
 Owner: the end user, on their machine or in CI. The project documents the
 required variables, such as in the README, but does not set their values.
@@ -96,6 +108,8 @@ machine of the user, such as `ANDROID_NDK` or a custom SDK root.
 
 ### Dependency manager (Conan profiles)
 
+Question: which dependencies does the project have, and how are they built?
+
 Owner: the project developer for the dependency manifest
 (`conanfile.py` or `conanfile.txt`, in git). The end user for the build
 profile (`~/.conan2/profiles/*`) on their machine or in CI.
@@ -103,18 +117,6 @@ profile (`~/.conan2/profiles/*`) on their machine or in CI.
 The dependency manager describes the dependencies and how to build them.
 The profile for the dependencies usually differs from the profile for your
 code.
-
-## Rule of thumb: what goes where
-
-| Question                                          | Where                    |
-| ------------------------------------------------- | ------------------------ |
-| What we build and by what rules                   | CMakeLists               |
-| With what and where we build (shared recipes)     | CMakePresets.json        |
-| With what and where we build (personal overrides) | CMakeUserPresets.json    |
-| Where the toolchain is and how it works           | Toolchain file           |
-| Reusable logic, conditional branches              | In-project CMake modules |
-| Where things are installed on the user's machine  | Environment vars         |
-| Which dependencies and how to build them          | Conan profile            |
 
 ## The key distinction: policy and plumbing
 
