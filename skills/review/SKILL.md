@@ -209,7 +209,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 - Mode: full
 - Pattern: `**/*.py`
-- Runner: Inspector
+- Runner: main agent
 - Check: [python.md](references/python.md)
 
 ### cmake standards
@@ -246,7 +246,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 - Mode: full
 - Pattern: `**/.vscode/tasks.json`, `**/*.code-workspace`
-- Runner: Inspector
+- Runner: main agent
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### agent standards
@@ -260,7 +260,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 - Mode: full
 - Pattern: `**/SKILL.md`
-- Runner: Inspector
+- Runner: main agent
 - Check: [skill.md](references/skill.md)
 
 ### instructions standards
