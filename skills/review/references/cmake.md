@@ -6,19 +6,18 @@ does not turn into copy-paste when you add a new compiler or platform.
 
 ## Config layers
 
-A CMake project has several config layers. Each layer has its own
-responsibility. When layers mix responsibilities, the build system becomes
-hard to read and to maintain.
+Each config layer answers one question. Before you add a setting, find the
+layer whose question it answers. When layers mix responsibilities, the
+build system becomes hard to read and to maintain.
 
 ### CMakeLists.txt - project description
 
-Owner: the project developer. The file is in git, and changes go through
-pull requests.
+Question: what does the project build, and by what rules?
 
-This layer describes the project: its targets, its C++ standard, its
-policies (warnings, optimizations, and sanitizers as an option), and its
-internal dependencies. Its code must work the same for anyone who clones the
-repository.
+This layer holds the targets, the C++ standard, the policies (warnings,
+optimizations, and sanitizers as an option), and the internal
+dependencies. The project developer owns the file, and it is in git. Its
+code must work the same for anyone who clones the repository.
 
 Do not write an absolute path in `CMakeLists.txt` or in the CMake modules
 of the project, not even a system path such as `/usr/include` or
@@ -29,14 +28,13 @@ toolchain files and generated files.
 
 ### CMakePresets.json - shared invocation recipes
 
-Owner: the project developer. The file is in git, and changes go through
-pull requests.
+Question: with what and where does everyone build?
 
-This layer holds composable recipes that apply to everyone: hidden
-building-block presets (`clang-compiler`, `release-build`), named
-compositions for standard build variants, and CI presets. A preset says
-*how* to run the build: the compiler, the generator, the build type, and
-the place of the dependencies on a specific system.
+This layer holds the recipes that the team and CI share: the compiler,
+the generator, the build type, and the place of the dependencies on a
+specific system. Compose the presets for standard build variants and for
+CI from hidden building blocks (`clang-compiler`, `release-build`). The
+project developer owns the file, and it is in git.
 
 Never write a hard-coded personal path or a machine-specific value in this
 file: it works only for its author. Take the path from an environment
@@ -48,73 +46,55 @@ is not in git. See the
 
 ### CMakeUserPresets.json - personal local overrides
 
-Owner: the end user. The file is in `.gitignore` and is never committed.
+Question: with what and where do only you build?
 
-It holds personal combinations that other developers do not need:
-
-- SDK paths on a personal machine, if you do not use environment variables.
-- Flag experiments that are not ready for the team.
-- Personal IDE configurations.
-- Options that the shared presets disable.
+This layer holds what other developers do not need: personal SDK paths,
+flag experiments, IDE configurations, and options that the shared presets
+disable. The user owns the file. It is in `.gitignore` and is never
+committed.
 
 A user preset can inherit from a preset of `CMakePresets.json`. A shared
 preset must not depend on a personal one.
 
 **Rule:** put what the team or CI needs into `CMakePresets.json`. Put what
-only you need into `CMakeUserPresets.json`. If a personal path gets into a
-shared preset, a new developer cannot configure the project without an edit
-to a file that git tracks. See the
-[CMake Presets reference](https://cmake.org/cmake/help/latest/manual/cmake-presets.7.html).
+only you need into `CMakeUserPresets.json`.
 
 ### Toolchain file (`*.cmake`, through `CMAKE_TOOLCHAIN_FILE`)
 
-Owner: the SDK vendor or the package manager, rarely the project itself.
-For details, see the section "Toolchain files: where they live".
+Question: where is the toolchain, and how does it work?
 
-A toolchain file describes a specific toolchain, mostly for
-cross-compilation: the target triple, the sysroot, the paths to the
-compilers, `CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. A
-third party usually provides it, such as the Android NDK, an iOS
-toolchain, or another vendor of a cross-compilation SDK.
+This layer describes one toolchain, mostly for cross-compilation: the
+target triple, the sysroot, the paths to the compilers,
+`CMAKE_FIND_ROOT_PATH`, and the behavior of `find_package`. The SDK vendor
+or the package manager owns the file, rarely the project itself. For
+details, see the section "Toolchain files: where they live".
 
 ### CMake modules (`cmake/*.cmake`, through `include()`)
 
-Owner: the project developer. The files are in git.
+Question: which logic is conditional or reused?
 
-Modules hold custom functions, config fragments, and custom find-modules.
-Conditional logic goes here, such as "configure warnings for the current
-compiler", and so do utility macros and other reusable pieces.
+This layer holds functions, macros, config fragments, find-modules, and
+conditional logic, such as "configure warnings for the current compiler".
+The project developer owns the files, and they are in git.
 
 ### Environment variables
 
-Owner: the end user, on their machine or in CI. The project documents the
-required variables, such as in the README, but does not set their values.
+Question: where are things installed on the user's machine?
 
-Use environment variables as the last resort, for values that have no place
-in the repository files. An example is an SDK path that depends on the
-machine of the user, such as `ANDROID_NDK` or a custom SDK root.
+Use an environment variable as the last resort, for a value that has no
+place in the repository files, such as an SDK path (`ANDROID_NDK`). The
+user or CI sets the value. The project only documents the variable, such as
+in the README.
 
 ### Dependency manager (Conan profiles)
 
-Owner: the project developer for the dependency manifest
-(`conanfile.py` or `conanfile.txt`, in git). The end user for the build
-profile (`~/.conan2/profiles/*`) on their machine or in CI.
+Question: which dependencies does the project have, and how are they built?
 
-The dependency manager describes the dependencies and how to build them.
+The manifest (`conanfile.py` or `conanfile.txt`) lists the dependencies.
+The project developer owns it, and it is in git. The build profile
+(`~/.conan2/profiles/*`) says how to build them. The user or CI owns it.
 The profile for the dependencies usually differs from the profile for your
 code.
-
-## Rule of thumb: what goes where
-
-| Question                                          | Where                    |
-| ------------------------------------------------- | ------------------------ |
-| What we build and by what rules                   | CMakeLists               |
-| With what and where we build (shared recipes)     | CMakePresets.json        |
-| With what and where we build (personal overrides) | CMakeUserPresets.json    |
-| Where the toolchain is and how it works           | Toolchain file           |
-| Reusable logic, conditional branches              | In-project CMake modules |
-| Where things are installed on the user's machine  | Environment vars         |
-| Which dependencies and how to build them          | Conan profile            |
 
 ## The key distinction: policy and plumbing
 
