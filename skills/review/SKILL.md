@@ -39,7 +39,7 @@ unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each check of [Checks](#checks) whose `Mode`, `Pattern`, and `Condition` all hold, and each
+3. Run each check of [Checks](#checks) whose `Mode`, `ApplyTo`, and `Condition` all hold, and each
    check that the user names
    - For each check whose `Runner` names an agent, start that agent by name, all in one round
      of parallel calls. Give each agent the target, the intent, its check, the
@@ -68,11 +68,10 @@ Each check is one subsection with these items:
 
 - `Mode`: `quick`, `full`, or both: the modes of the run in which the check runs by itself.
   `manual`: the check runs only when the user names it or its topic. A check that the user names
-  runs in any mode, whatever its `Pattern` and `Condition` say. A general request, such as a check
-  against best practices, names every standards check that has a matching `Pattern`
-- `Pattern`: the globs of the check. One of them must match a changed file, or the file under
-  review. `applyTo` stands for the `applyTo` of the instruction file in `Check`. A check without
-  `Pattern` fits every target
+  runs in any mode, whatever its `ApplyTo` and `Condition` say. A general request, such as a check
+  against best practices, names every standards check that has a matching `ApplyTo`
+- `ApplyTo`: the globs of the check, as in an instruction file. One of them must match a changed
+  file, or the file under review. A check without `ApplyTo` fits every target
 - `Condition`: any other condition that must hold. Most checks have none
 - `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
   check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
@@ -110,56 +109,56 @@ Each check is one subsection with these items:
 ### Architecture
 
 - Mode: quick, full
-- Pattern: `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts,cs}`
+- ApplyTo: `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts,cs}`
 - Runner: Inspector
 - Check: [architecture.md](references/architecture.md)
 
 ### naming instructions
 
 - Mode: full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md)
 
 ### markdown instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
 
 ### prose instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
 
 ### harness instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
 
 ### code instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code.instructions.md](/com.github.copilot/rules/code.instructions.md)
 
 ### code-cpp instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md)
 
 ### code-py instructions
 
 - Mode: quick, full
-- Pattern: `applyTo`
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
 
@@ -206,14 +205,14 @@ not run, skip it in silence and do not list it under `Not checked`.
 ### python standards
 
 - Mode: full
-- Pattern: `**/*.py`
+- ApplyTo: `**/*.py`
 - Runner: main agent
 - Check: [python.md](references/python.md)
 
 ### cmake standards
 
 - Mode: full
-- Pattern: `**/CMakeLists.txt`, `**/*.cmake`, `**/CMakePresets.json`,
+- ApplyTo: `**/CMakeLists.txt`, `**/*.cmake`, `**/CMakePresets.json`,
   `**/CMakeUserPresets.json`
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
@@ -221,7 +220,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 ### cicd standards
 
 - Mode: full
-- Pattern: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `.circleci/config.yml`,
+- ApplyTo: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `.circleci/config.yml`,
   `**/azure-pipelines*.{yml,yaml}`, `**/Jenkinsfile*`
 - Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
@@ -229,49 +228,49 @@ not run, skip it in silence and do not list it under `Not checked`.
 ### devops standards
 
 - Mode: full
-- Pattern: `**/*.tf`, `**/ansible*.{yml,yaml}`
+- ApplyTo: `**/*.tf`, `**/ansible*.{yml,yaml}`
 - Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker standards
 
 - Mode: full
-- Pattern: `**/Dockerfile*`, `**/*.dockerfile`, `**/{docker-compose,compose}*.{yml,yaml}`
+- ApplyTo: `**/Dockerfile*`, `**/*.dockerfile`, `**/{docker-compose,compose}*.{yml,yaml}`
 - Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### vscode-tasks standards
 
 - Mode: full
-- Pattern: `**/.vscode/tasks.json`, `**/*.code-workspace`
+- ApplyTo: `**/.vscode/tasks.json`, `**/*.code-workspace`
 - Runner: main agent
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### agent standards
 
 - Mode: full
-- Pattern: `**/*.agent.md`
+- ApplyTo: `**/*.agent.md`
 - Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### skill standards
 
 - Mode: full
-- Pattern: `**/SKILL.md`
+- ApplyTo: `**/SKILL.md`
 - Runner: main agent
 - Check: [skill.md](references/skill.md)
 
 ### instructions standards
 
 - Mode: full
-- Pattern: `**/*.instructions.md`
+- ApplyTo: `**/*.instructions.md`
 - Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
 
 ### docs standards
 
 - Mode: manual
-- Pattern: `**/*.md`, except `notes/**/*.md` and
+- ApplyTo: `**/*.md`, except `notes/**/*.md` and
   `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
 - Runner: Inspector
 - Check: [docs.md](references/docs.md)
