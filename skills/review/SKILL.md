@@ -220,8 +220,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 ### cicd standards
 
 - Mode: full
-- ApplyTo: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `.circleci/config.yml`,
-  `**/azure-pipelines*.{yml,yaml}`, `**/Jenkinsfile*`
+- ApplyTo: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `**/Jenkinsfile*`
 - Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
 
