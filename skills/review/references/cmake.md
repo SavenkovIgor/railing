@@ -14,13 +14,10 @@ build system becomes hard to read and to maintain.
 
 Question: what does the project build, and by what rules?
 
-Owner: the project developer. The file is in git, and changes go through
-pull requests.
-
-This layer describes the project: its targets, its C++ standard, its
-policies (warnings, optimizations, and sanitizers as an option), and its
-internal dependencies. Its code must work the same for anyone who clones the
-repository.
+This layer holds the targets, the C++ standard, the policies (warnings,
+optimizations, and sanitizers as an option), and the internal
+dependencies. The project developer owns the file, and it is in git. Its
+code must work the same for anyone who clones the repository.
 
 Do not write an absolute path in `CMakeLists.txt` or in the CMake modules
 of the project, not even a system path such as `/usr/include` or
@@ -33,14 +30,11 @@ toolchain files and generated files.
 
 Question: with what and where does everyone build?
 
-Owner: the project developer. The file is in git, and changes go through
-pull requests.
-
-This layer holds composable recipes that apply to everyone: hidden
-building-block presets (`clang-compiler`, `release-build`), named
-compositions for standard build variants, and CI presets. A preset says
-*how* to run the build: the compiler, the generator, the build type, and
-the place of the dependencies on a specific system.
+This layer holds the recipes that the team and CI share: the compiler,
+the generator, the build type, and the place of the dependencies on a
+specific system. Compose the presets for standard build variants and for
+CI from hidden building blocks (`clang-compiler`, `release-build`). The
+project developer owns the file, and it is in git.
 
 Never write a hard-coded personal path or a machine-specific value in this
 file: it works only for its author. Take the path from an environment
@@ -89,11 +83,9 @@ toolchain, or another vendor of a cross-compilation SDK.
 
 Question: which logic is conditional or reused?
 
-Owner: the project developer. The files are in git.
-
-Modules hold custom functions, config fragments, and custom find-modules.
-Conditional logic goes here, such as "configure warnings for the current
-compiler", and so do utility macros and other reusable pieces.
+This layer holds functions, macros, config fragments, find-modules, and
+conditional logic, such as "configure warnings for the current compiler".
+The project developer owns the files, and they are in git.
 
 ### Environment variables
 
