@@ -199,9 +199,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### chromium standards
 
-- Mode: full
-- Pattern: `**/*.{cpp,hpp,cppm,ipp,h,cc}`
-- Condition: a matched file includes headers from `base/`, `content/`, `chrome/`, or `components/`
+- Mode: manual
 - Runner: Inspector
 - Check: [chromium.md](references/chromium.md)
 
