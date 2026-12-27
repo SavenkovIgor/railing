@@ -199,7 +199,7 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### chromium standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/*.{cpp,hpp,cppm,ipp,h,cc}`
 - Condition: a matched file includes headers from `base/`, `content/`, `chrome/`, or `components/`
 - Runner: Inspector
@@ -207,21 +207,22 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### python standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/*.py`
 - Runner: Inspector
 - Check: [python.md](references/python.md)
 
 ### cmake standards
 
-- Mode: manual
-- Pattern: `**/CMakeLists.txt`, `**/*.cmake`
+- Mode: full
+- Pattern: `**/CMakeLists.txt`, `**/*.cmake`, `**/CMakePresets.json`,
+  `**/CMakeUserPresets.json`
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
 ### cicd standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `.circleci/config.yml`,
   `**/azure-pipelines*.{yml,yaml}`, `**/Jenkinsfile*`
 - Runner: Inspector
@@ -229,42 +230,42 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### devops standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/*.tf`, `**/ansible*.{yml,yaml}`
 - Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/Dockerfile*`, `**/*.dockerfile`, `**/{docker-compose,compose}*.{yml,yaml}`
 - Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### vscode-tasks standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/.vscode/tasks.json`, `**/*.code-workspace`
 - Runner: Inspector
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### agent standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/*.agent.md`
 - Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### skill standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/SKILL.md`
 - Runner: Inspector
 - Check: [skill.md](references/skill.md)
 
 ### instructions standards
 
-- Mode: manual
+- Mode: full
 - Pattern: `**/*.instructions.md`
 - Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
