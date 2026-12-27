@@ -16,9 +16,6 @@ Check these criteria on every changed file of code, whether a rule file matches 
 - A name states what the entity holds or does, in the fewest words that stay clear.
   Filler words such as `data`, `info`, `manager`, or `helper` fail
 - One concept has one name within its class, namespace, or module
-- A test can create a new component without the setup of components that it does not use
-- A module exposes only what its callers use, and keeps its helpers private
-- The files of one component change together, and one package holds only related components
 - A common operation has its own short method, such as `setTheme("dark")`, instead of a generic
   call with section and key strings
 
