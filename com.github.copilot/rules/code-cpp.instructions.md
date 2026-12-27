@@ -307,6 +307,26 @@ rng::sort(names);
 std::this_thread::sleep_for(100ms);
 ```
 
+### Groups of cases in a test
+
+Put each group of cases into its own `{}` block. Start the block with a one-line comment that says what it checks. The block limits the scope, so the next block can reuse the variable names.
+
+```cpp
+TEST(RangeTest, parseRange) {
+    { // Ignores spaces around the bounds
+        const auto text = " 10 - 20 ";
+        const Range expected{.begin = 10, .end = 20};
+        EXPECT_EQ(parseRange(text), expected);
+    }
+
+    { // Accepts equal bounds
+        const auto text = "10-10";
+        const Range expected{.begin = 10, .end = 10};
+        EXPECT_EQ(parseRange(text), expected);
+    }
+}
+```
+
 ### Assertions in tests
 
 Examples of assertions that fit on one line only after the inputs or the expected value move into local variables:
