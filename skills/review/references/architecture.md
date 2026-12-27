@@ -9,3 +9,4 @@ Check these criteria on every changed file of code:
 - A test can create a new component without the setup of components that it does not use
 - A module exposes only what its callers use, and keeps its helpers private
 - The files of one component change together, and one package holds only related components
+- A dependency between layers follows the direction that the project already uses
