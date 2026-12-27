@@ -110,7 +110,7 @@ Each check is one subsection with these items:
 ### Architecture
 
 - Mode: quick, full
-- Condition: a changed file of code
+- Pattern: `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts,cs}`
 - Runner: Inspector
 - Check: [architecture.md](references/architecture.md)
 
