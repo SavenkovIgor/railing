@@ -311,6 +311,8 @@ std::this_thread::sleep_for(100ms);
 
 Put each group of cases into its own `{}` block. Start the block with a one-line comment that says what it checks. The block limits the scope, so the next block can reuse the variable names.
 
+Create the objects that a group changes inside its block, so that no group depends on the one before it. Use `EXPECT_*` by default. A failed `ASSERT_*` ends the whole test function and skips the later blocks, so use it only when the rest of its block cannot run after the failure, such as a check before a dereference.
+
 ```cpp
 TEST(RangeTest, parseRange) {
     { // Ignores spaces around the bounds
@@ -345,12 +347,12 @@ EXPECT_EQ(parseRange(paddedRange, lenient), expected);
 
 ```cpp
 // BAD
-ASSERT_TRUE(rng::all_of(order.items(),
+EXPECT_TRUE(rng::all_of(order.items(),
                         [](const Item& item) { return item.price() > 0; }));
 
 // GOOD
 const auto hasPrice = [](const Item& item) { return item.price() > 0; };
-ASSERT_TRUE(rng::all_of(order.items(), hasPrice));
+EXPECT_TRUE(rng::all_of(order.items(), hasPrice));
 ```
 
 ### Unused values
