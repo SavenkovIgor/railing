@@ -39,7 +39,8 @@ unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each check of [Checks](#checks) whose `When` item holds
+3. Run each check of [Checks](#checks) whose `Mode`, `Pattern`, and `Condition` all hold, and each
+   check that the user names
    - For each check whose `Runner` names an agent, start that agent by name, all in one round
      of parallel calls. Give each agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
@@ -63,12 +64,16 @@ unchanged.
 
 ## Checks
 
-Each check is one subsection with three items:
+Each check is one subsection with these items:
 
-- `When`: the conditions under which the check runs. List the modes, then any other condition:
-  the target kind, the changed file types, or an explicit request of the user. A condition the
-  item does not name holds for every target. A mode that needs its own settings gets a nested
-  item under `When`
+- `Mode`: `quick`, `full`, or both: the modes of the run in which the check runs by itself.
+  `manual`: the check runs only when the user names it or its topic. A check that the user names
+  runs in any mode, whatever its `Pattern` and `Condition` say. A general request, such as a check
+  against best practices, names every standards check that has a matching `Pattern`
+- `Pattern`: the globs of the check. One of them must match a changed file, or the file under
+  review. `applyTo` stands for the `applyTo` of the instruction file in `Check`. A check without
+  `Pattern` fits every target
+- `Condition`: any other condition that must hold. Most checks have none
 - `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
   check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
