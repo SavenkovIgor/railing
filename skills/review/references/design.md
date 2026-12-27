@@ -1,11 +1,6 @@
 # Design
 
-Read the changed code with the code around it. Check names, API design, and code structure
-against the references of the standards checks of `review` whose `When` glob matches the changed
-files, each as a whole. Skip a dependency file of such a reference when it is an instruction file:
-an instruction-file check of `review` owns it.
-
-Check these criteria on every changed file of code, whether a rule file matches or not:
+Read the changed code with the code around it. Check these criteria on every changed file of code:
 
 - A reader can tell what a function does from its name, signature, and body, without a
   comment and without a read of its callees
@@ -19,4 +14,4 @@ Check these criteria on every changed file of code, whether a rule file matches 
 - A common operation has its own short method, such as `setTheme("dark")`, instead of a generic
   call with section and key strings
 
-If no reference matches and the change has no code, list Design under `Not checked`.
+If the change has no code, list Design under `Not checked`.

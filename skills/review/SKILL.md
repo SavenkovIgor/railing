@@ -39,7 +39,8 @@ unchanged.
    - For a file, the intent is the user's request
    - If none exists, ask one question. Do not guess the intent
    - In quick mode, do not ask. Write `Intent: not given`
-3. Run each check of [Checks](#checks) whose `When` item holds
+3. Run each check of [Checks](#checks) whose `Mode`, `ApplyTo`, and `Condition` all hold, and each
+   check that the user names
    - For each check whose `Runner` names an agent, start that agent by name, all in one round
      of parallel calls. Give each agent the target, the intent, its check, the
      [Findings](#findings) rules, and the [Output Format](#output-format), and tell it to report
@@ -63,12 +64,15 @@ unchanged.
 
 ## Checks
 
-Each check is one subsection with three items:
+Each check is one subsection with these items:
 
-- `When`: the conditions under which the check runs. List the modes, then any other condition:
-  the target kind, the changed file types, or an explicit request of the user. A condition the
-  item does not name holds for every target. A mode that needs its own settings gets a nested
-  item under `When`
+- `Mode`: `quick`, `full`, or both: the modes of the run in which the check runs by itself.
+  `manual`: the check runs only when the user names it or its topic. A check that the user names
+  runs in any mode, whatever its `ApplyTo` and `Condition` say. A general request, such as a check
+  against best practices, names every standards check that has a matching `ApplyTo`
+- `ApplyTo`: the globs of the check, as in an instruction file. One of them must match a changed
+  file, or the file under review. A check without `ApplyTo` fits every target
+- `Condition`: any other condition that must hold. Most checks have none
 - `Runner`: who runs the check: the main agent, or the agent whose `tools:` give the access the
   check needs. `Inspector` reads only, `Verifier` can also run the build and the tests, and
   `Gilfoyle` reviews in its own voice. At most one check has `Runner: Verifier`, so that no two
@@ -80,103 +84,112 @@ Each check is one subsection with three items:
 
 ### Scope
 
-- When: full
+- Mode: full
 - Runner: main agent
 - Check: [scope.md](references/scope.md)
 
 ### Correctness and tests
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Verifier
 - Check: [correctness-and-tests.md](references/correctness-and-tests.md)
 
 ### Security and safety
 
-- When: full
+- Mode: full
 - Runner: Inspector
 - Check: [security-and-safety.md](references/security-and-safety.md)
 
 ### Design
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Inspector
 - Check: [design.md](references/design.md)
 
 ### Architecture
 
-- When: quick, full; a changed file of code
+- Mode: quick, full
+- ApplyTo: `**/*.{h,hpp,cc,cpp,cppm,ipp,py,js,ts,cs}`
 - Runner: Inspector
 - Check: [architecture.md](references/architecture.md)
 
 ### naming instructions
 
-- When: full; the `applyTo` of its file matches a changed file
+- Mode: full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [naming.instructions.md](/com.github.copilot/rules/naming.instructions.md)
 
 ### markdown instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [markdown.instructions.md](/com.github.copilot/rules/markdown.instructions.md)
 
 ### prose instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [prose.instructions.md](/com.github.copilot/rules/prose.instructions.md)
 
 ### harness instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [harness.instructions.md](/com.github.copilot/rules/harness.instructions.md)
 
 ### code instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code.instructions.md](/com.github.copilot/rules/code.instructions.md)
 
 ### code-cpp instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code-cpp.instructions.md](/com.github.copilot/rules/code-cpp.instructions.md)
 
 ### code-py instructions
 
-- When: quick, full; the `applyTo` of its file matches a changed file
+- Mode: quick, full
+- ApplyTo: the `applyTo` of the file in `Check`
 - Runner: Inspector
 - Check: [code-py.instructions.md](/com.github.copilot/rules/code-py.instructions.md)
 
 ### Project and user instructions
 
-- When: quick, full
+- Mode: quick, full
 - Runner: Inspector, one per instruction file
 - Check: [project-instructions.md](references/project-instructions.md)
 
 ### API completeness
 
-- When: full
+- Mode: full
 - Runner: Inspector
 - Check: [api-completeness.md](references/api-completeness.md)
 
 ### Tools
 
-- When: quick, full
+- Mode: quick, full
 - Runner: main agent
 - Check: [tools.md](references/tools.md)
 
 ### Local review skills
 
-- When: full
+- Mode: full
 - Runner: Inspector, one per skill
 - Check: [local-review-skills.md](references/local-review-skills.md)
 
 ### Gilfoyle
 
-- When: quick, full; the last character of `git rev-parse HEAD` is `0`-`4`
+- Mode: quick, full
+- Condition: the last character of `git rev-parse HEAD` is `0`-`4`
 - Runner: Gilfoyle
 - Check: [gilfoyle.md](references/gilfoyle.md)
 
@@ -185,88 +198,91 @@ not run, skip it in silence and do not list it under `Not checked`.
 
 ### chromium standards
 
-- When: full; the user asks for a standards check; C++ files that include Chromium headers:
-  `base/`, `content/`, `chrome/`, `components/`
+- Mode: manual
 - Runner: Inspector
 - Check: [chromium.md](references/chromium.md)
 
 ### python standards
 
-- When: full; the user asks for a standards check; any `*.py` file
-- Runner: Inspector
+- Mode: full
+- ApplyTo: `**/*.py`
+- Runner: main agent
 - Check: [python.md](references/python.md)
 
 ### cmake standards
 
-- When: full; the user asks for a standards check; `CMakeLists.txt`, `*.cmake` files; build
-  configuration and dependency management
+- Mode: full
+- ApplyTo: `**/CMakeLists.txt`, `**/*.cmake`, `**/CMakePresets.json`,
+  `**/CMakeUserPresets.json`
 - Runner: Inspector
 - Check: [cmake.md](references/cmake.md)
 
 ### cicd standards
 
-- When: full; the user asks for a standards check; `.github/workflows/`, `.gitlab-ci.yml`,
-  pipeline configs, build scripts, lock files
+- Mode: full
+- ApplyTo: `.github/workflows/*.{yml,yaml}`, `.gitlab-ci.yml`, `**/Jenkinsfile*`
 - Runner: Inspector
 - Check: [cicd.md](references/cicd.md)
 
 ### devops standards
 
-- When: full; the user asks for a standards check; `*.tf`, `ansible*.yml`, provisioning and
-  configuration management files
+- Mode: full
+- ApplyTo: `**/*.tf`, `**/ansible*.{yml,yaml}`
 - Runner: Inspector
 - Check: [devops.md](references/devops.md)
 
 ### docker standards
 
-- When: full; the user asks for a standards check; `Dockerfile*`, `*.dockerfile`,
-  `docker-compose*.yml`, `compose*.yml`
+- Mode: full
+- ApplyTo: `**/Dockerfile*`, `**/*.dockerfile`, `**/{docker-compose,compose}*.{yml,yaml}`
 - Runner: Inspector
 - Check: [docker.md](references/docker.md)
 
 ### vscode-tasks standards
 
-- When: full; the user asks for a standards check; `.vscode/tasks.json`, `*.code-workspace`
-  files with a `tasks` section
-- Runner: Inspector
+- Mode: full
+- ApplyTo: `**/.vscode/tasks.json`, `**/*.code-workspace`
+- Runner: main agent
 - Check: [vscode-tasks.md](references/vscode-tasks.md)
 
 ### agent standards
 
-- When: full; the user asks for a standards check; `*.agent.md` files
+- Mode: full
+- ApplyTo: `**/*.agent.md`
 - Runner: Inspector
 - Check: [agent.md](references/agent.md)
 
 ### skill standards
 
-- When: full; the user asks for a standards check; `SKILL.md` files
-- Runner: Inspector
+- Mode: full
+- ApplyTo: `**/SKILL.md`
+- Runner: main agent
 - Check: [skill.md](references/skill.md)
 
 ### instructions standards
 
-- When: full; the user asks for a standards check; `*.instructions.md` files
+- Mode: full
+- ApplyTo: `**/*.instructions.md`
 - Runner: Inspector
 - Check: [instructions.md](references/instructions.md)
 
 ### docs standards
 
-- When: full; the user asks for a standards check; documentation `*.md` files (README, guides,
-  wikis), except `notes/**/*.md`
+- Mode: manual
+- ApplyTo: `**/*.md`, except `notes/**/*.md` and
+  `**/{AGENTS.md,SKILL.md,*.instructions.md,*.agent.md}`
 - Runner: Inspector
 - Check: [docs.md](references/docs.md)
 
 ### system-design standards
 
-- When: full; the user asks for a standards check; design specs and proposals for a new system
-  or a change to a system
+- Mode: manual
 - Runner: Inspector
 - Check: [system-design.md](references/system-design.md)
 
 ### engineering standards
 
-- When: full; the user asks for a standards check; published standards (RFC, OWASP, ISO, style
-  guides) apply to the target
+- Mode: manual
 - Runner: Inspector
 - Check: [engineering-standards.md](references/engineering-standards.md)
 
