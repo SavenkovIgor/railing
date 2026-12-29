@@ -52,6 +52,7 @@ To update the plugin, run this command in a Copilot chat:
 │       ├── notes.instructions.md                path, task ID, and language of agent-written notes in notes/
 │       └── plan.instructions.md                 how a plan in notes/ changes: in place, with no history
 └── skills/
+    ├── clang-format/                            add clang-format to a repository, format old code, choose and pin the version
     ├── comments/                                sort unanswered comments of a task, draft replies in the chat
     ├── compress/                                delete repeats and propose shorter wording in one markdown file
     ├── daily-work-digest/                       recall yesterday from the tracker, draft today's plan
