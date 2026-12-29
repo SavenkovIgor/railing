@@ -67,3 +67,36 @@ Use another source only for its reason:
   wants a target, let the target call the script
 - The pre-commit framework: use its `mirrors-clang-format` hook instead of the script only if the CI
   of the project already runs `pre-commit run --all-files`
+
+## Third-party code and submodules
+
+- Third-party code in the repository: do not format it. A formatted copy conflicts with each update
+  from upstream. List it in `.clang-format-ignore`
+- clangd does not read `.clang-format-ignore`. If developers format on save through clangd, also put
+  a `.clang-format` with `DisableFormat: true` into the third-party directory
+- Submodule: `git ls-files` does not enter it, so the script needs no exclusion
+- An editor does enter a submodule. If the submodule has no `.clang-format`, the editor finds the
+  one of the parent repository and formats foreign code. List a third-party submodule in the
+  ignore file of the parent
+- Your own submodule: integrate clang-format in its repository, with its own copy of the
+  files and the same version. It must also work when someone clones it alone
+
+## Editors
+
+An editor often has its own clang-format and updates it without notice. Then the CI check fails on
+code that the editor formatted. To avoid this:
+
+- C/C++ extension of VS Code: set `C_Cpp.clang_format_path` to the pinned binary
+- clangd: its formatter is built in, so install the same major version of clangd
+
+## Common failures
+
+- A `.h` file fails with `not support Objective-C`: clang-format guessed the language from the
+  content. Put `// clang-format Language: Cpp` at the top of the file, from version 20
+- A table or a macro block becomes unreadable: wrap it in `// clang-format off` and
+  `// clang-format on`. A reason goes after a colon: `// clang-format off: register map`. Any other
+  spelling has no effect and gives no warning
+- The second run changes the code again: some macros need two or three passes. Repeat the script
+  until the check passes, or wrap the macro
+- The code has the wrong style and no error appears: clang-format found no `.clang-format` and used
+  the LLVM style
