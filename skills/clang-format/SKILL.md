@@ -16,7 +16,10 @@ run the same script.
 ## Procedure
 
 1. Add the files of [Files](#files) in one commit, without formatting any code
-2. Run `tools/format.sh` until `tools/format.sh --check` passes, and commit the result
+2. Format the code
+   - If the code has a history worth keeping in `git blame`, or open branches, follow
+     [existing-code.md](references/existing-code.md)
+   - Otherwise run `tools/format.sh` until `tools/format.sh --check` passes, and commit the result
 3. Add `tools/format.sh --check` as an ordinary step of the CI. It needs `uv` and no full history,
    changes no file, and fails with a nonzero exit code if a file is not formatted
 
