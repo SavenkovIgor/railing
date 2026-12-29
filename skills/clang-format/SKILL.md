@@ -40,3 +40,30 @@ can fail on an older version, because an unknown key is an error.
 `.gitattributes` holds `* text=auto`, so that the repository stores LF on every platform, and
 `*.sh text eol=lf`, so that the script runs on Windows.
 Leave `LineEnding` unset: clang-format then keeps the line endings of each working copy.
+
+## Version
+
+For a new integration, take the latest stable release, not a release candidate. Then keep that exact
+version until there is a reason to change it, such as new C++ syntax that it formats badly. The
+output differs between major versions, so "always the latest" reformats the code at random times.
+
+- Update `version` in the script in its own commit together with the reformatted code, and add that
+  commit to `.git-blame-ignore-revs`
+
+## Source of the binary
+
+Take the PyPI package `clang-format`, which `uvx` downloads. It has binaries for Linux, macOS, and
+Windows on x86-64 and ARM, so one version number covers every platform. For an editor, install
+the same version: `uv tool install clang-format==23.1.8`.
+
+Use another source only for its reason:
+
+- Binary in the repository: avoid it. Each update adds several megabytes per platform to the history
+  forever, and nobody can review it in a diff. Offline, use an internal mirror of PyPI instead
+- Conan: Conan Center has no `clang-format` package, and its `llvm-core` does not contain the tool.
+  Your own recipe is custom code to maintain, so write one only if Conan is the only allowed source
+- Package of the operating system: its version depends on the distribution, so machines differ
+- `find_program` in a CMake target: it can find a different version on each machine. If the project
+  wants a target, let the target call the script
+- The pre-commit framework: use its `mirrors-clang-format` hook instead of the script only if the CI
+  of the project already runs `pre-commit run --all-files`
