@@ -147,8 +147,6 @@ the CMake modules:
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
-- Enable a compiler cache: `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
-  (see "Compiler cache: a preset setting").
 - Collect build timings: a query and a callback script that the CI wrapper
   or the developer writes (see "Build time: measure, then optimize").
 - Try another generator or a distributed build: a different `generator`
@@ -1035,8 +1033,8 @@ hurt caching.
 
 The rules above keep compile commands stable. A compiler cache turns that
 into reused results. Which cache to use, and whether to use one at all,
-depends on the machine and the CI, so it is plumbing: set it in a preset,
-not in `CMakeLists.txt`.
+depends on the machine and the CI, so it is plumbing: set it through
+`CMAKE_<LANG>_COMPILER_LAUNCHER` in a preset, not in `CMakeLists.txt`.
 
 ```json
 "cacheVariables": {
