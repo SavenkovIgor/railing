@@ -14,6 +14,10 @@ Find the current task in the issue tracker, read it and its linked documents, an
 a short summary with a time plan for the rest of the task. The skill changes nothing in the
 tracker or in the repository.
 
+## DependsOn
+
+- [tools.instructions.md](/com.github.copilot/rules/tools.instructions.md)
+
 ## Procedure
 
 1. Find the task ID
@@ -27,7 +31,14 @@ tracker or in the repository.
    or a pull request
    - Read the documents of the task and of its parent. Do not follow links inside a document
    - When no tool can read a document, record it as unread and go on
-4. Plan the time left for the task
+4. Register these links next to the chat input, in this order: the task, its main document,
+   its open pull requests. If the harness has no tool for it, skip this step
+   - The main document is the one that sets the requirements, such as a spec or a design doc
+   - Find the pull requests by the links in the task and by the task ID in their titles and
+     branch names. Start with the pull request of the current branch
+   - If the links exceed the limit of registered items, name the remaining pull requests in
+     the summary
+5. Plan the time left for the task
    - Take the expected end of the task from the tracker. If the task gives none, ask the user
    - Find the current step from the status of the task, its branch, and its pull request
    - Take the remaining steps from the section `## Task workflow` of the project instructions
@@ -36,7 +47,7 @@ tracker or in the repository.
      stored or default time shares
    - Always reserve a short final block for routine work: open the pull request, send
      notifications, update branches. Keep it even when the time is short
-5. Give the summary in the chat, in the language of the request
+6. Give the summary in the chat, in the language of the request
 
 ## Output Format
 
