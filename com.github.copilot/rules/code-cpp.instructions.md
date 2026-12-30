@@ -351,9 +351,11 @@ EXPECT_TRUE(rng::all_of(order.items(),
                         [](const Item& item) { return item.price() > 0; }));
 
 // GOOD
-const auto hasPrice = [](const Item& item) { return item.price() > 0; };
-EXPECT_TRUE(rng::all_of(order.items(), hasPrice));
+const auto hasPrice = testing::Property(&Item::price, testing::Gt(0));
+EXPECT_THAT(order.items(), testing::Each(hasPrice));
 ```
+
+A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` only for a single `bool`. Check a range or a string with a matcher, such as `EXPECT_THAT(ids, testing::Contains(4))`. Matchers come from gMock. If the test target does not link it, propose adding it in your answer.
 
 ### Unused values
 
