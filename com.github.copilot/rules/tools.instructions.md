@@ -66,7 +66,7 @@ Use the `Explore` subagent only for a broad search across many files, when one d
 Register at most five items of the conversation with the `add_artifact_or_reference` tool. The tool shows them next to the chat input. When the task has an issue in a tracker, the issue is always one of them. Choose the other items by their importance in the context. Register an item as soon as you create it or it appears in the chat. Pick the kind by what you did with the item:
 
 - `artifact`: a file the user reopens, such as a report in `notes/`, a plan, or an exported result. A pull request or an issue is also an artifact when you create it, change it, or try to fix or unblock it. A comment, a label, or a closing counts as a change.
-- `reference`: a pull request, an issue, or a page that you only read.
+- `reference`: a pull request, an issue, or a page that you only read. When you later change it or try to fix it, register it again as an artifact.
 
 When a more important item appears, remove the least important registration. Remove a registration when the item is no longer relevant.
 
