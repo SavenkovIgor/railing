@@ -147,8 +147,6 @@ the CMake modules:
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
-- Try a newer compiler that emits new warnings, and do not fail the build:
-  `cmake --compile-no-warning-as-error`.
 - Enable a compiler cache: `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
   (see "Compiler cache: a preset setting").
 - Collect build timings: a query and a callback script that the CI wrapper
