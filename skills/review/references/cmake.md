@@ -123,9 +123,17 @@ invocation. Move them back into `CMakeLists.txt`.
 ## Reasoning: what should be possible without editing CMakeLists
 
 In a well-structured config, a typical change to "how we build" needs no
-edit to "what we build". The committed build files are `CMakeLists.txt`,
-`CMakePresets.json`, and the CMake modules. A good config handles these
-changes without an edit to them:
+edit to "what we build". The files differ in how freely you can edit them
+for a new build config:
+
+- `CMakeLists.txt` and the CMake modules: do not edit them without the
+  project author.
+- `CMakePresets.json`: an edit is acceptable but not preferred. Edit it
+  only when the team or CI needs the config.
+- `CMakeUserPresets.json`: the best place for the config of one machine.
+
+A good config handles these changes without an edit to `CMakeLists.txt` or
+the CMake modules:
 
 - Add a new compiler for the same platform: a new compiler preset in
   `CMakeUserPresets.json`.
