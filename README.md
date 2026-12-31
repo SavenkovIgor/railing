@@ -60,6 +60,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── decision-flow/                           walk through open decisions in short rounds of questions
     ├── design-system/                           create or audit design systems
     ├── engineering-maturity/                    rank missing engineering practices by return on effort
+    ├── exploration-graph/                       keep a graph of hypotheses, checks, results, and conclusions
     ├── init-context/                            read the current task and its linked docs, summarize them
     ├── init-project/                            write the project instructions file: tracker, workflow, commands, CI, harness folders, project map, glossary
     ├── migration-skills/                        create skills for codebase migrations
@@ -81,6 +82,7 @@ The diagram shows which rule and skill files depend on which. A solid arrow mean
 flowchart TD
     subgraph SK["Skills"]
         CP["skill: compress"]
+        EG["skill: exploration-graph"]
         RF["skill: reflect"]
         RV["skill: review"]
         RN["skill: run"]
@@ -97,6 +99,7 @@ flowchart TD
     RV --> PR
     RV --> MD
     CP --> PR
+    EG --> NT
     NT -.-> PR
     NT -.-> MD
     RF --> CF
