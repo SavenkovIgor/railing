@@ -14,6 +14,10 @@ Keep a graph of one investigation from top to bottom: question, hypothesis, chec
 conclusion. The user and the agent use it to choose the next check and to skip paths that already
 failed.
 
+## DependsOn
+
+- [notes.instructions.md](/com.github.copilot/rules/notes.instructions.md)
+
 ## Inputs
 
 - A question in plain words: the cause of a bug or an outage, a choice between options, or a
@@ -55,6 +59,15 @@ Keep every failed path in the graph. A deleted path gets tried again.
   `403`
 - A status says whether the hypothesis is true, not whether that is good. A refuted vulnerability
   is good news
+
+## Where the graph lives
+
+- Up to three checks: keep the graph in chat
+- From the fourth check, or when the user asks: keep it with its table in a note of the kind
+  `graph`. A long conversation gets summarized, and the summary can lose failed paths
+- Update the note before and after each check, in place. After a break, read it before the next
+  check
+- With a note, show the graph in chat only when the status of a hypothesis changes
 
 ## Output Format
 
