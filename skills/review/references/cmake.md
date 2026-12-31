@@ -137,9 +137,8 @@ the CMake modules:
 
 - Use another compiler for the same platform, another build type, or a new
   CI config: choose or add a preset.
-- Add a sanitizer build: a new preset that inherits the existing one and
-  adds the flags through infrastructure that the project already provides
-  (an interface target or an option).
+- Add a sanitizer build: a new preset that switches on an option or an
+  interface target that the project already provides.
 - Give a new developer their SDK paths: their personal
   `CMakeUserPresets.json` with environment variables.
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
