@@ -55,3 +55,52 @@ Keep every failed path in the graph. A deleted path gets tried again.
   `403`
 - A status says whether the hypothesis is true, not whether that is good. A refuted vulnerability
   is good news
+
+## Output Format
+
+The answer has these parts:
+
+1. The graph in a `mermaid` fence
+2. A table of checks with these columns:
+   - ID, and the exact command or action
+   - Conditions that can change the result, such as the commit, the environment, or the user role
+   - The result that would contradict the hypothesis
+   - Evidence: the deciding line of the output or a link to it
+3. One line: the answer, or the next check and why it is next
+
+Example of a graph:
+
+```mermaid
+flowchart TD
+    Q(["Why does the upload of a 20 MB file fail?"])
+    H1{{"H1 refuted: the app limits the body size"}}
+    H2{{"H2 open: the proxy limits the body size"}}
+    A1["A1: send 20 MB to the app, VPN off"]
+    R1[/"timeout after 30 s"/]
+    C1("inconclusive: the app was not reachable")
+    A2["A2: repeat A1 with VPN on"]
+    R2[/"201 Created"/]
+    C2("contradicts H1: the app accepts 20 MB")
+    A3["A3: send 20 MB through the proxy"]
+    R3[/"413 Content Too Large"/]
+    C3("supports H2: only the proxy path fails")
+    A4["A4 planned: raise the proxy limit, repeat A3"]
+    Q --> H1 & H2
+    H1 --> A1 --> R1 --> C1
+    H1 --> A2 --> R2 --> C2
+    H2 --> A3 --> R3 --> C3
+    H2 -.-> A4
+```
+
+Rules of the graph:
+
+- Number hypotheses `H1` and checks `A1`, and show the number in the label. The nodes of the result
+  and the conclusion take the number of the check: `R1`, `C1`. Never reuse a number
+- Write the status and the effect as words in the label. Color alone is ambiguous: a red `403` can
+  be the outcome that the user wants
+- Draw the edge to a planned check as `-.->`, every other edge as `-->`
+- Put every label in double quotes, and write a quote inside a label as `#quot;`
+- Set no fill and no text color, because the editor theme can be light or dark
+- Replace a password, a token, a cookie, or personal data with `***` in the graph and the table
+- Above 30 nodes, replace the checks of each settled hypothesis with one node that states the
+  deciding conclusion. Keep the checks in the table
