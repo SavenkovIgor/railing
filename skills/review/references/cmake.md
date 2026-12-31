@@ -147,8 +147,6 @@ the CMake modules:
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
-- Collect build timings: a query and a callback script that the CI wrapper
-  or the developer writes (see "Build time: measure, then optimize").
 - Try another generator or a distributed build: a different `generator`
   in a preset (see "Scaling beyond one machine").
 
