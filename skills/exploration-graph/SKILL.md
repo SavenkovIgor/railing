@@ -33,10 +33,25 @@ failed.
    - Result: what the output shows, such as `403 Forbidden`. Copy it, do not explain it
    - Conclusion: what the result means, and its effect on the hypothesis: `supports`,
      `contradicts`, or `inconclusive`
-5. Update the status of the hypothesis
+5. Update the status of the hypothesis as [Statuses](#statuses) defines
 6. Choose the next check: the cheapest one that separates the open hypotheses. If a result opens a
    new hypothesis, draw it under the conclusion that led to it
 7. Stop when the question has an answer or no allowed check remains. Then state the answer, or what
    blocks it
 
 Keep every failed path in the graph. A deleted path gets tried again.
+
+## Statuses
+
+| Status | When |
+| --- | --- |
+| `open` | A useful check remains |
+| `confirmed` | It survived a check that could disprove it, and no other hypothesis fits |
+| `refuted` | A result cannot occur if the hypothesis is true |
+| `unclear` | No allowed check remains, and the results do not decide |
+
+- A failed command or a timeout is usually `inconclusive`: the check did not test the hypothesis
+- A check covers only its own conditions. `403` for one user does not prove that every user gets
+  `403`
+- A status says whether the hypothesis is true, not whether that is good. A refuted vulnerability
+  is good news
