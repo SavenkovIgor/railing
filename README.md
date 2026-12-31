@@ -63,6 +63,7 @@ To update the plugin, run this command in a Copilot chat:
     ├── init-context/                            read the current task and its linked docs, summarize them
     ├── init-project/                            write the project instructions file: tracker, workflow, commands, CI, harness folders, project map, glossary
     ├── migration-skills/                        create skills for codebase migrations
+    ├── network-graph/                           draw domains, subdomains, ports, and API endpoints as a graph
     ├── poke/                                    reprimand for console abuse, redo the step by the rules
     ├── reflect/                                 propose context improvements after a task
     ├── review/                                  review a change against its intent, report only
