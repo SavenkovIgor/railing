@@ -147,8 +147,6 @@ the CMake modules:
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
-- Try another generator or a distributed build: a different `generator`
-  in a preset (see "Scaling beyond one machine").
 
 These changes require an edit to CMakeLists or the CMake modules:
 
