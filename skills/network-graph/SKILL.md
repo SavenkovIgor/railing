@@ -34,6 +34,22 @@ endpoint. An engineer uses the graph to see what exists and through which host t
    it from a name or from a usual port number
 5. Write the answer as [Output Format](#output-format) defines
 
+## Other parts of a URL
+
+The four columns stay. The other parts go into labels, because a column for each part makes the
+graph unreadable:
+
+- Scheme: in the port label, `:443 https`. If the URL has no port, use the default port of the
+  scheme
+- Login: on the edge from the host to the port, `admin@`. Show a password only as `***`:
+  `admin:***@`. A login can itself be a token, then write `***@`
+- Query: only the parameter names, after the path: `/search?q,page`. Values can hold secrets and
+  split one endpoint into many. Merge the names of all URLs with the same path
+- Fragment, the part after `#`: omit it, because a client does not send it to the server
+
+Mask a secret in a path segment too, such as the token of a webhook: `/hooks/***`. The table
+and the quotes from sources follow the same rules.
+
 ## Output Format
 
 Answer in chat. Write a file only when the user asks for one. The answer has these parts:
@@ -54,17 +70,17 @@ flowchart LR
         h2["admin.example.com"]
     end
     subgraph P["PORTS"]
-        h1p443([":443"])
-        h1p8080([":8080"])
-        h2p8080([":8080"])
+        h1p443([":443 https"])
+        h1p8080([":8080 http"])
+        h2p8080([":8080 http"])
     end
     subgraph E["API ENDPOINTS"]
-        e1["/v1/users"]
+        e1["/v1/users?page,limit"]
         e2["/v1/export"]
     end
     d1 --> h1 & h2
     h1 --> h1p443 & h1p8080
-    h2 --> h2p8080
+    h2 -->|"admin:***@"| h2p8080
     h1p443 --> e1
     h1p8080 -.->|"?"| e2
     h2p8080 -.->|"?"| e2
