@@ -29,10 +29,23 @@ endpoint. An engineer uses the graph to see what exists and through which host t
    - A port is the same node only on the same host
    - An endpoint is the same node only on the same port. Replace a variable segment with a name:
      `/users/42` and `/users/57` become `/users/{id}`
-3. Put a host without a domain, such as an IP address or `localhost`, under the root `no domain`
+3. Handle IP addresses and URLs such as `chrome://` as [Unusual addresses](#unusual-addresses)
+   defines
 4. Record the source of each edge. If no source proves an edge, mark it as unresolved. Do not guess
    it from a name or from a usual port number
 5. Write the answer as [Output Format](#output-format) defines
+
+## Unusual addresses
+
+- IP address, `localhost`, or a name without a domain: one host node under the root `no domain`.
+  Do not split an IP address into levels. Keep the brackets of IPv6: `[2001:db8::1]`
+- IP address of a named host: if the data states it, add it to the host label,
+  `api.example.com (203.0.113.7)`
+- Other scheme with a network host, such as `wss`, `ssh`, or `postgres`: draw it as usual
+- URL without a network host, such as `chrome://settings`, `about:blank`, `file:///tmp/a`,
+  `mailto:`, `data:`, or `blob:`: do not draw it. In `chrome://settings`, `settings` is a page of
+  the browser, not a host. List the URL under `Not on the graph`, so that it does not disappear
+  silently. For `data:`, write only the media type
 
 ## Other parts of a URL
 
@@ -40,7 +53,7 @@ The four columns stay. The other parts go into labels, because a column for each
 graph unreadable:
 
 - Scheme: in the port label, `:443 https`. If the URL has no port, use the default port of the
-  scheme
+  scheme. If you do not know the default port, write `:?` and the scheme
 - Login: on the edge from the host to the port, `admin@`. Show a password only as `***`:
   `admin:***@`. A login can itself be a token, then write `***@`
 - Query: only the parameter names, after the path: `/search?q,page`. Values can hold secrets and
@@ -57,6 +70,8 @@ Answer in chat. Write a file only when the user asks for one. The answer has the
 1. The graph in a `mermaid` fence
 2. A table of host, port, endpoint, and source. If the source is a file, link to the line
 3. `Unresolved`: each edge without proof and what would prove it. Omit the part if there are none
+4. `Not on the graph`: the URLs without a network host, grouped by scheme. Omit the part if there
+   are none
 
 Example of a graph:
 
