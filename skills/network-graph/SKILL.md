@@ -4,45 +4,42 @@ description: >-
     You should use this skill when:
     asked for a network graph, an asset graph, or a map of domains, subdomains, ports, and API
     endpoints,
-    asked which hosts, ports, or API endpoints a project exposes
-argument-hint: Optional files, host list, or domain
+    asked to turn URLs, hosts, or addresses into a graph
+argument-hint: Optional data to draw
 ---
 
 # Network graph
 
-Draw the network surface of a project as a graph from left to right: domain, subdomain, port, API
-endpoint. An engineer uses the graph to see what is reachable and through which host.
+Draw a set of network addresses as a graph from left to right: domain, subdomain, port, API
+endpoint. An engineer uses the graph to see what exists and through which host to reach it.
 
 ## Inputs
 
-- Data from the request, such as a list of hosts or the output of a scanner. If the user gives
-  data, draw only that data
-- Otherwise, the files of the repository
-- Never send a request to a host, resolve a name, or scan a port. The graph shows what the sources
-  state, not what is live
+- Any data that names addresses: URLs, hosts, configs, logs, code, or notes. The rules are the same
+  for every source
+- Never send a request to a host, resolve a name, or scan a port to get more data
 
 ## Procedure
 
-1. Find the sources: DNS zones, reverse proxy and ingress configs, compose files, infrastructure
-   code, OpenAPI specs, route definitions in the code
-2. Collect the hosts and group them by registered domain. Put a host without a domain, such as a
-   compose service, under a root named `internal`
-3. For each host, collect the ports that its clients connect to. Behind a reverse proxy, this is
-   the port of the proxy, not the port of the upstream service
-4. For each pair of host and port, collect the endpoints. Follow the proxy rules from the public
-   path to the service, and apply each prefix that a rule adds or removes
-5. Record the file and line that prove each edge. If no source proves an edge, mark it as
-   unresolved. Do not guess it from a name or from a usual port number
-6. Write the answer as [Output Format](#output-format) defines
-
-Never copy a password, a token, or a key from a config into the answer.
+1. Split each address into domain, host, port, and endpoint. Take the port that a client
+   connects to, not the port of a service behind a proxy
+2. Convert host names to lowercase and merge equal nodes:
+   - A domain is the registered domain: `example.co.uk`, not `co.uk`
+   - A host is one node with its full name, at any depth: `a.b.example.com`
+   - A port is the same node only on the same host
+   - An endpoint is the same node only on the same port. Replace a variable segment with a name:
+     `/users/42` and `/users/57` become `/users/{id}`
+3. Put a host without a domain, such as an IP address or `localhost`, under the root `no domain`
+4. Record the source of each edge. If no source proves an edge, mark it as unresolved. Do not guess
+   it from a name or from a usual port number
+5. Write the answer as [Output Format](#output-format) defines
 
 ## Output Format
 
 Answer in chat. Write a file only when the user asks for one. The answer has these parts:
 
 1. The graph in a `mermaid` fence
-2. A table of host, port, endpoint, and source, with a link to the file and line
+2. A table of host, port, endpoint, and source. If the source is a file, link to the line
 3. `Unresolved`: each edge without proof and what would prove it. Omit the part if there are none
 
 Example of a graph:
@@ -79,7 +76,8 @@ Rules of the graph:
 
 - Draw one port node per host, even if two hosts use the same port number. One shared `:8080`
   node hides which host serves an endpoint
-- Draw a proven edge as `-->`. Draw an unresolved edge as `-.->|"?"|` from each candidate port
+- Draw a proven edge as `-->`. If the port of an endpoint is unknown, draw one node for the
+  endpoint and an edge `-.->|"?"|` to it from each candidate port
 - If the domain itself has ports, repeat it in the `SUBDOMAINS` column, so that each port follows
   a host
 - Put every label in double quotes. Without them, a path such as `/users/{id}` breaks the graph
