@@ -63,11 +63,14 @@ Keep every failed path in the graph. A deleted path gets tried again.
 ## Where the graph lives
 
 - Up to three checks: keep the graph in chat
-- From the fourth check, or when the user asks: keep it with its table in a note of the kind
-  `graph`. A long conversation gets summarized, and the summary can lose failed paths
-- Update the note before and after each check, in place. After a break, read it before the next
+- From the fourth check, or when the user asks for a file: keep it with its table in a file. A
+  long conversation gets summarized, and the summary can lose failed paths
+- If the user names a file, use that file from the first check. Otherwise use the research note of
+  the task, `research.md`
+- Give the graph its own section, one per question. Leave the other content of the file as it is
+- Update the section before and after each check, in place. After a break, read it before the next
   check
-- With a note, show the graph in chat only when the status of a hypothesis changes
+- With a file, show the graph in chat only when the status of a hypothesis changes
 
 ## Output Format
 
