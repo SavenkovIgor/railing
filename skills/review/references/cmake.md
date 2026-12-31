@@ -139,8 +139,6 @@ the CMake modules:
   CI config: choose or add a preset.
 - Add a sanitizer build: a new preset that switches on an option or an
   interface target that the project already provides.
-- Give a new developer their SDK paths: their personal
-  `CMakeUserPresets.json` with environment variables.
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
