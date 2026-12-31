@@ -123,30 +123,25 @@ invocation. Move them back into `CMakeLists.txt`.
 ## Reasoning: what should be possible without editing CMakeLists
 
 In a well-structured config, a typical change to "how we build" needs no
-edit to "what we build". The committed build files are `CMakeLists.txt`,
-`CMakePresets.json`, and the CMake modules. A good config handles these
-changes without an edit to them:
+edit to "what we build". The files differ in how freely you can edit them
+for a new build config:
 
-- Add a new compiler for the same platform: a new compiler preset in
-  `CMakeUserPresets.json`.
-- Switch between Debug and Release: choose a different preset.
-- Add a sanitizer build: a new preset that inherits the existing one and
-  adds the flags through infrastructure that the project already provides
-  (an interface target or an option).
-- Give a new developer their SDK paths: their personal
-  `CMakeUserPresets.json` with environment variables.
-- Add a new CI config: a new preset in `CMakePresets.json`.
+- `CMakeLists.txt` and the CMake modules: do not edit them without the
+  project author.
+- `CMakePresets.json`: an edit is acceptable but not preferred. Edit it
+  only when the team or CI needs the config.
+- `CMakeUserPresets.json`: the best place for the config of one machine.
+
+A good config handles these changes without an edit to `CMakeLists.txt` or
+the CMake modules:
+
+- Use another compiler for the same platform, another build type, or a new
+  CI config: choose or add a preset.
+- Add a sanitizer build: a new preset that switches on an option or an
+  interface target that the project already provides.
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
-- Try a newer compiler that emits new warnings, and do not fail the build:
-  `cmake --compile-no-warning-as-error`.
-- Enable a compiler cache: `CMAKE_CXX_COMPILER_LAUNCHER` in a preset
-  (see "Compiler cache: a preset setting").
-- Collect build timings: a query and a callback script that the CI wrapper
-  or the developer writes (see "Build time: measure, then optimize").
-- Try another generator or a distributed build: a different `generator`
-  in a preset (see "Scaling beyond one machine").
 
 These changes require an edit to CMakeLists or the CMake modules:
 
@@ -1029,8 +1024,8 @@ hurt caching.
 
 The rules above keep compile commands stable. A compiler cache turns that
 into reused results. Which cache to use, and whether to use one at all,
-depends on the machine and the CI, so it is plumbing: set it in a preset,
-not in `CMakeLists.txt`.
+depends on the machine and the CI, so it is plumbing: set it through
+`CMAKE_<LANG>_COMPILER_LAUNCHER` in a preset, not in `CMakeLists.txt`.
 
 ```json
 "cacheVariables": {
