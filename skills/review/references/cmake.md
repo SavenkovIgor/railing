@@ -135,15 +135,13 @@ for a new build config:
 A good config handles these changes without an edit to `CMakeLists.txt` or
 the CMake modules:
 
-- Add a new compiler for the same platform: a new compiler preset in
-  `CMakeUserPresets.json`.
-- Switch between Debug and Release: choose a different preset.
+- Use another compiler for the same platform, another build type, or a new
+  CI config: choose or add a preset.
 - Add a sanitizer build: a new preset that inherits the existing one and
   adds the flags through infrastructure that the project already provides
   (an interface target or an option).
 - Give a new developer their SDK paths: their personal
   `CMakeUserPresets.json` with environment variables.
-- Add a new CI config: a new preset in `CMakePresets.json`.
 - Bump a dependency version: edit `conanfile`, not CMakeLists.
 - Build with a different set of features: a preset with different
   `cacheVariables` for options that the project already defines.
