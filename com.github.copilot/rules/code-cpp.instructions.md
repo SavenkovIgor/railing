@@ -311,7 +311,7 @@ std::this_thread::sleep_for(100ms);
 
 Put each group of cases into its own `{}` block. Start the block with a one-line comment that says what it checks. The block limits the scope, so the next block can reuse the variable names.
 
-Prefer to create the objects that a group changes inside its block, so that no group depends on the one before it. Share an object between blocks when the groups build on each other. Use `EXPECT_*` by default. A failed `ASSERT_*` ends the whole test function and skips the later blocks, so use it only when the rest of its block cannot run after the failure, such as a check before a dereference.
+Prefer to create the objects that a group changes inside its block, so that no group depends on the one before it. Share an object between blocks when the groups build on each other. Use `EXPECT_*` by default. A failed `ASSERT_*` ends the whole test function and skips the later blocks, so use it only when the rest of its block cannot run after the failure, such as a check before a dereference. In a helper function, a failed `ASSERT_*` ends only the helper, and the test runs on. Call such a helper through `ASSERT_NO_FATAL_FAILURE(helper())`.
 
 ```cpp
 TEST(RangeTest, parseRange) {
