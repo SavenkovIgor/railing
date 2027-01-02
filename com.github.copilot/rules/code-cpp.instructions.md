@@ -329,6 +329,8 @@ TEST(RangeTest, parseRange) {
 }
 ```
 
+Use `TEST_P` to run the same tests on several implementations of an interface or in several configurations. For different inputs of one function, use blocks, or a loop when every input has the same check.
+
 ### Assertions in tests
 
 Examples of assertions that fit on one line only after the inputs or the expected value move into local variables:
@@ -358,6 +360,10 @@ EXPECT_THAT(order.items(), testing::Each(hasPrice));
 A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` only for a single `bool`. Check a range or a string with a matcher, such as `EXPECT_THAT(ids, testing::Contains(4))`. Matchers come from gMock. If the test target does not link it, propose adding it in your answer.
 
 When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so that a failure names the input. Do the same in a helper that several places call.
+
+### Test fixtures
+
+Initialize the members of a fixture where you declare them or in its constructor, not in `SetUp()`. Use `SetUp()` only when the setup needs `ASSERT_*`, which does not compile in a constructor. Keep state that tests change in the fixture, not in a global variable: gtest creates a new fixture for each test, and a global variable carries changes from one test to the next.
 
 ### Mocks in tests
 
