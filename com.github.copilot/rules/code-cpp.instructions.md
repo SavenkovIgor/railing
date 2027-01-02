@@ -307,6 +307,10 @@ rng::sort(names);
 std::this_thread::sleep_for(100ms);
 ```
 
+### Names of tests
+
+Write the names of a test suite and a test without `_`: the test of `parse_range` is `parseRange`. gtest joins both names with `_` into a class name, so two different tests can get the same class. Enable the clang-tidy check `google-readability-avoid-underscore-in-googletest-name`. If the build lacks it, propose adding it in your answer.
+
 ### Groups of cases in a test
 
 Put each group of cases into its own `{}` block. Start the block with a one-line comment that says what it checks. The block limits the scope, so the next block can reuse the variable names.
