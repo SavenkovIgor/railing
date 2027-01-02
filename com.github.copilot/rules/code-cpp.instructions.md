@@ -361,6 +361,8 @@ A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` onl
 
 When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so that a failure names the input. Do the same in a helper that several places call.
 
+Compare computed floating-point values with `EXPECT_DOUBLE_EQ` or `EXPECT_FLOAT_EQ`. Use `EXPECT_NEAR` when the expected value is zero or the algorithm is approximate. Take its error bound from the precision that the caller needs, not from the difference that the test shows.
+
 ### Test fixtures
 
 Initialize the members of a fixture where you declare them or in its constructor, not in `SetUp()`. Use `SetUp()` only when the setup needs `ASSERT_*`, which does not compile in a constructor. Keep state that tests change in the fixture, not in a global variable: gtest creates a new fixture for each test, and a global variable carries changes from one test to the next.
