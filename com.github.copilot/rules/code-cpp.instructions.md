@@ -311,7 +311,7 @@ std::this_thread::sleep_for(100ms);
 
 Put each group of cases into its own `{}` block. Start the block with a one-line comment that says what it checks. The block limits the scope, so the next block can reuse the variable names.
 
-Prefer to create the objects that a group changes inside its block, so that no group depends on the one before it. Share an object between blocks when the groups build on each other. Use `EXPECT_*` by default. A failed `ASSERT_*` ends the whole test function and skips the later blocks, so use it only when the rest of its block cannot run after the failure, such as a check before a dereference.
+Prefer to create the objects that a group changes inside its block, so that no group depends on the one before it. Share an object between blocks when the groups build on each other. Use `EXPECT_*` by default. A failed `ASSERT_*` ends the whole test function and skips the later blocks, so use it only when the rest of its block cannot run after the failure, such as a check before a dereference. In a helper function, a failed `ASSERT_*` ends only the helper, and the test runs on. Call such a helper through `ASSERT_NO_FATAL_FAILURE(helper())`.
 
 ```cpp
 TEST(RangeTest, parseRange) {
@@ -351,9 +351,13 @@ EXPECT_TRUE(rng::all_of(order.items(),
                         [](const Item& item) { return item.price() > 0; }));
 
 // GOOD
-const auto hasPrice = [](const Item& item) { return item.price() > 0; };
-EXPECT_TRUE(rng::all_of(order.items(), hasPrice));
+const auto hasPrice = testing::Property(&Item::price, testing::Gt(0));
+EXPECT_THAT(order.items(), testing::Each(hasPrice));
 ```
+
+A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` only for a single `bool`. Check a range or a string with a matcher, such as `EXPECT_THAT(ids, testing::Contains(4))`. Matchers come from gMock. If the test target does not link it, propose adding it in your answer.
+
+When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so that a failure names the input. Do the same in a helper that several places call.
 
 ### Unused values
 
