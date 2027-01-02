@@ -329,6 +329,8 @@ TEST(RangeTest, parseRange) {
 }
 ```
 
+Use `TEST_P` to run the same tests on several implementations of an interface or in several configurations. For different inputs of one function, use blocks, or a loop when every input has the same check.
+
 ### Assertions in tests
 
 Examples of assertions that fit on one line only after the inputs or the expected value move into local variables:
