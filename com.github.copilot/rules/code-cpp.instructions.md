@@ -357,6 +357,8 @@ EXPECT_THAT(order.items(), testing::Each(hasPrice));
 
 A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` only for a single `bool`. Check a range or a string with a matcher, such as `EXPECT_THAT(ids, testing::Contains(4))`. Matchers come from gMock. If the test target does not link it, propose adding it in your answer.
 
+When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so that a failure names the input. Do the same in a helper that several places call.
+
 ### Unused values
 
 Mark a variable or a parameter that is unused in some builds with `[[maybe_unused]]`, not with `(void)x;`. Drop the name of a parameter that is never used.
