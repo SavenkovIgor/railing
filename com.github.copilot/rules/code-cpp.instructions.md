@@ -363,6 +363,8 @@ When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so tha
 
 Set what a mock returns with `ON_CALL` on a `NiceMock`. Use `EXPECT_CALL` only when the call itself is the behavior under test, such as a message that must be sent. Why: `EXPECT_CALL` also fixes the number of calls, so a refactoring that keeps the result breaks the test.
 
+Do not mock a class of a third-party library: the mock repeats your assumptions about the library, and the test stays green when they are wrong. Use the real class in the test. When that is not possible, propose a thin interface of the project around it, and mock that interface.
+
 ### Unused values
 
 Mark a variable or a parameter that is unused in some builds with `[[maybe_unused]]`, not with `(void)x;`. Drop the name of a parameter that is never used.
