@@ -359,6 +359,10 @@ A failed assertion must show the values, not only `false`. Use `EXPECT_TRUE` onl
 
 When assertions run in a loop, start its body with `SCOPED_TRACE(input)`, so that a failure names the input. Do the same in a helper that several places call.
 
+### Test fixtures
+
+Initialize the members of a fixture where you declare them or in its constructor, not in `SetUp()`. Use `SetUp()` only when the setup needs `ASSERT_*`, which does not compile in a constructor. Keep state that tests change in the fixture, not in a global variable: gtest creates a new fixture for each test, and a global variable carries changes from one test to the next.
+
 ### Mocks in tests
 
 Set what a mock returns with `ON_CALL` on a `NiceMock`. Use `EXPECT_CALL` only when the call itself is the behavior under test, such as a message that must be sent. Why: `EXPECT_CALL` also fixes the number of calls, so a refactoring that keeps the result breaks the test.
